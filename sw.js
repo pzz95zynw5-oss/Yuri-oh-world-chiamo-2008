@@ -1,7 +1,7 @@
 // Funziona anche offline: la pagina viene presa dalla rete quando c'è (così vedi gli aggiornamenti),
 // le immagini restano in cache dopo la prima visita.
-const CACHE = 'wc08-v2';
-const CORE = ['./', 'index.html', 'img/manifest.js', 'img/packs.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png'];
+const CACHE = 'wc08-v3';
+const CORE = ['./', 'index.html', 'img/manifest.js', 'img/packs.js', 'img/rewards.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
