@@ -212,7 +212,42 @@ th{font-size:14px;color:var(--mut)}
 .pin{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .pl{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);font-weight:600;font-size:15px;cursor:pointer}
 .bk{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;margin:0 52px 8px 0;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);font-weight:600;font-size:15px;cursor:pointer;max-width:calc(100% - 52px)}
-.pl:focus-visible,.bk:focus-visible{outline:3px solid #4c6ef5;outline-offset:2px}
+.pl:focus-visible,.bk:focus-visible,.wb:focus-visible{outline:3px solid #4c6ef5;outline-offset:2px}
+.pl .chip{font-weight:500}
+.wd{width:12px;height:12px;border-radius:50%;flex:none}
+.wnav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.wb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;border:0;background:var(--c);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.wb svg{width:26px;height:26px;padding:4px;border-radius:50%;background:#fff;color:var(--c)}
+.rws{margin-top:28px;scroll-margin-top:80px}
+.rwh{display:flex;align-items:center;gap:14px;background:var(--wc);color:var(--on);border-radius:20px;padding:14px 16px}
+.rwh .num{margin:0;font-size:14px}
+.rwh h3{font-size:clamp(26px,6vw,34px)}
+.md.sm{width:56px;flex:none}
+.md.sm .em{inset:0}
+.rt{margin:18px 0 10px;font:700 17px/1.2 Barlow,sans-serif;color:var(--mut)}
+.evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:14px}
+.ev{background:var(--pan);border:1px solid var(--line);border-left:5px solid var(--wc);border-radius:18px;padding:14px;display:grid;gap:10px;align-content:start;scroll-margin-top:84px}
+.ev.done .rw{filter:saturate(.35);opacity:.7}
+.eh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.eh .tile{--tw:64px}
+.eh h3{font-size:19px;margin:2px 0 4px}
+.ea{margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ring.sm{width:auto;min-width:32px;height:28px;padding:0 10px;border-radius:999px;font-size:13px}
+.ev .do{font-size:15px}
+.rw{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:12px 8px;justify-items:center}
+.rc{display:grid;justify-items:center;gap:4px}
+.rc .tile{--tw:64px}
+.rc .rb{font-size:11px;padding:2px 7px}
+.chip.pr{font-size:12px;padding:2px 8px;background:color-mix(in srgb,var(--wc) 18%,var(--pan))}
+.ev .meta{justify-content:flex-end}
+.ev.flash{animation:flash 1.4s ease}
+@keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--wc)}100%{box-shadow:0 0 0 0 transparent}}
+.io .ev:not(.in),.io .rwh:not(.in){opacity:0;transform:translateY(22px)}
+.io .ev.in,.io .rwh.in{animation:deal .55s cubic-bezier(.2,.8,.2,1) both}
+.io .ev.in .rc{animation:flipin .5s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:calc(180ms + min(var(--k),10) * 70ms)}
+.io .ev:not(.in) .rc{opacity:0}
+@keyframes flipin{from{opacity:0;transform:perspective(400px) rotateY(85deg) translateY(10px) scale(.85)}}
+.still .ev,.still .rwh,.still .rc{animation:none!important;opacity:1!important;transform:none!important}
 .sh ol{padding-left:20px;margin:8px 0}
 .sh ol li{margin:6px 0}
 .tg{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;margin-top:10px}
@@ -252,6 +287,7 @@ th{font-size:14px;color:var(--mut)}
 <input type="file" id="fm" class="vh" accept="image/*" multiple tabindex="-1" aria-hidden="true">
 <script src="img/manifest.js"></script>
 <script src="img/packs.js"></script>
+<script src="img/rewards.js"></script>
 <script>
 {
 const SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
@@ -382,21 +418,37 @@ const PK=[
 ['All at Random','Sblocca tutte le altre buste e arriva al 95% della collezione','z']];
 const PG=[['s',"Disponibili dall'inizio",''],['f','Free Duel in WC','Batti avversari diversi 5 volte ciascuno: il numero sotto è quanti ne servono.'],['t','Duelli giocati in totale',''],['w','Duel World','Si sbloccano giocando la storia, mondo per mondo.'],['r','Tornei',''],['z','La busta finale','']];
 
-const SRC=[
-{w:'Horus the Black Flame Dragon LV8',a:'Tutti i mondi',x:'duel',d:'Vinci contro uno spirito: a volte ti dà una carta casuale dal suo mazzo. Esempio: Horus LV8 può dare Dark Hole, Level Up! e i tre Horus',g:'Dark Hole|Level Up!|Horus the Black Flame Dragon LV4|Horus the Black Flame Dragon LV6',t:'Carta casuale'},
-{c:'grace',w:'Fairy of the Spring',a:'Sorgente',x:'100',d:'Getta 100 DP in acqua: appare Fairy of the Spring',n:'Una Magia Equipaggiamento',t:'Carta'},
-{c:'grace',w:'Crystal Seer',a:'Tenda',x:'50',d:'Paga 50 DP per un consiglio; ripetuto molte volte',n:'Indizi e, a volte, carte',t:'Carta'},
-{c:'grace',w:'Amazoness Paladin',a:'Colosseo',x:'13',d:'Battila con ciascuno dei 13 Structure Deck',n:'Una copia di ogni carta “Amazoness”',t:'Carte'},
-{c:'sunlight',w:'Mech Bass',a:'Spiaggia',x:'200',d:'Pesca a 200 DP a tentativo. Super rare: Levia-Dragon, Murmillo, Orca, Neo-Daedalus. Rara: 7 Colored Fish. Oppure un duello con Mech Bass, o niente',g:'Levia-Dragon - Daedalus|Gladiator Beast Murmillo|Orca Mega-Fortress of Darkness|Ocean Dragon Lord - Neo-Daedalus|7 Colored Fish',t:'Carta'},
-{c:'civilization',w:'Molten Behemoth',x:'card',d:'Duellalo: scommette una sua carta',n:'La carta in palio',t:'Carta'},
-{c:'civilization',w:'Iron Blacksmith Kotetsu',x:'card',d:'Crea Equip per DP; se rifiuti di pagare ti sfida',n:"Vincendo, l'Equip è gratis",t:'Carta'},
-{c:'civilization',w:'The Unhappy Maiden',x:'gift',d:'Regalale carte che curano LP',g:'The Unhappy Girl|The Unhappy Maiden',t:'2 carte'},
-{c:'darkness',w:'Renge, Gatekeeper of Dark World',x:'card',d:'Tag Duel con una carta “Dark World” in palio',n:'Una carta “Dark World” a ogni vittoria',t:'Carta'},
-{c:'darkness',w:'UFOroid',x:'duel',d:'Indovina il simbolo che sta pensando',n:'Una carta',t:'Carta'},
-{c:'darkness',w:'Dark Mimic LV3',a:'Forzieri',x:'duel',d:'Apri i forzieri: niente, DP, una carta o un duello con Dark Mimic LV3',n:'Niente, DP o una carta',t:'Carta'},
-{c:'order',w:'Soul of Purity and Light',x:'card',d:'Battila con un mazzo di mostri Fata',n:'Una carta',t:'Carta'},
-{c:'order',w:'Senju of the Thousand Hands',x:'card',d:'Vinci contro Senju entro 5 turni',g:'Nova Summoner',t:'Carta'},
-{c:'order',w:'!Card Trader',a:'Zona finale',x:'card',d:'Dagli una carta',n:'Una carta casuale',t:'Carta'}];
+// Carte vinte in Duel World. "id" = elenco di carte in img/rewards.js (da Yugipedia).
+// ev = eventi speciali {id|g, p: chi (tile), a: dove, x: costo/condizione, d: come}; sp = spiriti [nome, dove]
+const REW=[
+{w:'grace',ev:[
+{id:'fairy',p:'Fairy of the Spring',a:'Sorgente',x:'100 DP',d:"Quando nell'acqua compaiono le increspature, toccale: se non esce Kairyu-Shin puoi gettare 100 DP. La fata ti fa scegliere una delle sue due mani: vinci una di queste Magie Equipaggiamento, oppure era un'illusione e perdi i DP."},
+{id:'seer',p:'Crystal Seer',a:'Tenda',x:'50 DP',d:'Pagale 50 DP per un consiglio. Ogni 5 consigli, alla visita successiva ti regala una di queste carte. Ognuna te la dà una sola volta.'},
+{id:'amazon',p:'Amazoness Paladin',a:'Colosseo',x:'×13',d:'Battila usando ciascuno dei 13 Structure Deck. Alla fine ricevi una copia di ognuna di queste carte e sblocchi Bastion Misawa.'}],
+sp:[['Skull Servant','Strada'],['Elemental HERO Knospe','Strada'],['Sonic Shooter','Strada'],['Kairyu-Shin','Lago'],['Ebon Magician Curran','Foresta']]},
+{w:'sunlight',ev:[
+{id:'fish',p:'Mech Bass',a:'Spiaggia',x:'200 DP',d:"Quando nell'acqua ci sono le increspature puoi pescare per 200 DP: peschi una di queste carte, niente, oppure abbocca Mech Bass e devi sfidarlo. Se rifiuti di pagare ti sfida The Legendary Fisherman."},
+{id:'mimic1',p:'Dark Mimic LV1',a:'Piramide',x:'Forziere',d:'Nella piramide compaiono dei forzieri. Uno può essere Dark Mimic LV1 travestito: battilo e ti dà sempre una di queste carte. Le stesse carte possono uscire anche dai forzieri veri.'}],
+sp:[['Warrior Lady of the Wasteland','Deserto'],['Kabazauls','Deserto'],["Gravekeeper's Commandant",'Piramide'],['Dark Dust Spirit','Piramide'],['Maiden of the Aqua','Fondale'],['Abyss Soldier','Fondale'],['Sea Serpent Warrior of Darkness','Fondale']]},
+{w:'civilization',ev:[
+{id:'behemoth',p:'Molten Behemoth',a:'Cima del vulcano',x:'Duello',d:'A volte compare in cima al vulcano e mette in palio una carta di fuoco: battilo e la vinci. Puoi rifiutare il duello finché non offre la carta che vuoi.'},
+{id:'kotetsu',p:'Iron Blacksmith Kotetsu',a:'Vulcano',x:'DP',d:'Ti forgia una Magia Equipaggiamento: torna da lui dopo qualche duello. Il prezzo è sotto ogni carta. Se rifiuti di pagare ti sfida: se vinci la carta è gratis, se perdi paghi.'},
+{id:'maiden',p:'The Unhappy Maiden',a:'Civilization',x:'4000 LP',d:'Regalale carte che fanno recuperare LP, per almeno 4000 LP in totale. Ti dà una copia di queste due carte e la sblocchi come avversaria.'},
+{id:'limiter',p:'Limiter Removal',a:'Grotta del vulcano',x:'×1',d:'Il tesoro del vulcano: batti una volta ciascuno dei duellanti della grotta (Kotetsu escluso). Poi portalo a Kozaky per andare avanti nella storia.'},
+{id:'inpachi',p:'Kozaky',a:'Laboratorio di Kozaky',x:'Rivincita',d:"Dopo aver battuto Speed Guardian - Ferrario torna al laboratorio: puoi rifare i duelli contro le tre forme di Inpachi. Ogni vittoria ti dà la carta dell'Inpachi che hai battuto."}],
+sp:[['Great Angus','Fuori dal vulcano'],['Fox Fire','Fuori dal vulcano'],['Luster Dragon','Fuori dal vulcano'],['Stronghold the Moving Fortress','Fuori dal vulcano'],['Volcanic Slicer','Grotta del vulcano'],['Blazewing Butterfly','Grotta del vulcano'],['Spirit of the Six Samurai','Grotta del vulcano']]},
+{w:'darkness',ev:[
+{id:'renge',p:'Renge, Gatekeeper of Dark World',a:'Porta di Renge',x:'Tag Duel',d:'Parla con Renge: i suoi fratelli ti sfidano in Tag Duel, tre squadre una dopo l\'altra. Devi scommettere una carta “Dark World”: se perdi la perdi, se vinci ricevi a caso una di queste carte.'},
+{id:'mimic3',p:'Dark Mimic LV3',a:'Forzieri',x:'Forziere',d:'Apri i forzieri: possono dare niente, DP o una carta, oppure essere Dark Mimic LV3 travestito. Battendolo ottieni sempre una di queste carte.'},
+{g:[['Se è contento','ufo1'],['Se è entusiasta','ufo2']],id:'ufo',p:'UFOroid',a:'Cielo',x:'Indovina',d:'A volte UFOroid compare nella zona alta. Scegli il simbolo a cui sta pensando: se è contento ti regala una carta comune, se è entusiasta una rara. Se è triste, niente.'}],
+sp:[],nosp:'Per gli spiriti di Darkness Yugipedia non elenca le carte che danno dopo il duello.'},
+{w:'order',ev:[
+{id:'nova',p:'Senju of the Thousand Hands',a:'Sotterraneo',x:'5 turni',d:'Dopo aver superato le sfide di Mokey Mokey e Dancing Fairy, Senju trova la carta persa da Gellenduo: battilo entro 5 turni e te la dà. Ti serve per il processo di Voltanis.'},
+{p:'Soul of Purity and Light',a:'Primo livello',x:'Duello',d:'Mette in palio un mostro LUCE: battila e lo vinci. Può offrire qualsiasi mostro LUCE del gioco tranne Thunder King, perfino Blue-Eyes White Dragon. Puoi rifiutare finché non offre quello che vuoi.'},
+{p:'!Card Trader',a:'Zona finale',x:'Scambio',d:'Gli dai una carta qualsiasi e lui te ne dà una a caso.'}],
+sp:[['Thunder Nyan Nyan','Primo livello'],['Absorbing Kid from the Sky','Primo livello'],['Royal Knight','Secondo livello'],['Freya, Spirit of Victory','Secondo livello'],['Mokey Mokey','Sotterraneo'],['Dancing Fairy','Sotterraneo'],['Senju of the Thousand Hands','Sotterraneo'],['Guardian Angel Joan','Terzo livello'],['Marshmallon','Terzo livello']]},
+{w:'chaos',ev:[],
+sp:[['Evil HERO Malicious Edge','Sopra'],['Destiny HERO - Plasma','Sopra'],['Elemental HERO Neos Alius','Sopra'],['Cyber End Dragon','Sotto'],['Green Gadget','Sotto'],['Horus the Black Flame Dragon LV8','Sotto']]}];
 
 const AN=[
 {p:'@Yami Yugi',s:'Sblocca tutti e 9 i monumenti di pietra',tp:'@Seto Kaiba',t:'200 Tag Duel giocati'},
@@ -443,7 +495,7 @@ const ENT={};
 const reg=(n,pk,where)=>{const k=keyOf(n,pk);const e=ENT[k]||(ENT[k]={n:bare(n),k:pk?'p':kindOf(n),w:[]});if(where&&!e.w.includes(where))e.w.push(where);return k};
 W.forEach(w=>w.rows.forEach((r,i)=>{r.rk='r:'+w.id+':'+i;(r.w?r.w.split('|'):[]).forEach(n=>reg(n,0,w.id));(r.sub||[]).forEach(s=>reg(s[0],0,w.id));(r.g?r.g.split('|'):[]).forEach(n=>reg(n,0,w.id))}));
 PK.forEach(p=>reg(p[0],1,'buste'));
-SRC.forEach((r,i)=>{r.rk='s:'+i;r.w.split('|').forEach(n=>reg(n,0,'carte'));(r.g?r.g.split('|'):[]).forEach(n=>reg(n,0,'carte'))});
+REW.forEach(x=>{x.ev.forEach(e=>{e.key=e.id||norm(bare(e.p));e.rk='e:'+e.key;reg(e.p,0,'carte')});x.sp.forEach(s=>reg(s[0],0,'carte'))});
 AN.forEach((a,i)=>{a.rk='a:'+i;reg(a.p,0,'anime');if(a.tp)reg(a.tp,0,'anime');if(a.tc)reg(a.tc,0,'anime')});
 TT.forEach((r,i)=>{r.rk='t:'+i;r.w.split('|').forEach(n=>reg(n,0,'anime'))});
 reg('"A" Cell Breeding Device',0,'carte');
@@ -459,6 +511,12 @@ const BIN=window.WC08_IMG||{};
 const PKC=window.WC08_PACKS||{},PIMG={},PIN={};
 for(const [pk,list] of Object.entries(PKC))for(const c of list){const k='c:'+norm(c[0]);if(c[2]!==0)PIMG[k]='img/carte/'+norm(c[0])+'.'+(c[2]||'webp');(PIN[k]||(PIN[k]=[])).push([pk,c[1]])}
 const RN={UR:'Ultra Rara',SR:'Super Rara',R:'Rara',C:'Comune','':'Altre'};
+// premi di Duel World: [nome, rarità, nota, (estensione | 0)]
+const RWD=window.WC08_REW||{},RIN={};
+const rwImg=c=>{const k='c:'+norm(c[0]);if(c[3]!==0&&!PIMG[k])PIMG[k]='img/carte/'+norm(c[0])+'.'+(c[3]||'webp')};
+const rwAdd=(id,src)=>(RWD[id]||[]).forEach(c=>{rwImg(c);const k='c:'+norm(c[0]);(RIN[k]||(RIN[k]=[])).some(x=>x.id===src.id)||(RIN[k]||(RIN[k]=[])).push(src)});
+REW.forEach(x=>{const w=WBY[x.w];x.ev.forEach(e=>{const src={id:'ev-'+e.key,t:bare(e.p),a:e.a,w};(e.g?e.g.map(g=>g[1]):e.id?[e.id]:[]).forEach(id=>rwAdd(id,src))});
+x.sp.forEach(([n,a])=>rwAdd(norm(n),{id:'ev-'+norm(n),t:n,a,w,sp:1}))});
 const PKNOTE={
 'p:structuredecks':['Contiene le carte degli Structure Deck del gioco:',["Dragon's Roar",'Zombie Madness','Blaze of Destruction','Fury from the Deep',"Warrior's Triumph","Spellcaster's Judgment",'Invincible Fortress','Lord of the Storm',"Dinosaur's Rage",'Machine Re-Volt','Surge of Radiance','Curse of Darkness','Revival of the Great Dragon']],
 'p:allatrandom':['Contiene tutte le carte di tutte le altre buste e di tutti gli Structure Deck, a caso.',[]]};
@@ -512,9 +570,23 @@ function cardsView(){prevC=null;
 return `<section class="band" style="--wc:#0b7285;--on:#fff"><div class="wrap"><h1>Carte</h1><p class="sub">La fonte principale sono le buste. Password ed eventi di Duel World servono per carte mirate. Più completi la collezione, più cose si aprono:</p>
 <div class="ms"><div class="tk"><i></i></div>${MS.map(m=>`<div class="mk ${m[2]}" style="left:${((m[0]-70)/30*100).toFixed(1)}%"><div><b>${m[0]}%</b>${esc(m[1])}</div></div>`).join('')}</div><div class="ends"><span>70%</span><span>100%</span></div></div></section>
 <div class="wrap"><ul class="mlist"><li>Recipe mode permette di usare fino a una carta proibita (secondo cheatcc).</li><li>All at Random richiede anche tutte le altre buste sbloccate.</li></ul>
-<h2>Carte da Duel World</h2><div class="list">${SRC.map((r,i)=>step(r,i,r.c?WBY[r.c]:{c:'#0b7285',on:'#fff'})).join('')}</div>
+<h2>Carte vinte in Duel World</h2><p class="sub" style="margin:0">Mondo per mondo: gli eventi speciali che regalano carte e gli spiriti che, quando li batti, a volte ti danno una carta della loro lista. Tocca una carta per vederla.</p>
+<nav class="wnav" aria-label="Mondi">${REW.map(x=>{const w=WBY[x.w];return `<button type="button" class="wb" data-go="w-${w.id}" style="--c:${w.c}"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${EM[w.id]}</svg>${esc(w.n)}</button>`}).join('')}</nav>
+${REW.map(rewWorld).join('')}
 <h2>Password delle carte</h2><div class="pw">${tile('"A" Cell Breeding Device')}<code>34541863</code><p>Nel negozio c'è la macchina delle password: inserisci il codice a 8 cifre stampato su una carta vera e la compri con i DP. Funziona solo per carte che possiedi già o che stanno in una busta sbloccata.</p></div>
 <p><a class="btn" href="#buste">${ICO.card} Vai alle buste</a></p></div>`}
+
+function rwTiles(id){const cs=RWD[id]||[];return `<div class="rw">${cs.map((c,k)=>`<div class="rc" style="--k:${k}">${tile(c[0])}${c[2]?`<span class="chip pr">${esc(c[2])}</span>`:c[1]?`<span class="rb r-${c[1]}">${RN[c[1]]}</span>`:''}</div>`).join('')}</div>`}
+function evCard(e,i,w){const done=!!DONE[e.rk],t=bare(e.p);
+const body=e.g?e.g.map(g=>`<p class="rh">${esc(g[0])}</p>${rwTiles(g[1])}`).join(''):e.id&&RWD[e.id]?rwTiles(e.id):`<div class="nt wide">${ICO.card}<span>Carta a caso</span></div>`;
+return `<article class="ev${done?' done':''}" id="ev-${e.key}" style="--i:${i};--wc:${w.c};--on:${w.on}"><div class="eh">${tile(e.p)}<div><p class="ea"><span class="chip ar2">${esc(e.a)}</span><span class="ring sm">${esc(e.x)}</span></p><h3>${esc(t)}</h3><p class="do">${esc(e.d)}</p></div></div>${body}<div class="meta">${chk(e.rk,'Fatto')}</div></article>`}
+function spCard(s,i,w){const id=norm(s[0]),rk='e:'+id,done=!!DONE[rk];
+return `<article class="ev sp${done?' done':''}" id="ev-${id}" style="--i:${i};--wc:${w.c};--on:${w.on}"><div class="eh">${tile(s[0])}<div><p class="ea"><span class="chip ar2">${esc(s[1])}</span></p><h3>${esc(s[0])}</h3><p class="do">Dopo ogni vittoria, a volte ti dà una di queste carte.</p></div></div>${rwTiles(id)}<div class="meta">${chk(rk,'Fatto')}</div></article>`}
+function rewWorld(x,wi){const w=WBY[x.w];let i=0;
+return `<section class="rws" id="w-${w.id}" style="--wc:${w.c};--on:${w.on}"><header class="rwh"><span class="md sm" style="--mc:${w.c}"><span class="em"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${EM[w.id]}</svg></span></span><div><p class="num">Mondo ${wi+1} di 6</p><h3>${esc(w.n)}</h3></div></header>
+${x.ev.length?`<h4 class="rt">Eventi speciali</h4><div class="evs">${x.ev.map(e=>evCard(e,i++,w)).join('')}</div>`:''}
+${x.sp.length?`<h4 class="rt">Spiriti: carte dopo il duello</h4><div class="evs">${x.sp.map(s=>spCard(s,i++,w)).join('')}</div>`:''}
+${x.nosp?`<p class="hint">${esc(x.nosp)}</p>`:''}</section>`}
 
 function animeView(){prevC=null;const md=MONS.filter(m=>DONE[m.r.rk]).length;
 return `<section class="band" style="--wc:#364fc7;--on:#fff"><div class="wrap"><div class="wt"><div><h1>Personaggi dell'anime</h1><p class="sub">Si sbloccano con i record di gioco: contano tutti i duelli, anche in WC. I 9 monumenti: 6 sbloccano Joey, tutti e 9 Yami Yugi, il Kimono e l'acconciatura 12.</p></div><div class="prog"><b>${md} / 9</b><span>monumenti</span></div></div>
@@ -528,7 +600,9 @@ W.forEach(w=>{const rs=w.rows.filter(r=>hit(r.w)||hit(r.g)||hit(r.d)||hit(r.n)||
 const ps=PK.filter(p=>hit(p[0])||hit(p[1]));
 const pc=q.length>1?Object.keys(PIN).filter(k=>{const n=(ENT[k]&&ENT[k].n)||'';return n?hit(n):false}):[];if(ps.length)out+=`<h2>Buste</h2><div class="grid-pk">${ps.map(p=>packCard(p,i++)).join('')}</div>`;
 if(pc.length)out+=`<h2>Carte nelle buste</h2><p class="sub" style="margin:0">Tocca una carta per vedere in quali buste si trova.</p><div class="pcg wide">${pc.slice(0,60).map(k=>tile(ENT[k].n)).join('')}</div>${pc.length>60?`<p class="hint">Altre ${pc.length-60}: scrivi un nome più preciso.</p>`:''}`;
-const ss=SRC.filter(r=>hit(r.w)||hit(r.g)||hit(r.d)||hit(r.n));if(ss.length)out+=`<h2>Carte da Duel World</h2><div class="list">${ss.map(r=>step(r,i++,r.c?WBY[r.c]:{c:'#0b7285',on:'#fff'})).join('')}</div>`;
+const rcards=id=>(RWD[id]||[]).some(c=>hit(c[0]));let rv='';
+REW.forEach(x=>{const w=WBY[x.w];x.ev.forEach(e=>{if(hit(bare(e.p))||hit(e.a)||hit(e.d)||(e.g?e.g.some(g=>rcards(g[1])):rcards(e.id)))rv+=evCard(e,i++,w)});x.sp.forEach(s=>{if(hit(s[0])||rcards(norm(s[0])))rv+=spCard(s,i++,w)})});
+if(rv)out+=`<h2>Carte vinte in Duel World</h2><div class="evs">${rv}</div>`;
 const as=AN.filter(a=>hit(a.p)||hit(a.s)||hit(a.t)||hit(a.tp));if(as.length)out+=`<h2>Anime</h2><div class="list">${as.map(a=>`<div class="ar" style="--i:${i++}">${tile(a.p)}<div><h3>${esc(bare(a.p))}</h3><dl>${a.s?`<div><dt>Single Duel</dt><dd>${esc(a.s)}</dd></div>`:''}${a.t?`<div><dt>Tag Duel</dt><dd>${a.tp?tile(a.tp):''}<span>${esc(a.t)}</span></dd></div>`:''}</dl></div></div>`).join('')}</div>`;
 return `<div class="wrap"><h2>Risultati per “${esc(q)}”</h2>${out||'<p class="empty">Nessun risultato. Prova con una parte del nome, per esempio “Kaiba” o “Dragon”.</p>'}</div>`}
 
@@ -536,7 +610,12 @@ function render(anim){const q=$('#q').value.trim().toLowerCase();let v=location.
 const isW=WID.includes(v);document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===(isW?'mondi':v)));
 const m=$('#app');m.classList.toggle('still',!anim);
 m.innerHTML=q.length>1?searchView(q):isW?worldView(v):v==='buste'?packsView():v==='carte'?cardsView():animeView();
-$('#tabm').setAttribute('href','#'+LASTW);document.body.classList.toggle('nonames',!NAMES)}
+$('#tabm').setAttribute('href','#'+LASTW);document.body.classList.toggle('nonames',!NAMES);reveal(anim)}
+let io=null;
+function reveal(anim){const els=document.querySelectorAll('#app .ev,#app .rwh');
+if(!anim||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){els.forEach(e=>e.classList.add('in'));return}
+if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.body.classList.add('io');els.forEach(e=>io.observe(e))}
 
 function refreshTiles(){document.querySelectorAll('.tile[data-k]').forEach(t=>{const k=t.dataset.k,src=imgSrc(k),art=t.querySelector('.art'),im=art.querySelector('img');
 if(src){if(!im||im.getAttribute('src')!==src){art.textContent='';const i=new Image();i.alt='';i.src=src;art.append(i)}}else if(im){art.textContent='';const s=document.createElement('span');s.className='ini';s.textContent=ini(ENT[k]?ENT[k].n:'');art.append(s)}
@@ -563,8 +642,10 @@ if(note)return `<div class="pc"><h4>Contenuto</h4><p class="hint">${esc(note[0])
 if(!list||!list.length)return '';
 const groups=['UR','SR','R','C',''].map(r=>[r,list.filter(c=>c[1]===r)]).filter(g=>g[1].length);
 return `<div class="pc"><h4>Contiene ${list.length} carte</h4>${groups.map(([r,cs])=>`<p class="rh"><span class="rb r-${r||'x'}">${RN[r]}</span> ${cs.length}</p><div class="pcg">${cs.map(c=>tile(c[0])).join('')}</div>`).join('')}</div>`}
-function inPacks(k){const ps=PIN[k];if(!ps)return '';
-return `<div class="pc"><h4>Nelle buste</h4><div class="pin">${ps.map(([pk,r])=>{const e=ENT[pk];return `<button class="pl" type="button" data-p="${esc(pk)}">${e?esc(e.n):esc(pk)}<span class="rb r-${r||'x'}">${RN[r]}</span></button>`}).join('')}</div></div>`}
+function inWorld(k){const rs=RIN[k];if(!rs)return '';
+return `<div class="pc"><h4>In Duel World</h4><div class="pin">${rs.map(r=>`<button class="pl" type="button" data-go="${esc(r.id)}"><i class="wd" style="background:${r.w.c}"></i>${esc(r.t)}<span class="chip">${esc(r.w.n)} · ${esc(r.a)}</span></button>`).join('')}</div></div>`}
+function inPacks(k){const ps=PIN[k];if(!ps)return inWorld(k);
+return inWorld(k)+`<div class="pc"><h4>Nelle buste</h4><div class="pin">${ps.map(([pk,r])=>{const e=ENT[pk];return `<button class="pl" type="button" data-p="${esc(pk)}">${e?esc(e.n):esc(pk)}<span class="rb r-${r||'x'}">${RN[r]}</span></button>`}).join('')}</div></div>`}
 function openTile(k,back){const e=ENT[k];if(!e)return;cur=k;const src=imgSrc(k);
 const q=ALIAS[e.n]||e.n;const url='https://yugipedia.com/index.php?search='+encodeURIComponent(e.k==='p'?q+' World Championship 2008':q)+(e.k==='p'?'':'&go=Go');
 const fake=e.k==='p'?e.n:(e.k==='h'?'@':e.k==='n'?'!':'')+e.n;
@@ -595,10 +676,15 @@ if(!k){miss.push(f.name);continue}
 try{await putImage(k,f);ok++;toast(`Caricate ${ok} di ${files.length}…`)}catch(e){miss.push(f.name)}}
 refreshTiles();toast(`${ok} immagini abbinate${miss.length?` · non riconosciute: ${miss.slice(0,4).join(', ')}${miss.length>4?'…':''}`:''}`)}
 
+let pend=null;
+function goTo(id){closeSheet();if($('#q').value){$('#q').value='';$('#sbar').hidden=true}
+const show=()=>{const el=document.getElementById(id);if(!el)return;el.classList.add('in');el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});if(el.classList.contains('ev')){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}};
+if(location.hash!=='#carte'||!document.getElementById(id)){pend=show;if(location.hash==='#carte')render(false),show(),pend=null;else location.hash='carte'}else show()}
 document.addEventListener('click',ev=>{const t=ev.target;
 if(t.closest('[data-close]')||t===$('#sheet')){closeSheet();return}
 const c=t.closest('.chk');if(c){const rk=c.dataset.r;if(DONE[rk])delete DONE[rk];else DONE[rk]=1;saveDone();const y=scrollY;render(false);scrollTo(0,y);document.querySelectorAll('.chk[data-r="'+CSS.escape(rk)+'"]').forEach(b=>b.classList.add('popa'));return}
 if(t.closest('#rm')&&cur){const k=cur,id=IMG[k];if(id){delete IMG[k];saveImgs();if(assets)assets.delete(id).catch(()=>{})}delete IMGL[k];saveLocal();refreshTiles();closeSheet();toast(BIN[k]||PIMG[k]?'Torna l\'immagine della guida':'Immagine rimossa');return}
+const go=t.closest('[data-go]');if(go){goTo(go.dataset.go);return}
 const pl=t.closest('[data-p]');if(pl&&t.closest('.sh')){openTile(pl.dataset.p);return}
 const inner=t.closest('.pcg .tile');if(inner){const from=cur;openTile(inner.dataset.k,ENT[from]&&ENT[from].k==='p'?from:null);return}
 const tl=t.closest('.tile');if(tl&&!tl.closest('.sh')){const k=tl.dataset.k;if(k[0]==='p'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){tl.classList.remove('tear');void tl.offsetWidth;tl.classList.add('tear');setTimeout(()=>{tl.classList.remove('tear');openTile(k)},360)}else openTile(k)}});
@@ -611,7 +697,7 @@ $('#sbtn').innerHTML=ICO.search;$('#ibtn').innerHTML=ICO.image;
 $('#ibtn').addEventListener('click',openHelp);
 $('#sbtn').addEventListener('click',()=>{const b=$('#sbar'),o=b.hidden;b.hidden=!o;$('#sbtn').setAttribute('aria-expanded',String(o));if(o)$('#q').focus();else{$('#q').value='';render(false)}});
 let tq;$('#q').addEventListener('input',()=>{clearTimeout(tq);tq=setTimeout(()=>render(false),160)});
-addEventListener('hashchange',()=>{if($('#q').value){$('#q').value='';$('#sbar').hidden=true}closeSheet();render(true);scrollTo(0,0)});
+addEventListener('hashchange',()=>{if($('#q').value){$('#q').value='';$('#sbar').hidden=true}closeSheet();render(true);scrollTo(0,0);if(pend){const f=pend;pend=null;setTimeout(f,60)}});
 
 (function(){const T=10,pts=[];for(let i=0;i<=T*2;i++)pts.push(`${(i/(T*2)*100).toFixed(2)}% ${i%2?3:0}%`);for(let i=T*2;i>=0;i--)pts.push(`${(i/(T*2)*100).toFixed(2)}% ${i%2?97:100}%`);
 const s=document.createElement('style');s.textContent=`.t-p:not(.has) .art{clip-path:polygon(${pts.join(',')})}`;document.head.append(s)})();
