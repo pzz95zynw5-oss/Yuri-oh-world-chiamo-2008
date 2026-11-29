@@ -15,8 +15,15 @@ e aggiungi la sua copertina in `index.html` (la pagina iniziale).
 
 Grafica nello stile delle finestre di Dragon Quest. Prologo e capitoli 1–6 passo per passo, con tesori,
 consigli, cose da non perdere e schede dei boss (HP, attacchi, punti deboli, strategia); la pagina
-*Chi fa cosa* spiega il ruolo di ogni personaggio e le sue magie. Tutto il contenuto sta in `dq4/data.js`.
-Testi originali; trama, tesori e statistiche da [Dragon Quest Wiki](https://dragon-quest.org/).
+*Chi fa cosa* ha una pagina per ogni personaggio in stile guida cartacea (illustrazione, statistiche
+iniziali e massime, magie imparate, tutto l'equipaggiamento che può usare con le immagini degli oggetti) e
+*Equipaggiamento* è il catalogo di armi, armature, scudi, elmi e accessori con chi può usarli.
+
+- `dq4/data.js`: capitoli, personaggi, magie e consigli (testi in italiano scritti a mano)
+- `dq4/gear.js` e `dq4/img/`: statistiche, equipaggiamento e immagini, generati da
+  `node dq4/tools/fetch-dq4.mjs` (dati e immagini da [Dragon Quest Wiki](https://dragon-quest.org/))
+
+Testi originali; trama, tesori e statistiche da Dragon Quest Wiki.
 
 ## Yu-Gi-Oh! World Championship 2008 (`wc2008/`)
 
