@@ -22,6 +22,13 @@ iniziali e massime, magie imparate, tutto l'equipaggiamento che può usare con l
 - `dq4/data.js`: capitoli, personaggi, magie e consigli (testi in italiano scritti a mano)
 - `dq4/gear.js` e `dq4/img/`: statistiche, equipaggiamento e immagini, generati da
   `node dq4/tools/fetch-dq4.mjs` (dati e immagini da [Dragon Quest Wiki](https://dragon-quest.org/))
+- `dq4/world.js`: per ogni luogo della guida negozi con prezzi, mostri per capitolo, nomi italiani,
+  e le immagini di oggetti, mostri e boss; generato da `node dq4/tools/fetch-world.mjs`
+  (da rilanciare quando aggiungi luoghi o tesori in `data.js`)
+
+I percorsi dettagliati dei capitoli 1–3 (posizione esatta dei tesori) vengono da
+[StrategyWiki](https://strategywiki.org/wiki/Dragon_Warrior_IV); per i capitoli 4–6 la guida indica
+il luogo del tesoro quando la fonte lo riporta.
 
 Testi originali; trama, tesori e statistiche da Dragon Quest Wiki.
 
