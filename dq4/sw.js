@@ -1,6 +1,6 @@
 // Offline: la pagina dalla rete quando c'è (così vedi gli aggiornamenti), altrimenti dalla cache.
-const CACHE = 'dq4-v3';
-const CORE = ['./', 'index.html', 'data.js', 'gear.js', 'world.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png'];
+const CACHE = 'dq4-v4';
+const CORE = ['./', 'index.html', 'data.js', 'gear.js', 'world.js', 'bestiary.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('dq4-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

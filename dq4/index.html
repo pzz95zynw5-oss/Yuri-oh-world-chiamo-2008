@@ -191,6 +191,56 @@ button{font:inherit;color:inherit}
 .rl span{font:700 11.5px/1 'Barlow Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase;background:var(--c);color:#fff;border-radius:5px;padding:4px 6px}
 .tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
 .tips .pn p{margin:0;padding:10px 12px}
+.phs{display:grid;gap:14px}
+.ph2{border:2px solid color-mix(in srgb,var(--c) 45%,#c8a85a);border-radius:14px;overflow:hidden;background:rgba(255,253,242,.85)}
+.ph2>header{display:flex;align-items:center;gap:10px;padding:6px 12px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 18%,#fff6dc),#fffaf0);border-bottom:1px solid var(--line)}
+.ph2>header b{font:800 17px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.03em;text-transform:uppercase;color:var(--c2)}
+.ph2>header i{font-style:normal;margin-left:auto;font:700 13px 'Barlow Condensed',sans-serif;color:#fff;background:var(--c);border-radius:999px;padding:3px 9px}
+.slot{font:700 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.tot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 12px;border-top:1px solid var(--line);font:700 14px 'Barlow Condensed',sans-serif}
+.tot .bar2{height:10px;border-radius:99px;background:rgba(0,0,0,.1);overflow:hidden}
+.tot .bar2 i{display:block;height:100%;width:0;border-radius:99px;animation:gro 1s .3s cubic-bezier(.2,.8,.2,1) forwards}
+.tot .a i{background:linear-gradient(90deg,#b03a2e,#f08c00)}.tot .d i{background:linear-gradient(90deg,#1c5fa8,#4dabf7)}
+.ph2 .nt{margin:0;padding:8px 12px;font-size:14px;color:#4d4330;border-top:1px dashed var(--line)}
+.prio{display:flex;flex-wrap:wrap;gap:6px}
+.prio span{font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase;background:#fff;border:2px solid var(--c);color:var(--c2);border-radius:999px;padding:6px 10px}
+.prio span:first-child{background:var(--c);color:#fff}
+.bcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.bc{display:grid;grid-template-columns:110px minmax(0,1fr);text-decoration:none;color:var(--ink);border-radius:18px;overflow:hidden;border:3px solid color-mix(in srgb,var(--c) 50%,#c8a85a);background:#fff9e6;animation:rise .5s both;animation-delay:calc(var(--k) * 60ms)}
+.bc .im{background:radial-gradient(circle at 50% 40%,#fff,color-mix(in srgb,var(--c) 30%,#fff3cf));display:grid;place-items:center}
+.bc .im img{width:100%;height:150px;object-fit:contain;mix-blend-mode:multiply}
+.bc .tx{padding:8px 10px;display:grid;gap:6px;align-content:start}
+.bc h2{margin:0;font:800 19px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--c2)}
+.bc .ics{display:flex;flex-wrap:wrap;gap:4px}
+.bc .ics img{width:34px;height:34px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:7px;padding:2px}
+.bc p{margin:0;font:700 14px 'Barlow Condensed',sans-serif;color:var(--mut)}
+/* bestiario */
+.flt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px}
+.flt input{flex:1 1 220px;min-height:44px;border:2px solid var(--line);border-radius:999px;padding:0 16px;font:16px Barlow,sans-serif;background:#fffdf4;color:var(--ink)}
+.flt input:focus{outline:3px solid #4c6ef5;outline-offset:1px}
+.flt button{min-height:40px;border:2px solid var(--line);background:rgba(255,255,255,.7);border-radius:999px;padding:0 12px;font:700 14px 'Barlow Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.flt button.on{background:var(--c);border-color:var(--c);color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.mc{display:grid;justify-items:center;gap:2px;padding:10px 6px 8px;border-radius:14px;border:2px solid var(--line);background:rgba(255,253,242,.85);text-decoration:none;color:var(--ink);text-align:center;transition:transform .15s}
+.mc:hover{transform:translateY(-3px)}
+.mc[hidden]{display:none}
+.mc:focus-visible{outline:3px solid #4c6ef5;outline-offset:2px}
+.mc.boss{border-color:#e08a83;background:#fff3ee}
+.mc span{display:grid;place-items:center;width:86px;height:86px}
+.mc img{max-width:86px;max-height:86px;mix-blend-mode:multiply}
+.mc:hover img{animation:bob 1.2s ease-in-out infinite}
+.mc em{font-style:normal;font:700 12px 'Barlow Condensed',sans-serif;color:var(--mut)}
+.mc b{font:700 15px/1.15 'Barlow Condensed',sans-serif}
+.mc small{font-size:12px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips span{font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:3px 8px}
+.chips span.m{border-color:#9b8de0;background:#f1eefe}
+.rs{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 12px;font-size:14px}
+.rs .bar2{height:9px;border-radius:99px;background:rgba(0,0,0,.1);overflow:hidden}
+.rs .bar2 i{display:block;height:100%;width:0;border-radius:99px;background:var(--rc);animation:gro .9s .3s cubic-bezier(.2,.8,.2,1) forwards}
+.rs em{font-style:normal;font:700 12.5px 'Barlow Condensed',sans-serif;color:var(--rc)}
+.bigart{display:grid;place-items:center;min-height:220px;border-radius:16px;background:radial-gradient(circle at 50% 40%,#fff,color-mix(in srgb,var(--c) 25%,#fff3cf));border:3px solid color-mix(in srgb,var(--c) 45%,#c8a85a)}
+.bigart img{max-width:85%;max-height:300px;mix-blend-mode:multiply;animation:pop .8s .2s cubic-bezier(.2,1.4,.4,1) both,bob 2.6s 1s ease-in-out infinite}
 #toast{position:fixed;left:50%;bottom:18px;z-index:60;width:min(92vw,440px);transform:translate(-50%,160%);transition:transform .25s steps(4)}
 #toast.on{transform:translate(-50%,0)}
 .foot{color:#b8bfdc;font-size:13.5px;padding:6px 0 40px}
@@ -206,6 +256,7 @@ button{font:inherit;color:inherit}
 <script src="data.js"></script>
 <script src="gear.js"></script>
 <script src="world.js"></script>
+<script src="bestiary.js"></script>
 <script>
 {
 const G=window.DQ4,CH=G.chapters,PB=Object.fromEntries(G.party.map(p=>[p.id,p]));
@@ -239,7 +290,7 @@ const WHO={};for(const [id,c] of Object.entries(GG.chars))for(const list of Obje
 const whoFaces=n=>(WHO[n]||[]).length?`<span class="who2">${WHO[n].map(id=>art(id)?`<img src="${art(id)}" alt="${esc(PB[id]?PB[id].n:id)}" title="${esc(PB[id]?PB[id].n:id)}" style="--cc:${pc(id)}">`:`<i style="--cc:${pc(id)}">${id.slice(0,2)}</i>`).join('')}</span>`:'';
 
 // linguette
-const VIEWS=[['title','Indice'],...CH.map(c=>[c.id,c.id==='p'?'Prologo':'Cap. '+c.id.slice(1)]),['party','Personaggi'],['gear','Equipaggiamento'],['tips','Consigli']];
+const VIEWS=[['title','Indice'],...CH.map(c=>[c.id,c.id==='p'?'Prologo':'Cap. '+c.id.slice(1)]),['party','Personaggi'],['build','Build'],['gear','Equipaggiamento'],['mon','Mostri'],['tips','Consigli']];
 function tabs(v,col){$('#cmd').innerHTML=`<a class="home" href="../">◀ Guide</a>`+VIEWS.map(([id,n])=>`<a href="#${id}"${id===v?` class="on" aria-current="page" style="--tc:${col||'#7a4b00'}"`:''}>${esc(n)}</a>`).join('');const on=$('#cmd .on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
 
 // ---- indice
@@ -248,6 +299,8 @@ return `<section class="bk" style="--c:#7a5a1e"><div class="cover"><h1 class="lo
 <p>La guida passo per passo: dove andare, dove sono i tesori, cosa comprare, quali mostri trovi e come battere i boss.</p><a class="btn" href="#${next.id}">${started?'Continua':'Inizia'}: ${esc(next.num)} ▶</a></div>
 <div class="toc"><h2>Indice</h2><ul class="tocl">${CH.map(c=>{const [d,t]=prog(c);return `<li><a href="#${c.id}" style="--cc:${c.col};--k:${k++}"><span class="dot"></span><span><b>${esc(c.num)}</b><small>${esc(c.t)}</small></span><em>${d}/${t}</em></a></li>`}).join('')}
 <li><a href="#party" style="--cc:#7a5a1e;--k:${k++}"><span class="dot"></span><span><b>Personaggi</b><small>Chi fa cosa, statistiche, magie</small></span><em>${G.party.length}</em></a></li>
+<li><a href="#build" style="--cc:#b03a2e;--k:${k++}"><span class="dot"></span><span><b>Build</b><small>Cosa equipaggiare a ogni fase, con le statistiche</small></span><em>▶</em></a></li>
+<li><a href="#mon" style="--cc:#5b4bb0;--k:${k++}"><span class="dot"></span><span><b>Mostri</b><small>Bestiario: ${(window.DQ4M||[]).length} mostri con statistiche e punti deboli</small></span><em>▶</em></a></li>
 <li><a href="#gear" style="--cc:#2f5f9e;--k:${k++}"><span class="dot"></span><span><b>Equipaggiamento</b><small>Armi, armature, scudi, elmi, accessori</small></span><em>▶</em></a></li>
 <li><a href="#tips" style="--cc:#2f7d4a;--k:${k++}"><span class="dot"></span><span><b>Consigli generali</b><small>Carro, Mini medal, semi, cose da non perdere</small></span><em>▶</em></a></li></ul></div></section>`}
 
@@ -260,10 +313,10 @@ return `<div class="boss"><div class="bh"><span>BOSS</span><b>${esc(b.n)}</b></d
 function tesBox(tes){return `<section class="pn"><h3>${svg('coin')} Tesori</h3><table class="tb"><tbody>${tes.map(t=>{const [n,w]=Array.isArray(t)?t:[t,''];return `<tr>${iconCell(n)}<td class="n">${nameCell(n)}</td><td class="s">${esc(w)}</td></tr>`}).join('')}</tbody></table></section>`}
 function shopBox(w,ch){const p=W.places[w];if(!p||!p.shops.length)return'';const sh=p.shops.filter(s=>!s.ch||s.ch.includes(ch));if(!sh.length)return'';
 const lab={arma:'Armi',armatura:'Armature',oggetti:'Oggetti'};
-return `<details class="pn"><summary>🛒 Negozi di ${esc(p.it||w)}</summary>${sh.map(s=>`<table class="tb"><thead><tr><th></th><th>${lab[s.t]||s.t}</th><th>Prezzo</th><th class="hs">${s.t==='oggetti'?'':'Bonus · chi lo usa'}</th></tr></thead><tbody>${s.items.map(([n,pr,at])=>`<tr>${iconCell(n)}<td class="n">${nameCell(n)}<div class="s mob">${at?esc(bonus(at))+' ':''}${whoFaces(n)}</div></td><td class="v">${pr?Number(pr).toLocaleString('it-IT')+' G':''}</td><td class="s spc">${at?`<b class="v">${esc(bonus(at))}</b> `:''}${whoFaces(n)}</td></tr>`).join('')}</tbody></table>`).join('')}</details>`}
+return `<details class="pn"><summary>🛒 Negozi di ${esc(p.it||w)}</summary>${sh.map(s=>`<table class="tb"><thead><tr><th></th><th>${lab[s.t]||s.t}${s.lab?` · ${esc(s.lab)}`:''}</th><th>Prezzo</th><th class="hs">${s.t==='oggetti'?'':'Bonus · chi lo usa'}</th></tr></thead><tbody>${s.items.map(([n,pr,at])=>`<tr>${iconCell(n)}<td class="n">${nameCell(n)}<div class="s mob">${at?esc(bonus(at))+' ':''}${whoFaces(n)}</div></td><td class="v">${pr?Number(pr).toLocaleString('it-IT')+' G':''}</td><td class="s spc">${at?`<b class="v">${esc(bonus(at))}</b> `:''}${whoFaces(n)}</td></tr>`).join('')}</tbody></table>`).join('')}</details>`}
 function monBox(w,ch,dungeon){const p=W.places[w];if(!p)return'';const pick=sec=>sec?(sec[ch]||sec['*']||[]):[];
 let list=pick(p.mon.in),lab='Mostri della zona';if(!list.length){list=pick(p.mon.near);lab='Mostri nei dintorni'}if(!list.length)return'';
-return `<details class="pn"${dungeon?' open':''}><summary>👾 ${lab}</summary><div class="mons">${list.map((m,k)=>{const x=W.mons[m]||{},it=x.it&&x.it!==m?x.it:null;return `<div class="mn2" style="--k:${k}"><span>${x.src?`<img src="${esc(x.src)}" alt="" loading="lazy">`:''}</span>${esc(it||m.replace(/ \(.*\)$/,''))}${it?`<small>${esc(m)}</small>`:''}</div>`}).join('')}</div></details>`}
+return `<details class="pn"${dungeon?' open':''}><summary>👾 ${lab}</summary><div class="mons">${list.map((m,k)=>{const x=W.mons[m]||{},it=x.it&&x.it!==m?x.it:null;const bid=MPAGE[m];return `<${bid?`a href="#mon-${bid}"`:'div'} class="mn2" style="--k:${k};text-decoration:none;color:inherit"><span>${x.src?`<img src="${esc(x.src)}" alt="" loading="lazy">`:''}</span>${esc(it||m.replace(/ \(.*\)$/,''))}${it?`<small>${esc(m)}</small>`:''}</${bid?'a':'div'}>`}).join('')}</div></details>`}
 function chapterView(id){const c=CH.find(x=>x.id===id),ix=CH.indexOf(c),[d,t]=prog(c),ch=c.id==='p'?'5':c.id.slice(1),many=c.who.length>3;
 return `<section class="bk" style="--c:${c.col}"><span class="tabv">PROCEDURA</span>
 <div class="rib"><h1>${esc(c.num)}</h1><div class="ocb"><span>${esc(c.t)}</span><span>${t} passi</span></div></div>
@@ -293,7 +346,7 @@ return `<section class="bk" style="--c:${p.col}"><span class="tabv">PERSONAGGI</
 <div class="rib"><h1>${esc(p.n)}</h1><div class="ocb"><span>Occupazione: <b>${esc(p.job)}</b></span><span>Sesso: <b>${esc(p.sex)}</b></span></div></div>
 <div class="pgr"><div class="stack"><div class="art">${art(id)?`<img src="${art(id)}" alt="${esc(p.n)}">`:''}<p>${esc(p.d)}</p></div>${p.tip?`<div class="box tip"><b>Consiglio</b>${esc(p.tip)}</div>`:''}
 <p style="margin:12px 0 0;font-size:14px;color:var(--mut)">Capitoli: ${esc(p.ch)}${itn&&itn!==p.n?` · Nella versione italiana: <b>${esc(itn)}</b>`:''}</p></div>
-<div class="stack">${Object.keys(st).length?`<section class="pn"><h3>Statistiche iniziali</h3><div class="sg">${stats}</div>${st['Initial gear']?`<p class="ini2"><b>Equipaggiamento iniziale:</b> ${esc(st['Initial gear'][0])}</p>`:''}</section>`:''}${mag}${gear}</div></div>
+<div class="stack">${buildBox(id)}${Object.keys(st).length?`<section class="pn"><h3>Statistiche iniziali</h3><div class="sg">${stats}</div>${st['Initial gear']?`<p class="ini2"><b>Equipaggiamento iniziale:</b> ${esc(st['Initial gear'][0])}</p>`:''}</section>`:''}${mag}${gear}</div></div>
 <nav class="nav2">${prev?`<a class="btn" href="#pg-${prev.id}">◀ ${esc(prev.n.split(' ')[0])}</a>`:'<a class="btn" href="#party">◀ Tutti</a>'}${next?`<a class="btn" href="#pg-${next.id}">${esc(next.n.split(' ')[0])} ▶</a>`:'<a class="btn" href="#gear">Equipaggiamento ▶</a>'}</nav></section>`}
 function gearView(cat){const t=CAT.find(c=>c[0]===cat)?cat:'arma',map={};
 for(const c of Object.values(GG.chars))for(const [ty,list] of Object.entries(c.eq||{}))if(ty===t)for(const [n,b] of list)map[n]=b;
@@ -303,6 +356,74 @@ return `<section class="bk" style="--c:#2f5f9e"><span class="tabv">OGGETTI</span
 <section class="pn"><h3>${CAT.find(c=>c[0]===t)[1]}</h3><table class="tb"><thead><tr><th></th><th>Nome</th><th>Bonus</th><th class="hs">Speciale · chi lo usa</th></tr></thead><tbody>
 ${rows.map(([n,b])=>{const sp=spec(n)?esc(spec(n)):'';return `<tr>${iconCell(n)}<td class="n">${nameCell(n)}${price(n)?`<small>${price(n)}</small>`:''}<div class="s mob">${sp?sp+'<br>':''}${whoFaces(n)}</div></td><td class="v">${esc(bonus(b))}</td><td class="s spc">${sp?sp+'<br>':''}${whoFaces(n)}</td></tr>`}).join('')}
 </tbody></table></section></section>`}
+// ---- dove si trova un oggetto: negozi e tesori della procedura
+const SRC={};
+for(const c of CH)for(const s of c.steps){const p=W.places[s.w],pn=p&&p.it||s.w;
+  for(const t of s.tes||[]){const [n,w]=Array.isArray(t)?t:[t,''];(SRC[n]||(SRC[n]=[])).push(`${c.num}: ${w||pn}${w&&!/\b(?:a|di|nel|nella)\b/.test(w)?' ('+pn+')':''}`)}
+  if(p)for(const sh of p.shops)if(!sh.ch||sh.ch.includes(c.id.slice(1)))for(const [n,pr] of sh.items){const k=`${c.num}: negozio di ${pn}${sh.lab?' – '+sh.lab.toLowerCase():''} · ${Number(pr).toLocaleString('it-IT')} G`;(SRC[n]||(SRC[n]=[])).includes(k)||(SRC[n]||(SRC[n]=[])).push(k)}}
+const where=(n,manual)=>manual||(SRC[n]&&SRC[n][0])||'';
+const SLOT=[['arma','Arma'],['armatura','Armatura'],['scudo','Scudo'],['elmo','Elmo'],['accessorio','Accessorio']];
+function bonusOf(id,n){for(const list of Object.values((GG.chars[id]||{}).eq||{}))for(const [x,b] of list)if(x===n)return b;return''}
+function totals(id,eq){let a=0,d=0;const other=[];for(const [t,[n]] of Object.entries(eq)){const b=bonusOf(id,n),m=b.match(/^(Attack|Defen[cs]e)\s*\+(\d+)(?:\s*→\s*\+(\d+))?/);if(m){const v=+(m[3]||m[2]);if(/Att/.test(m[1]))a+=v;else d+=v}else if(b)other.push(bonus(b))}return {a,d,other}}
+const MAXA=150,MAXD=230;
+function buildBox(id){const b=G.builds[id];if(!b)return'';const p=PB[id];
+return `<section class="pn" id="build"><h3>⚔ Build consigliata</h3><div style="padding:12px;display:grid;gap:12px">
+<p style="margin:0">${esc(b.ruolo)}</p><div><div class="slot" style="margin-bottom:6px">Statistiche da curare</div><div class="prio">${b.stat.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
+<div class="box tip"><b>Semi</b>${esc(b.semi)}</div><div class="box tip" style="background:#eef3fb;border-color:#8fb3e0"><b style="color:#1c5fa8">In battaglia</b>${esc(b.tattica)}</div>
+<div class="phs">${b.fasi.map(f=>{const t=totals(id,f.eq);return `<article class="ph2"><header><b>${esc(f.t)}</b><i>ATT +${t.a} · DIF +${t.d}</i></header>
+<table class="tb"><tbody>${SLOT.filter(([k])=>f.eq[k]).map(([k,l])=>{const [n,man]=f.eq[k];return `<tr>${iconCell(n)}<td class="n"><span class="slot">${l}</span><br>${nameCell(n)}<div class="s mob">${esc(where(n,man))}</div></td><td class="v">${esc(bonus(bonusOf(id,n)))}</td><td class="s spc">${esc(where(n,man))}</td></tr>`}).join('')}</tbody></table>
+<div class="tot"><span>ATT</span><span class="bar2 a"><i style="--w:${Math.min(100,t.a/MAXA*100)}%"></i></span><span>+${t.a}</span><span>DIF</span><span class="bar2 d"><i style="--w:${Math.min(100,t.d/MAXD*100)}%"></i></span><span>+${t.d}</span>${t.other.length?`<span>Altro</span><span style="grid-column:span 2">${esc(t.other.join(' · '))}</span>`:''}</div>
+${f.nota?`<p class="nt">${esc(f.nota)}</p>`:''}</article>`}).join('')}</div></div></section>`}
+function buildView(){let k=0;return `<section class="bk" style="--c:#b03a2e"><span class="tabv">BUILD</span><div class="rib"><h1>Build</h1><div class="ocb"><span>Cosa equipaggiare a ogni fase</span><span>Con ATT e DIF totali</span></div></div>
+<p style="margin:0 0 16px;max-width:72ch">Per ogni personaggio: le statistiche su cui puntare, a chi dare i semi, come usarlo in battaglia e l'equipaggiamento consigliato dall'inizio alla fine, con dove trovare ogni pezzo e il bonus totale di attacco e difesa.</p>
+<div class="bcs">${Object.keys(G.builds).map(id=>{const p=PB[id],b=G.builds[id],last=b.fasi[b.fasi.length-1],t=totals(id,last.eq);return `<a class="bc" href="#pg-${id}" style="--c:${p.col};--c2:color-mix(in srgb,${p.col} 70%,#000);--k:${k++}"><div class="im">${art(id)?`<img src="${art(id)}" alt="" loading="lazy">`:''}</div><div class="tx"><h2>${esc(p.n)}</h2><div class="ics">${SLOT.filter(([s])=>last.eq[s]).map(([s])=>IMG(last.eq[s][0])?`<img src="${esc(IMG(last.eq[s][0]))}" alt="" title="${esc(last.eq[s][0])}">`:'').join('')}</div><p>Fine gioco: ATT +${t.a} · DIF +${t.d}</p><p style="font-weight:600;font-family:Barlow;color:var(--ink);font-size:13.5px">${esc(b.ruolo)}</p></div></a>`}).join('')}</div></section>`}
+
+// ---- bestiario
+const BM=window.DQ4M||[],BMI=Object.fromEntries(BM.map(m=>[m.id,m])),MPAGE={};for(const m of BM)if(!MPAGE[m.page])MPAGE[m.page]=m.id;
+const SK={'Flees':'Scappa','Desperate attack':'Attacco disperato','Acts twice per turn':'Agisce due volte per turno','Acts twice per turn.':'Agisce due volte per turno','Occasionally acts twice per turn':'A volte agisce due volte','Occasionally acts twice per turn.':'A volte agisce due volte','Calls for backup':'Chiama rinforzi','Flame Ball':'Palla di fuoco','Defend':'Si difende','War Cry':'Grido di guerra (paralizza dalla paura)','Paralysis Attack':'Attacco paralizzante','Cool Breath':'Soffio freddo','Chilly Breath':'Soffio gelido','Muster Strength':'Raccoglie le forze (colpo potente)','Sweet Breath':'Soffio soporifero','Recovers 20 HP per turn':'Recupera 20 HP a turno','Recovers 50 HP per turn':'Recupera 50 HP a turno','Recovers 100 HP per turn':'Recupera 100 HP a turno','Poison Attack':'Attacco velenoso','Weird Dance':'Danza strana (toglie MP)','Sleep Attack':'Attacco soporifero','Burning Breath':'Soffio ardente','Hot Gas':'Gas bollente','Inferno':'Inferno (soffio di fuoco)','Poison Breath':'Soffio velenoso','Disruptive Wave':'Onda disgregatrice (annulla i potenziamenti)','Fire Breath':'Soffio di fuoco','Flame Breath':'Soffio di fiamme','Body Slam':'Spallata','Uses a medicinal herb':'Usa un\'erba medicinale','Self-destruct':'Si fa esplodere','Divide':'Si divide','Divides into two':'Si divide in due','Meditation':'Meditazione (si cura)','Freezing Blizzard':'Bufera gelida','Focus Strength':'Concentra la forza'};
+const skIt=s=>SK[s]||SK[s.replace(/\s*\(.*$/,'')]&&SK[s.replace(/\s*\(.*$/,'')]+s.match(/\s*\(.*$/)[0]||s;
+const RESN=[['frizz','Frizz (fuoco)'],['sizz','Sizz (fiamme)'],['bang','Bang (esplosione)'],['crack','Crack (ghiaccio)'],['woosh','Woosh (vento)'],['zap','Zap (fulmine)'],['snooze','Snooze (sonno)'],['fizzle','Fizzle (blocca magie)'],['fuddle','Fuddle (confusione)'],['sap','Sap (difesa giù)'],['dazzle','Dazzle (illusioni)'],['whack','Whack (morte istantanea)'],['kamikazee','Kamikazee'],['poof','Poof (scaccia)'],['drain-magic','Drain Magic (ruba MP)']];
+const resLab=v=>v>=100?['immune','#495057']:v>=75?['alta','#1c5fa8']:v>=50?['media','#5b4bb0']:v>0?['bassa','#e67700']:['nessuna','#2f9e44'];
+const HEALS=/^(Heal|Midheal|Fullheal|Multiheal|Omniheal|Zing|Kazing)$/;
+const mName=m=>m.it&&m.it!==m.n?m.it:m.n;
+const chLab=m=>m.ch.length?m.ch.map(c=>'Cap. '+c).join(', '):'Fine gioco / dungeon extra';
+function monDesc(m){const out=[],el=RESN.slice(0,6),n=mName(m);
+const places=m.loc?m.loc.split(' · ').slice(0,3).map(l=>{const pl=l.replace(/\s*\(.*$/,''),base=pl.replace(/\s+region$/i,''),p=W.places[base];return (p&&p.it?p.it:base)+(/region$/i.test(pl)?' (dintorni)':'')}):[];
+out.push(`${n} è ${m.boss?'un boss':'un mostro'}${m.ch.length?` del ${m.ch.length>1?'capitoli '+m.ch.join(', '):'Capitolo '+m.ch[0]}`:''}${places.length?`: lo incontri a ${places.join(', ')}`:''}.`);
+if(m.def>=255)out.push('Ha una difesa altissima e tende a scappare: le magie non lo scalfiscono, servono attacchi fisici e un po\' di fortuna. In cambio dà tantissima esperienza.');
+else if(m.hp!=null)out.push(`Ha ${m.hp} HP, attacco ${m.atk} e difesa ${m.def}${m.agi>=50?'; è molto veloce e agisce spesso per primo':''}.`);
+if(m.sp.length)out.push(`Lancia ${m.sp.join(', ')}.`);
+if(m.sp.some(s=>HEALS.test(s)))out.push('Cura sé stesso o i compagni: eliminalo per primo.');
+if(m.sk.some(s=>/backup/i.test(s)))out.push('Chiama rinforzi: finiscilo in fretta.');
+if(m.sp.some(s=>/Whack|Thwack/.test(s)))out.push('Può uccidere sul colpo un tuo personaggio.');
+if(m.sp.some(s=>/Kamikazee/.test(s))||m.sk.some(s=>/Self-destruct/.test(s)))out.push('Può farsi esplodere colpendo tutta la squadra.');
+const weak=el.filter(([k])=>m.res[k]===0).map(([,l])=>l.split(' ')[0]),imm=el.filter(([k])=>m.res[k]>=100).map(([,l])=>l.split(' ')[0]);
+if(weak.length===6)out.push('Non resiste a nessun elemento: qualunque magia d\'attacco va bene.');else if(weak.length)out.push(`Non resiste a ${weak.join(', ')}.`);
+if(imm.length)out.push(`È immune a ${imm.join(', ')}.`);
+if(m.res.snooze!=null&&m.res.snooze<=25)out.push('Si addormenta facilmente con Snooze.');
+if(m.sp.length&&m.res.fizzle===0)out.push('Fizzle gli blocca le magie.');
+if(m.res.sap===0&&m.hp>100)out.push('Sap e Kasap gli abbassano la difesa.');
+if(m.exp!=null)out.push(`Sconfitto dà ${m.exp.toLocaleString('it-IT')} EXP e ${m.gold??0} monete d'oro${m.drop?`; a volte lascia ${IT(m.drop[0])||m.drop[0]}${m.drop[1]?` (${m.drop[1].replace(/\s/g,'').replace(/^1\//,'1 volta su ')})`:''}`:''}.`);
+return out.join(' ')}
+let MF={q:'',c:'all'};
+function monView(){const chips=[['all','Tutti'],['1','Cap. 1'],['2','Cap. 2'],['3','Cap. 3'],['4','Cap. 4'],['5','Cap. 5'],['6','Cap. 6'],['boss','Boss'],['x','Altri']];
+return `<section class="bk" style="--c:#5b4bb0"><span class="tabv">MOSTRI</span><div class="rib"><h1>Mostri</h1><div class="ocb"><span>Bestiario di Dragon Quest IV</span><span>${BM.length} mostri</span></div></div>
+<div class="flt"><input id="mq" type="search" placeholder="Cerca un mostro (anche in inglese)" value="${esc(MF.q)}" autocomplete="off">${chips.map(([k,l])=>`<button type="button" data-mf="${k}"${MF.c===k?' class="on"':''}>${l}</button>`).join('')}</div>
+<div class="mgrid" id="mg">${BM.map(m=>`<a class="mc${m.boss?' boss':''}" href="#mon-${m.id}" data-s="${esc((m.n+' '+(m.it||'')).toLowerCase())}" data-c="${m.boss?'boss ':''}${m.ch.length?m.ch.join(' '):'x'}"><span>${m.src?`<img src="${esc(m.src)}" alt="" loading="lazy">`:''}</span><em>${m.num!=null?'N° '+m.num:m.boss?'BOSS':''}</em><b>${esc(mName(m))}</b>${m.it&&m.it!==m.n?`<small>${esc(m.n)}</small>`:''}<small>${m.hp!=null?m.hp+' HP · ':''}${m.exp!=null?m.exp+' EXP':''}</small></a>`).join('')}</div>
+<p id="mnone" style="display:none;margin:12px 0 0">Nessun mostro trovato.</p></section>`}
+function filterMon(){const q=MF.q.trim().toLowerCase();let n=0;document.querySelectorAll('#mg .mc').forEach(a=>{const ok=(!q||a.dataset.s.includes(q))&&(MF.c==='all'||a.dataset.c.split(' ').includes(MF.c));a.hidden=!ok;if(ok)n++});const e=$('#mnone');if(e)e.style.display=n?'none':''}
+function monDetail(id){const m=BMI[id],ix=BM.indexOf(m),prev=BM[ix-1],next=BM[ix+1],col=m.boss?'#b03a2e':'#5b4bb0';
+const st=[['HP',m.hp,3300],['MP',m.mp,255],['Attacco',m.atk,400],['Difesa',m.def,300],['Agilità',m.agi,255]].filter(x=>x[1]!=null);let k=0;
+return `<section class="bk" style="--c:${col}"><span class="tabv">MOSTRI</span><div class="rib"><h1>${esc(mName(m))}</h1><div class="ocb"><span>${m.num!=null?'N° '+m.num:''}${m.boss?' · Boss':''}</span><span>${esc(chLab(m))}</span></div></div>
+<div class="pgr"><div class="stack"><div class="bigart">${m.src?`<img src="${esc(m.src)}" alt="${esc(m.n)}">`:''}</div>${m.it&&m.it!==m.n?`<p style="margin:0;font-size:14px;color:var(--mut)">Nome inglese: <b>${esc(m.n)}</b></p>`:''}
+<div class="dlg"><p data-type="${esc(monDesc(m))}"></p></div></div>
+<div class="stack"><section class="pn"><h3>Statistiche</h3><div class="sg">${st.map(([l,v,mx])=>`<b>${l}</b><span class="v" style="font:700 16px/1 'Barlow Condensed'">${v>=1000&&l==='Difesa'?'∞':v}</span><span class="bar2"><i style="--w:${Math.min(100,Math.sqrt(v/mx)*100)}%;--k:${k++}"></i></span><em></em>`).join('')}</div>
+<p class="ini2"><b>Premio:</b> ${m.exp!=null?m.exp.toLocaleString('it-IT')+' EXP':'–'} · ${m.gold??0} monete d'oro</p>${m.drop?`<table class="tb"><tbody><tr>${iconCell(m.drop[0])}<td class="n">${nameCell(m.drop[0])}</td><td class="s">${m.drop[1]?esc(m.drop[1].replace(/\s/g,'').replace(/^1\//,'1 volta su ')):''}</td></tr></tbody></table>`:''}</section>
+${m.sp.length||m.sk.length?`<section class="pn"><h3>Magie e attacchi</h3><div class="chips" style="padding:10px 12px">${m.sp.map(x=>`<span class="m">✦ ${esc(x)}</span>`).join('')}${m.sk.map(x=>`<span>${esc(skIt(x))}</span>`).join('')}</div></section>`:''}
+<section class="pn"><h3>Resistenze</h3><div class="rs">${RESN.filter(([r])=>m.res[r]!=null).map(([r,l],i)=>{const v=m.res[r],[t,c]=resLab(v);return `<span>${l}</span><span class="bar2"><i style="--w:${v}%;--rc:${c}"></i></span><em style="--rc:${c}">${t}</em>`}).join('')}</div><p class="ini2" style="font-size:13px;color:var(--mut)">Barra piena = immune. "Nessuna" = l'effetto funziona sempre.</p></section>
+${m.loc?`<section class="pn"><h3>Dove si trova</h3><div class="chips" style="padding:10px 12px">${m.loc.split(' · ').map(l=>{const base=l.replace(/\s*\(.*$/,'').replace(/\s+region$/i,''),p=W.places[base],ch=(l.match(/\((.*)\)/)||[])[1];return `<span>${esc((p&&p.it?p.it:base)+(/region/i.test(l)?' (dintorni)':''))}${ch?` · ${esc(ch.replace(/Chapters?/,'Cap.').replace('&','e'))}`:''}</span>`}).join('')}</div></section>`:''}</div></div>
+<nav class="nav2">${prev?`<a class="btn" href="#mon-${prev.id}">◀ ${esc(mName(prev))}</a>`:'<span></span>'}<a class="btn" href="#mon">Tutti</a>${next?`<a class="btn" href="#mon-${next.id}">${esc(mName(next))} ▶</a>`:'<span></span>'}</nav></section>`}
+
 function tipsView(){return `<section class="bk" style="--c:#2f7d4a"><span class="tabv">CONSIGLI</span><div class="rib"><h1>Consigli generali</h1><div class="ocb"><span>Da sapere prima di giocare</span><span>${G.tips.length} consigli</span></div></div>
 <div class="tips">${G.tips.map(t=>`<section class="pn"><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></section>`).join('')}</div></section>`}
 
@@ -321,13 +442,16 @@ io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.cla
 els.forEach(e=>io.observe(e))}
 
 function render(anim){const h=location.hash.slice(1);let v=h;
-const pg=h.startsWith('pg-')&&PB[h.slice(3)],gc=h.startsWith('gear-');
-if(pg)v='party';else if(gc)v='gear';else if(!VIEWS.some(x=>x[0]===v))v='title';
+const pg=h.startsWith('pg-')&&PB[h.slice(3)],gc=h.startsWith('gear-'),md=h.startsWith('mon-')&&BMI[h.slice(4)];
+if(pg)v='party';else if(gc)v='gear';else if(md)v='mon';else if(!VIEWS.some(x=>x[0]===v))v='title';
 const c=CH.find(x=>x.id===v);tabs(v,c&&c.col);
-$('#app').innerHTML=pg?charView(h.slice(3)):gc||v==='gear'?gearView(h.slice(5)):v==='title'?titleView():v==='party'?partyView():v==='tips'?tipsView():chapterView(v);
-document.title=pg?PB[h.slice(3)].n+' · DQ IV':v==='title'?'Guida DQ IV':(VIEWS.find(x=>x[0]===v)[1]+' · DQ IV');reveal(anim);typeAll(anim)}
+$('#app').innerHTML=pg?charView(h.slice(3)):md?monDetail(h.slice(4)):gc||v==='gear'?gearView(h.slice(5)):v==='title'?titleView():v==='party'?partyView():v==='build'?buildView():v==='mon'?monView():v==='tips'?tipsView():chapterView(v);
+if(v==='mon'&&!md)filterMon();
+document.title=md?mName(BMI[h.slice(4)])+' · DQ IV':pg?PB[h.slice(3)].n+' · DQ IV':v==='title'?'Guida DQ IV':(VIEWS.find(x=>x[0]===v)[1]+' · DQ IV');reveal(anim);typeAll(anim)}
 addEventListener('hashchange',()=>{render(true);scrollTo(0,0)});
-document.addEventListener('click',ev=>{const b=ev.target.closest('.chk');if(!b)return;const k=b.dataset.k;
+document.addEventListener('input',ev=>{if(ev.target.id==='mq'){MF.q=ev.target.value;filterMon()}});
+document.addEventListener('click',ev=>{const f=ev.target.closest('[data-mf]');if(f){MF.c=f.dataset.mf;document.querySelectorAll('[data-mf]').forEach(x=>x.classList.toggle('on',x===f));filterMon();return}
+const b=ev.target.closest('.chk');if(!b)return;const k=b.dataset.k;
 if(DONE[k])delete DONE[k];else DONE[k]=1;save();
 const on=!!DONE[k],st=b.closest('.st');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);st.classList.toggle('done',on);
 const c=CH.find(x=>x.id===k.split(':')[0]),[d,t]=prog(c),pr=$('.prg');if(pr){pr.firstChild.textContent=`${d}/${t} FATTI`;pr.querySelector('i').style.setProperty('--p',d/t*100+'%')}

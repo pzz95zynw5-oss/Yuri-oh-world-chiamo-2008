@@ -46,7 +46,9 @@ const link = s => (s.match(/\[\[([^|\]#]+)/) || [])[1]?.trim();
 const itName = w => { const m = (w || '').match(/\{\{OtherLanguages([\s\S]*?)\n\}\}/); const it = m && m[1].match(/\|it=([^|\n]*)/); const v = it && it[1].replace(/\{\{[^}]*\}\}|\[\[|\]\]|''+/g, '').trim(); return v || undefined };
 const infoImg = w => ((w || '').match(/\|\s*image\s*=\s*\[\[(?:Image|File):([^|\]]+)/i) || [])[1]?.trim();
 const canon = s => s.trim().replace(/^.*#/, '').replace(/\barmor\b/g, 'armour').replace(/^Battle axe$/, 'Battle-axe');
-const chOf = s => { const m = s.match(/Chapters? ([\d ,&and]+)/i); return m ? [...m[1].matchAll(/\d/g)].map(x => x[0]) : null };
+// "Chapter 2", "Chapters 5 & 6", "Chapter 5-6 only" → elenco dei capitoli
+const chOf = s => { const m = s.match(/Chapters? ([\d ,&and\-–]+)/i); if (!m) return null;
+  const out = new Set(); for (const r of m[1].matchAll(/(\d)\s*[-–]\s*(\d)|(\d)/g)) { if (r[3]) out.add(r[3]); else for (let k = +r[1]; k <= +r[2]; k++) out.add(String(k)) } return [...out] };
 
 // ---- dati della guida ----
 const ctx = { window: {} }; vm.createContext(ctx);
@@ -67,7 +69,8 @@ for (const n of placeNames) {
   for (const line of w.split('\n')) {
     const h = line.match(/^(=+)\s*(.*?)\s*\1\s*$/); if (h) { ctxt = h[2]; continue }
     const st = line.match(/\{\{(Item|Weapon|Armou?r)Shop\/Start([^}]*)\}\}/i);
-    if (st) { cur = { t: /weapon/i.test(st[1]) ? 'arma' : /arm/i.test(st[1]) ? 'armatura' : 'oggetti', when: (ctxt + ' ' + st[2]).replace(/\{\{DQ4 (Chapters?[^}]*)\}\}/g, '$1').trim(), items: [] }; continue }
+    if (st) { const title = (st[2].match(/title=([^|}]*)/) || [])[1] || ''; const sub = (st[2].match(/subtitle=([^|}]*)/) || [])[1] || '';
+      cur = { t: /weapon/i.test(st[1]) ? 'arma' : /arm/i.test(st[1]) ? 'armatura' : 'oggetti', when: (ctxt + ' ' + title + ' ' + sub).replace(/\{\{DQ4 (Chapters?[^}]*)\}\}/g, '$1').trim(), title: title.trim(), items: [] }; continue }
     const it = line.match(/\{\{(?:Item|Weapon|Armou?r)Shop\/Item\|([^}]*(?:\{\{[^}]*\}\}[^}]*)*)\}\}/i);
     if (it && cur) { const f = Object.fromEntries([...it[1].matchAll(/(\w+)=([^|]*)/g)].map(m => [m[1], m[2].trim()])); if (f.name) cur.items.push([canon(f.name), (f.price || '').replace(/\D/g, ''), /^(Attack|Defen[cs]e|Strength|Agility|Luck|Wisdom)\s*\+\d+/.test(f.attributes || '') ? f.attributes.match(/^\w+\s*\+\d+/)[0] : '']); continue }
     const en = line.match(/\{\{(?:Item|Weapon|Armou?r)Shop\/End(?:\|note=([^\n]*))?/i);
@@ -76,7 +79,13 @@ for (const n of placeNames) {
       const nesOnly = new Set();
       for (const sentence of (en[1] || '').split(/<br\s*\/?>|\. /)) if (/NES/.test(sentence) && !/(PSX|DS|remake)/i.test(sentence)) for (const m of sentence.matchAll(/\[\[([^|\]]+)/g)) nesOnly.add(canon(m[1]));
       cur.items = cur.items.filter(i => !nesOnly.has(i[0]) && !/Boomerang|Thorn whip/i.test(i[0]));
-      const ch = chOf(cur.when); cur.ch = ch; delete cur.when;
+      const all = cur.when + ' ' + (en[1] || '');
+      let ch = chOf(all);
+      if (!ch && /magic key|ultimate key|secret/i.test(all)) ch = ['5', '6'];
+      if (!ch && /tournament/i.test(all)) ch = ['2'];
+      cur.ch = ch;
+      cur.lab = /secret/i.test(all) ? 'Negozio segreto (serve la Magic Key)' : /tournament/i.test(all) ? 'Negozio del torneo' : /magic key/i.test(all) ? 'Serve la Magic Key' : /ultimate key/i.test(all) ? 'Serve la Ultimate Key' : '';
+      delete cur.when; delete cur.title; if (!cur.lab) delete cur.lab;
       if (cur.items.length) { P.shops.push(cur); cur.items.forEach(i => shopItems.add(i[0])) }
       cur = null;
     }
