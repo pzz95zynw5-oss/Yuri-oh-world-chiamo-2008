@@ -199,6 +199,20 @@ th{font-size:14px;color:var(--mut)}
 .where a{font-weight:600}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
 .hint{font-size:15px;color:var(--mut);margin:8px 0 0}
+.hint:empty{display:none}
+.pc{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.pc h4{margin:0 0 4px;font:800 18px/1.1 Cinzel,serif}
+.rh{display:flex;align-items:center;gap:8px;margin:14px 0 8px;font-weight:600;color:var(--mut);font-size:14px}
+.rb{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;color:#fff;background:#868e96}
+.r-UR{background:linear-gradient(120deg,#b8860b,#e8b923 45%,#9c6f00)}.r-SR{background:#7048e8}.r-R{background:#1c7ed6}.r-C{background:#868e96}.r-x{background:#495057}
+.pcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:12px 8px;justify-items:center}
+.pcg .tile{--tw:64px}
+.pcg.wide{margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+.pcg.wide .tile{--tw:78px}
+.pin{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pl{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);font-weight:600;font-size:15px;cursor:pointer}
+.bk{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;margin:0 52px 8px 0;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);font-weight:600;font-size:15px;cursor:pointer;max-width:calc(100% - 52px)}
+.pl:focus-visible,.bk:focus-visible{outline:3px solid #4c6ef5;outline-offset:2px}
 .sh ol{padding-left:20px;margin:8px 0}
 .sh ol li{margin:6px 0}
 .tg{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;margin-top:10px}
@@ -237,6 +251,7 @@ th{font-size:14px;color:var(--mut)}
 <input type="file" id="f1" class="vh" accept="image/*" tabindex="-1" aria-hidden="true">
 <input type="file" id="fm" class="vh" accept="image/*" multiple tabindex="-1" aria-hidden="true">
 <script src="img/manifest.js"></script>
+<script src="img/packs.js"></script>
 <script>
 {
 const SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
@@ -423,6 +438,7 @@ const WID=W.map(w=>w.id),WBY=Object.fromEntries(W.map(w=>[w.id,w]));
 const VIEWS=[...WID,'buste','carte','anime'];
 const KN={c:'Carta',h:"Personaggio dell'anime",n:'Personaggio del gioco',p:'Busta'};
 
+function PKC0(){return window.WC08_PACKS||{}}
 const ENT={};
 const reg=(n,pk,where)=>{const k=keyOf(n,pk);const e=ENT[k]||(ENT[k]={n:bare(n),k:pk?'p':kindOf(n),w:[]});if(where&&!e.w.includes(where))e.w.push(where);return k};
 W.forEach(w=>w.rows.forEach((r,i)=>{r.rk='r:'+w.id+':'+i;(r.w?r.w.split('|'):[]).forEach(n=>reg(n,0,w.id));(r.sub||[]).forEach(s=>reg(s[0],0,w.id));(r.g?r.g.split('|'):[]).forEach(n=>reg(n,0,w.id))}));
@@ -431,6 +447,7 @@ SRC.forEach((r,i)=>{r.rk='s:'+i;r.w.split('|').forEach(n=>reg(n,0,'carte'));(r.g
 AN.forEach((a,i)=>{a.rk='a:'+i;reg(a.p,0,'anime');if(a.tp)reg(a.tp,0,'anime');if(a.tc)reg(a.tc,0,'anime')});
 TT.forEach((r,i)=>{r.rk='t:'+i;r.w.split('|').forEach(n=>reg(n,0,'anime'))});
 reg('"A" Cell Breeding Device',0,'carte');
+for(const list of Object.values(PKC0()))for(const c of list)reg(c[0]);
 const MONS=[];W.forEach(w=>w.rows.forEach(r=>{if(r.m)MONS.push({w,r})}));
 const WHERE={buste:'Buste',carte:'Carte',anime:'Anime'};W.forEach(w=>WHERE[w.id]=w.n);
 
@@ -438,8 +455,15 @@ let IMG={},IMGL={},DONE={},NAMES=true,LASTW='grace',db=null,assets=null,mode='lo
 try{const o=JSON.parse(localStorage.getItem('wc08')||'{}');IMGL=o.L||{};DONE=o.D||{};NAMES=o.N!==false;LASTW=WID.includes(o.W)?o.W:'grace'}catch(e){}
 const saveLocal=()=>{try{localStorage.setItem('wc08',JSON.stringify({L:IMGL,D:DONE,N:NAMES,W:LASTW}))}catch(e){toast('Memoria del browser piena: alcune immagini non sono salvate')}};
 const BIN=window.WC08_IMG||{};
+// carte di ogni busta: [nome, rarità, (estensione se non webp | 0 se senza immagine)]
+const PKC=window.WC08_PACKS||{},PIMG={},PIN={};
+for(const [pk,list] of Object.entries(PKC))for(const c of list){const k='c:'+norm(c[0]);if(c[2]!==0)PIMG[k]='img/carte/'+norm(c[0])+'.'+(c[2]||'webp');(PIN[k]||(PIN[k]=[])).push([pk,c[1]])}
+const RN={UR:'Ultra Rara',SR:'Super Rara',R:'Rara',C:'Comune','':'Altre'};
+const PKNOTE={
+'p:structuredecks':['Contiene le carte degli Structure Deck del gioco:',["Dragon's Roar",'Zombie Madness','Blaze of Destruction','Fury from the Deep',"Warrior's Triumph","Spellcaster's Judgment",'Invincible Fortress','Lord of the Storm',"Dinosaur's Rage",'Machine Re-Volt','Surge of Radiance','Curse of Darkness','Revival of the Great Dragon']],
+'p:allatrandom':['Contiene tutte le carte di tutte le altre buste e di tutti gli Structure Deck, a caso.',[]]};
 const own=k=>!!(IMG[k]||IMGL[k]);
-const imgSrc=k=>IMG[k]?'/_blob/'+IMG[k]:(IMGL[k]||BIN[k]||'');
+const imgSrc=k=>IMG[k]?'/_blob/'+IMG[k]:(IMGL[k]||BIN[k]||PIMG[k]||'');
 
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),3200)}
 
@@ -478,7 +502,7 @@ ${packs.length?`<h2>Buste da questo mondo</h2><div class="grid-pk">${packs.map(p
 function packsView(){prevC=null;const d=PK.filter(p=>DONE['p:'+norm(p[0])]).length,t=PK.length;let i=0;
 const fan=PK.slice(0,7).map((p,j)=>tile(p[0],1).replace('class="tile','style="--j:'+(j-3)+';--d:'+Math.abs(j-3)+'" class="tile')).join('');
 return `<section class="band" style="--wc:#a61e4d;--on:#fff"><div class="wrap"><div class="fan">${fan}</div>
-<div class="wt"><div><h1>Buste</h1><p class="sub">150 DP l'una, 5 carte. Tocca una busta per aprirla e mettere la sua immagine.</p></div><div class="prog"><b>${d} / ${t}</b><span>sbloccate</span></div></div>
+<div class="wt"><div><h1>Buste</h1><p class="sub">150 DP l'una, 5 carte. Tocca una busta per vedere che carte contiene.</p></div><div class="prog"><b>${d} / ${t}</b><span>sbloccate</span></div></div>
 <div class="mbar"><div class="t"><i style="width:${(d/t*100).toFixed(1)}%"></i></div></div></div></section>
 <div class="wrap">${PG.map(g=>{const items=PK.filter(p=>p[2]===g[0]);
 if(g[0]==='w')return `<h2>${esc(g[1])}</h2><p class="sub" style="margin:0">${esc(g[2])}</p>${WID.map(id=>{const its=items.filter(p=>p[3]===id);return its.length?`<a class="wh" href="#${id}" style="--c:${WBY[id].c}"><i></i>${esc(WBY[id].n)}</a><div class="grid-pk">${its.map(p=>packCard(p,i++)).join('')}</div>`:''}).join('')}`;
@@ -501,7 +525,9 @@ return `<section class="band" style="--wc:#364fc7;--on:#fff"><div class="wrap"><
 
 function searchView(q){const hit=s=>(s||'').toLowerCase().includes(q);let out='',i=0;
 W.forEach(w=>{const rs=w.rows.filter(r=>hit(r.w)||hit(r.g)||hit(r.d)||hit(r.n)||hit(r.a)||(r.sub||[]).some(s=>hit(s[0])||hit(s[1])));if(rs.length)out+=`<a class="wh" href="#${w.id}" style="--c:${w.c}"><i></i>${esc(w.n)}</a><div class="list">${rs.map(r=>step(r,i++,w)).join('')}</div>`});
-const ps=PK.filter(p=>hit(p[0])||hit(p[1]));if(ps.length)out+=`<h2>Buste</h2><div class="grid-pk">${ps.map(p=>packCard(p,i++)).join('')}</div>`;
+const ps=PK.filter(p=>hit(p[0])||hit(p[1]));
+const pc=q.length>1?Object.keys(PIN).filter(k=>{const n=(ENT[k]&&ENT[k].n)||'';return n?hit(n):false}):[];if(ps.length)out+=`<h2>Buste</h2><div class="grid-pk">${ps.map(p=>packCard(p,i++)).join('')}</div>`;
+if(pc.length)out+=`<h2>Carte nelle buste</h2><p class="sub" style="margin:0">Tocca una carta per vedere in quali buste si trova.</p><div class="pcg wide">${pc.slice(0,60).map(k=>tile(ENT[k].n)).join('')}</div>${pc.length>60?`<p class="hint">Altre ${pc.length-60}: scrivi un nome più preciso.</p>`:''}`;
 const ss=SRC.filter(r=>hit(r.w)||hit(r.g)||hit(r.d)||hit(r.n));if(ss.length)out+=`<h2>Carte da Duel World</h2><div class="list">${ss.map(r=>step(r,i++,r.c?WBY[r.c]:{c:'#0b7285',on:'#fff'})).join('')}</div>`;
 const as=AN.filter(a=>hit(a.p)||hit(a.s)||hit(a.t)||hit(a.tp));if(as.length)out+=`<h2>Anime</h2><div class="list">${as.map(a=>`<div class="ar" style="--i:${i++}">${tile(a.p)}<div><h3>${esc(bare(a.p))}</h3><dl>${a.s?`<div><dt>Single Duel</dt><dd>${esc(a.s)}</dd></div>`:''}${a.t?`<div><dt>Tag Duel</dt><dd>${a.tp?tile(a.tp):''}<span>${esc(a.t)}</span></dd></div>`:''}</dl></div></div>`).join('')}</div>`;
 return `<div class="wrap"><h2>Risultati per “${esc(q)}”</h2>${out||'<p class="empty">Nessun risultato. Prova con una parte del nome, per esempio “Kaiba” o “Dragon”.</p>'}</div>`}
@@ -532,16 +558,25 @@ if(assets&&online()){try{const b=await shrink(file,520);const r=await assets.upl
 const b=await shrink(file,280);IMGL[k]=await toData(b);saveLocal()}
 function shineKey(k){document.querySelectorAll('.tile[data-k="'+CSS.escape(k)+'"]').forEach(t=>{t.classList.remove('shine');void t.offsetWidth;t.classList.add('shine')})}
 
-function openTile(k){const e=ENT[k];if(!e)return;cur=k;const src=imgSrc(k);
+function packList(k){const list=PKC[k],note=PKNOTE[k];
+if(note)return `<div class="pc"><h4>Contenuto</h4><p class="hint">${esc(note[0])}</p>${note[1].length?`<ul class="mlist">${note[1].map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}</div>`;
+if(!list||!list.length)return '';
+const groups=['UR','SR','R','C',''].map(r=>[r,list.filter(c=>c[1]===r)]).filter(g=>g[1].length);
+return `<div class="pc"><h4>Contiene ${list.length} carte</h4>${groups.map(([r,cs])=>`<p class="rh"><span class="rb r-${r||'x'}">${RN[r]}</span> ${cs.length}</p><div class="pcg">${cs.map(c=>tile(c[0])).join('')}</div>`).join('')}</div>`}
+function inPacks(k){const ps=PIN[k];if(!ps)return '';
+return `<div class="pc"><h4>Nelle buste</h4><div class="pin">${ps.map(([pk,r])=>{const e=ENT[pk];return `<button class="pl" type="button" data-p="${esc(pk)}">${e?esc(e.n):esc(pk)}<span class="rb r-${r||'x'}">${RN[r]}</span></button>`}).join('')}</div></div>`}
+function openTile(k,back){const e=ENT[k];if(!e)return;cur=k;const src=imgSrc(k);
 const q=ALIAS[e.n]||e.n;const url='https://yugipedia.com/index.php?search='+encodeURIComponent(e.k==='p'?q+' World Championship 2008':q)+(e.k==='p'?'':'&go=Go');
 const fake=e.k==='p'?e.n:(e.k==='h'?'@':e.k==='n'?'!':'')+e.n;
 $('#sh').setAttribute('aria-label',e.n);
 $('#sh').innerHTML=`<button class="ib x" type="button" data-close aria-label="Chiudi">${ICO.close}</button>
+${back&&ENT[back]?`<button class="bk" type="button" data-p="${esc(back)}">← ${esc(ENT[back].n)}</button>`:''}
 <div class="shtop">${tile(fake,e.k==='p')}<div><p class="kind">${KN[e.k]}</p><h3>${esc(e.n)}</h3>${e.w.length?`<p class="where">Compare in: ${e.w.map(w=>`<a href="#${w}" data-close>${esc(WHERE[w])}</a>`).join(', ')}</p>`:''}</div></div>
-<div class="acts"><label class="btn pri" for="f1">${ICO.up} ${src?'Cambia immagine':'Carica immagine'}</label><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${ICO.link} Cerca su Yugipedia</a>${own(k)?`<button class="btn del" type="button" id="rm">${BIN[k]?'Usa immagine della guida':'Rimuovi'}</button>`:''}</div>
-<p class="hint">${BIN[k]&&!own(k)?'Immagine inclusa nella guida. Puoi sostituirla con una tua: resta salvata in questo browser.':"Su iPhone: apri Yugipedia, tieni premuto sull'immagine, scegli “Aggiungi a Foto”, poi torna qui e caricala dalla galleria."}</p>`;
-$('#sheet').hidden=false}
-function openHelp(){cur=null;const tot=Object.keys(ENT).length,have=Object.keys(ENT).filter(k=>imgSrc(k)).length,inc=Object.keys(ENT).filter(k=>BIN[k]).length,mine=Object.keys(ENT).filter(own).length;
+<div class="acts"><label class="btn pri" for="f1">${ICO.up} ${src?'Cambia immagine':'Carica immagine'}</label><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${ICO.link} Cerca su Yugipedia</a>${own(k)?`<button class="btn del" type="button" id="rm">${BIN[k]||PIMG[k]?'Usa immagine della guida':'Rimuovi'}</button>`:''}</div>
+<p class="hint">${(BIN[k]||PIMG[k])&&!own(k)?'Immagine inclusa nella guida. Puoi sostituirla con una tua: resta salvata in questo browser.':src?'':"Su iPhone: apri Yugipedia, tieni premuto sull'immagine, scegli “Aggiungi a Foto”, poi torna qui e caricala dalla galleria."}</p>
+${e.k==='p'?packList(k):inPacks(k)}`;
+$('#sh').scrollTop=0;$('#sheet').hidden=false}
+function openHelp(){cur=null;const G=Object.keys(ENT).filter(k=>ENT[k].w.length),tot=G.length,have=G.filter(k=>imgSrc(k)).length,inc=G.filter(k=>BIN[k]).length,mine=Object.keys(ENT).filter(own).length;
 const st=mode==='cloud'?'Salvate nel tuo account: le vedi anche sugli altri dispositivi.':mode==='slow'?'Il salvataggio online non risponde ancora: per ora salvo nel browser.':'Salvate solo in questo browser su questo dispositivo.';
 $('#sh').setAttribute('aria-label','Le tue immagini');
 $('#sh').innerHTML=`<button class="ib x" type="button" data-close aria-label="Chiudi">${ICO.close}</button><h3 style="margin-right:50px">Le tue immagini</h3>
@@ -563,7 +598,9 @@ refreshTiles();toast(`${ok} immagini abbinate${miss.length?` · non riconosciute
 document.addEventListener('click',ev=>{const t=ev.target;
 if(t.closest('[data-close]')||t===$('#sheet')){closeSheet();return}
 const c=t.closest('.chk');if(c){const rk=c.dataset.r;if(DONE[rk])delete DONE[rk];else DONE[rk]=1;saveDone();const y=scrollY;render(false);scrollTo(0,y);document.querySelectorAll('.chk[data-r="'+CSS.escape(rk)+'"]').forEach(b=>b.classList.add('popa'));return}
-if(t.closest('#rm')&&cur){const k=cur,id=IMG[k];if(id){delete IMG[k];saveImgs();if(assets)assets.delete(id).catch(()=>{})}delete IMGL[k];saveLocal();refreshTiles();closeSheet();toast(BIN[k]?'Torna l\'immagine della guida':'Immagine rimossa');return}
+if(t.closest('#rm')&&cur){const k=cur,id=IMG[k];if(id){delete IMG[k];saveImgs();if(assets)assets.delete(id).catch(()=>{})}delete IMGL[k];saveLocal();refreshTiles();closeSheet();toast(BIN[k]||PIMG[k]?'Torna l\'immagine della guida':'Immagine rimossa');return}
+const pl=t.closest('[data-p]');if(pl&&t.closest('.sh')){openTile(pl.dataset.p);return}
+const inner=t.closest('.pcg .tile');if(inner){const from=cur;openTile(inner.dataset.k,ENT[from]&&ENT[from].k==='p'?from:null);return}
 const tl=t.closest('.tile');if(tl&&!tl.closest('.sh')){const k=tl.dataset.k;if(k[0]==='p'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){tl.classList.remove('tear');void tl.offsetWidth;tl.classList.add('tear');setTimeout(()=>{tl.classList.remove('tear');openTile(k)},360)}else openTile(k)}});
 document.addEventListener('change',ev=>{if(ev.target.id==='nm'){NAMES=ev.target.checked;saveLocal();document.body.classList.toggle('nonames',!NAMES)}});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('#sheet').hidden)closeSheet()});

@@ -5,6 +5,9 @@ le carte e i personaggi da sbloccare in *Yu-Gi-Oh! World Championship 2008* per 
 
 - **247 immagini incluse**: 171 carte, 40 buste, 29 personaggi dell'anime e 7 del gioco.
   Manca solo la busta *Structure Decks*, che Yugipedia non ha: puoi caricarla tu dalla guida.
+- **Contenuto delle buste**: tocca una busta per vedere tutte le sue carte divise per rarità
+  (1.965 carte, quasi tutte con immagine). Tocca una carta per vedere in quali buste si trova.
+  La ricerca trova anche le carte dentro le buste.
 - I progressi ("Fatto", "Sbloccata") e le immagini che carichi tu restano salvati nel browser.
 - Funziona anche offline dopo la prima apertura.
 
@@ -27,7 +30,9 @@ Ogni nuovo push su `main` aggiorna l'app.
 | `img/` | Le immagini: `carte/`, `buste/`, `anime/`, `personaggi/` |
 | `img/manifest.js` | Abbina ogni voce della guida alla sua immagine (generato) |
 | `manifest.webmanifest`, `sw.js`, `icon*` | Rendono la guida un'app installabile e usabile offline |
+| `img/packs.js` | Carte di ogni busta con la rarità (generato) |
 | `tools/fetch-images.mjs` | Scarica le immagini e rigenera `img/manifest.js` |
+| `tools/fetch-packs.mjs` | Scarica da Yugipedia le carte di ogni busta, le immagini mancanti e rigenera `img/packs.js` |
 | `tools/image-overrides.json` | Correzioni a mano: quale immagine usare per una voce |
 
 ## Aggiornare le immagini
@@ -37,7 +42,11 @@ Serve Node.js 20 o più recente.
 ```sh
 node tools/fetch-images.mjs          # scarica solo quelle che mancano (es. dopo aver aggiunto voci alla guida)
 node tools/fetch-images.mjs --force  # riscarica tutto
+node tools/fetch-packs.mjs           # aggiorna il contenuto delle buste
 ```
+
+Le buste *Structure Decks* e *All at Random* non hanno un elenco proprio: la guida mostra una nota.
+L'unica carta senza immagine è *Crystal Counter* (non è su YGOPRODeck).
 
 Per cambiare un'immagine sbagliata aggiungi una riga in `tools/image-overrides.json`, per esempio
 `"h:yubel": { "file": "File:Yubel-WC09.png" }` (la chiave è tipo + nome senza spazi né simboli:
