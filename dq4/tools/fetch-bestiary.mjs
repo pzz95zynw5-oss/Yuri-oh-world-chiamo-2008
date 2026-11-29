@@ -65,7 +65,7 @@ for (const t of titles) {
   const w = text[t]; if (!w) continue;
   const blocks = [...w.matchAll(/\{\{DQ4Enemy([\s\S]*?)\n\}\}/g)].map(m => m[1]);
   blocks.forEach((b, k) => {
-    const f = {}; for (const m of b.matchAll(/\n?\|\s*([\w-]+)\s*=\s*([^\n]*)/g)) f[m[1]] = m[2];
+    const f = {}; for (const m of b.matchAll(/\n\|[ \t]*([\w-]+)[ \t]*=[ \t]*([^\n]*)/g)) f[m[1]] = m[2]; // un campo vuoto non deve prendere la riga dopo
     const name = clean(f.name) || t;
     const drop = clean(f.item); const dm = drop.match(/^(.+?)\s*\(?(\d+\s*\/\s*\d+|\d+%)\)?\s*$/);
     const locs = (f.locations || '').split(/<br\s*\/?>/i).map(clean).filter(Boolean);

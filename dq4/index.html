@@ -101,6 +101,9 @@ button{font:inherit;color:inherit}
 .ic i{font:800 14px/1 'Barlow Condensed',sans-serif;color:var(--c2);font-style:normal}
 .ic svg{width:28px;height:28px}
 .mob{display:none}
+.il{color:inherit;text-decoration:none;border-bottom:1px dotted color-mix(in srgb,var(--ink) 40%,transparent)}
+.il:hover{color:var(--c2)}
+.il:focus-visible{outline:3px solid #4c6ef5;outline-offset:2px}
 @media(max-width:600px){.tb .spc,.tb .hs{display:none}.tb .mob{display:block;margin-top:2px}}
 .box{border-radius:12px;padding:9px 12px;font-size:15px;line-height:1.5;border:2px solid;position:relative}
 .box b{display:block;font:800 13px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
@@ -232,6 +235,7 @@ button{font:inherit;color:inherit}
 .mc em{font-style:normal;font:700 12px 'Barlow Condensed',sans-serif;color:var(--mut)}
 .mc b{font:700 15px/1.15 'Barlow Condensed',sans-serif}
 .mc small{font-size:12px;color:var(--mut)}
+.mc .dr{color:#7a4b00;font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
 .chips span{font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:3px 8px}
 .chips span.m{border-color:#9b8de0;background:#f1eefe}
@@ -275,7 +279,8 @@ function toast(t){const el=$('#toast');el.innerHTML=`<p>${t}<span class="more">�
 const IT=n=>(W.items[n]&&W.items[n].it)||null;
 const IMG=n=>(W.items[n]&&W.items[n].src)||(GG.items[n]&&GG.items[n].src)||null;
 const isGold=n=>/^\d[\d.]* gold$/.test(n);
-const nameCell=n=>{const it=IT(n);return it&&it!==n?`${esc(it)}<small>${esc(n)}</small>`:esc(n)};
+const slugI=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+const nameCell=n=>{const it=IT(n),t=it&&it!==n?`${esc(it)}<small>${esc(n)}</small>`:esc(n);return !isGold(n)&&window.ISLUG&&ISLUG[slugI(n)]?`<a class="il" href="#item-${slugI(n)}">${t}</a>`:t};
 const iconCell=n=>`<td class="ic"><span>${isGold(n)?svg('coin'):IMG(n)?`<img src="${esc(IMG(n))}" alt="" loading="lazy">`:`<i>${esc(n.slice(0,2))}</i>`}</span></td>`;
 const placeName=w=>{const p=W.places[w];return p&&p.it&&p.it!==w?`${p.it} (${w})`:w||''};
 const art=id=>GG.chars[id]&&GG.chars[id].src;
@@ -290,7 +295,7 @@ const WHO={};for(const [id,c] of Object.entries(GG.chars))for(const list of Obje
 const whoFaces=n=>(WHO[n]||[]).length?`<span class="who2">${WHO[n].map(id=>art(id)?`<img src="${art(id)}" alt="${esc(PB[id]?PB[id].n:id)}" title="${esc(PB[id]?PB[id].n:id)}" style="--cc:${pc(id)}">`:`<i style="--cc:${pc(id)}">${id.slice(0,2)}</i>`).join('')}</span>`:'';
 
 // linguette
-const VIEWS=[['title','Indice'],...CH.map(c=>[c.id,c.id==='p'?'Prologo':'Cap. '+c.id.slice(1)]),['party','Personaggi'],['build','Build'],['gear','Equipaggiamento'],['mon','Mostri'],['tips','Consigli']];
+const VIEWS=[['title','Indice'],...CH.map(c=>[c.id,c.id==='p'?'Prologo':'Cap. '+c.id.slice(1)]),['party','Personaggi'],['build','Build'],['gear','Oggetti'],['mon','Mostri'],['tips','Consigli']];
 function tabs(v,col){$('#cmd').innerHTML=`<a class="home" href="../">◀ Guide</a>`+VIEWS.map(([id,n])=>`<a href="#${id}"${id===v?` class="on" aria-current="page" style="--tc:${col||'#7a4b00'}"`:''}>${esc(n)}</a>`).join('');const on=$('#cmd .on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
 
 // ---- indice
@@ -301,7 +306,7 @@ return `<section class="bk" style="--c:#7a5a1e"><div class="cover"><h1 class="lo
 <li><a href="#party" style="--cc:#7a5a1e;--k:${k++}"><span class="dot"></span><span><b>Personaggi</b><small>Chi fa cosa, statistiche, magie</small></span><em>${G.party.length}</em></a></li>
 <li><a href="#build" style="--cc:#b03a2e;--k:${k++}"><span class="dot"></span><span><b>Build</b><small>Cosa equipaggiare a ogni fase, con le statistiche</small></span><em>▶</em></a></li>
 <li><a href="#mon" style="--cc:#5b4bb0;--k:${k++}"><span class="dot"></span><span><b>Mostri</b><small>Bestiario: ${(window.DQ4M||[]).length} mostri con statistiche e punti deboli</small></span><em>▶</em></a></li>
-<li><a href="#gear" style="--cc:#2f5f9e;--k:${k++}"><span class="dot"></span><span><b>Equipaggiamento</b><small>Armi, armature, scudi, elmi, accessori</small></span><em>▶</em></a></li>
+<li><a href="#gear" style="--cc:#2f5f9e;--k:${k++}"><span class="dot"></span><span><b>Oggetti</b><small>Tutti gli oggetti: dove trovarli, chi li lascia, quanto costano</small></span><em>▶</em></a></li>
 <li><a href="#tips" style="--cc:#2f7d4a;--k:${k++}"><span class="dot"></span><span><b>Consigli generali</b><small>Carro, Mini medal, semi, cose da non perdere</small></span><em>▶</em></a></li></ul></div></section>`}
 
 // ---- capitolo
@@ -348,14 +353,6 @@ return `<section class="bk" style="--c:${p.col}"><span class="tabv">PERSONAGGI</
 <p style="margin:12px 0 0;font-size:14px;color:var(--mut)">Capitoli: ${esc(p.ch)}${itn&&itn!==p.n?` · Nella versione italiana: <b>${esc(itn)}</b>`:''}</p></div>
 <div class="stack">${buildBox(id)}${Object.keys(st).length?`<section class="pn"><h3>Statistiche iniziali</h3><div class="sg">${stats}</div>${st['Initial gear']?`<p class="ini2"><b>Equipaggiamento iniziale:</b> ${esc(st['Initial gear'][0])}</p>`:''}</section>`:''}${mag}${gear}</div></div>
 <nav class="nav2">${prev?`<a class="btn" href="#pg-${prev.id}">◀ ${esc(prev.n.split(' ')[0])}</a>`:'<a class="btn" href="#party">◀ Tutti</a>'}${next?`<a class="btn" href="#pg-${next.id}">${esc(next.n.split(' ')[0])} ▶</a>`:'<a class="btn" href="#gear">Equipaggiamento ▶</a>'}</nav></section>`}
-function gearView(cat){const t=CAT.find(c=>c[0]===cat)?cat:'arma',map={};
-for(const c of Object.values(GG.chars))for(const [ty,list] of Object.entries(c.eq||{}))if(ty===t)for(const [n,b] of list)map[n]=b;
-const rows=Object.entries(map).sort((a,b)=>(parseInt((a[1].match(/\d+/)||[0])[0]))-(parseInt((b[1].match(/\d+/)||[0])[0])));
-return `<section class="bk" style="--c:#2f5f9e"><span class="tabv">OGGETTI</span><div class="rib"><h1>Equipaggiamento</h1><div class="ocb"><span>${rows.length} oggetti</span><span>Chi può usarli</span></div></div>
-<nav class="tbs">${CAT.map(([k,l])=>`<a href="#gear-${k}"${k===t?' class="on"':''}>${l}</a>`).join('')}</nav>
-<section class="pn"><h3>${CAT.find(c=>c[0]===t)[1]}</h3><table class="tb"><thead><tr><th></th><th>Nome</th><th>Bonus</th><th class="hs">Speciale · chi lo usa</th></tr></thead><tbody>
-${rows.map(([n,b])=>{const sp=spec(n)?esc(spec(n)):'';return `<tr>${iconCell(n)}<td class="n">${nameCell(n)}${price(n)?`<small>${price(n)}</small>`:''}<div class="s mob">${sp?sp+'<br>':''}${whoFaces(n)}</div></td><td class="v">${esc(bonus(b))}</td><td class="s spc">${sp?sp+'<br>':''}${whoFaces(n)}</td></tr>`}).join('')}
-</tbody></table></section></section>`}
 // ---- dove si trova un oggetto: negozi e tesori della procedura
 const SRC={};
 for(const c of CH)for(const s of c.steps){const p=W.places[s.w],pn=p&&p.it||s.w;
@@ -384,6 +381,9 @@ const SK={'Flees':'Scappa','Desperate attack':'Attacco disperato','Acts twice pe
 const skIt=s=>SK[s]||SK[s.replace(/\s*\(.*$/,'')]&&SK[s.replace(/\s*\(.*$/,'')]+s.match(/\s*\(.*$/)[0]||s;
 const RESN=[['frizz','Frizz (fuoco)'],['sizz','Sizz (fiamme)'],['bang','Bang (esplosione)'],['crack','Crack (ghiaccio)'],['woosh','Woosh (vento)'],['zap','Zap (fulmine)'],['snooze','Snooze (sonno)'],['fizzle','Fizzle (blocca magie)'],['fuddle','Fuddle (confusione)'],['sap','Sap (difesa giù)'],['dazzle','Dazzle (illusioni)'],['whack','Whack (morte istantanea)'],['kamikazee','Kamikazee'],['poof','Poof (scaccia)'],['drain-magic','Drain Magic (ruba MP)']];
 const resLab=v=>v>=100?['immune','#495057']:v>=75?['alta','#1c5fa8']:v>=50?['media','#5b4bb0']:v>0?['bassa','#e67700']:['nessuna','#2f9e44'];
+const pct=r=>{if(!r)return null;const x=String(r).replace(/\s/g,''),m=x.match(/^(\d+)\/(\d+)$/);if(m)return +m[1]/+m[2]*100;const q=x.match(/^(\d+(?:\.\d+)?)%$/);return q?+q[1]:null};
+const pctFmt=v=>(v>=10?v.toFixed(0):v>=1?v.toFixed(1):v.toFixed(2)).replace('.',',')+'%';
+const pctTxt=r=>{const v=pct(r);if(v==null)return r||'';const x=String(r).replace(/\s/g,'');return /\//.test(x)?`${pctFmt(v)} (${x.replace(/^1\//,'1 su ')})`:pctFmt(v)};
 const HEALS=/^(Heal|Midheal|Fullheal|Multiheal|Omniheal|Zing|Kazing)$/;
 const mName=m=>m.it&&m.it!==m.n?m.it:m.n;
 const chLab=m=>m.ch.length?m.ch.map(c=>'Cap. '+c).join(', '):'Fine gioco / dungeon extra';
@@ -403,13 +403,13 @@ if(imm.length)out.push(`È immune a ${imm.join(', ')}.`);
 if(m.res.snooze!=null&&m.res.snooze<=25)out.push('Si addormenta facilmente con Snooze.');
 if(m.sp.length&&m.res.fizzle===0)out.push('Fizzle gli blocca le magie.');
 if(m.res.sap===0&&m.hp>100)out.push('Sap e Kasap gli abbassano la difesa.');
-if(m.exp!=null)out.push(`Sconfitto dà ${m.exp.toLocaleString('it-IT')} EXP e ${m.gold??0} monete d'oro${m.drop?`; a volte lascia ${IT(m.drop[0])||m.drop[0]}${m.drop[1]?` (${m.drop[1].replace(/\s/g,'').replace(/^1\//,'1 volta su ')})`:''}`:''}.`);
+if(m.exp!=null)out.push(`Sconfitto dà ${m.exp.toLocaleString('it-IT')} EXP e ${m.gold??0} monete d'oro${m.drop?`; ${pct(m.drop[1])>=100?'lascia sempre':'a volte lascia'} ${IT(m.drop[0])||m.drop[0]}${m.drop[1]&&pct(m.drop[1])<100?` (${pctTxt(m.drop[1])})`:''}`:''}.`);
 return out.join(' ')}
 let MF={q:'',c:'all'};
 function monView(){const chips=[['all','Tutti'],['1','Cap. 1'],['2','Cap. 2'],['3','Cap. 3'],['4','Cap. 4'],['5','Cap. 5'],['6','Cap. 6'],['boss','Boss'],['x','Altri']];
 return `<section class="bk" style="--c:#5b4bb0"><span class="tabv">MOSTRI</span><div class="rib"><h1>Mostri</h1><div class="ocb"><span>Bestiario di Dragon Quest IV</span><span>${BM.length} mostri</span></div></div>
 <div class="flt"><input id="mq" type="search" placeholder="Cerca un mostro (anche in inglese)" value="${esc(MF.q)}" autocomplete="off">${chips.map(([k,l])=>`<button type="button" data-mf="${k}"${MF.c===k?' class="on"':''}>${l}</button>`).join('')}</div>
-<div class="mgrid" id="mg">${BM.map(m=>`<a class="mc${m.boss?' boss':''}" href="#mon-${m.id}" data-s="${esc((m.n+' '+(m.it||'')).toLowerCase())}" data-c="${m.boss?'boss ':''}${m.ch.length?m.ch.join(' '):'x'}"><span>${m.src?`<img src="${esc(m.src)}" alt="" loading="lazy">`:''}</span><em>${m.num!=null?'N° '+m.num:m.boss?'BOSS':''}</em><b>${esc(mName(m))}</b>${m.it&&m.it!==m.n?`<small>${esc(m.n)}</small>`:''}<small>${m.hp!=null?m.hp+' HP · ':''}${m.exp!=null?m.exp+' EXP':''}</small></a>`).join('')}</div>
+<div class="mgrid" id="mg">${BM.map(m=>`<a class="mc${m.boss?' boss':''}" href="#mon-${m.id}" data-s="${esc((m.n+' '+(m.it||'')).toLowerCase())}" data-c="${m.boss?'boss ':''}${m.ch.length?m.ch.join(' '):'x'}"><span>${m.src?`<img src="${esc(m.src)}" alt="" loading="lazy">`:''}</span><em>${m.num!=null?'N° '+m.num:m.boss?'BOSS':''}</em><b>${esc(mName(m))}</b>${m.it&&m.it!==m.n?`<small>${esc(m.n)}</small>`:''}<small>${m.hp!=null?m.hp+' HP · ':''}${m.exp!=null?m.exp+' EXP':''}</small>${m.drop?`<small class="dr">🎁 ${esc(IT(m.drop[0])||m.drop[0])}${pct(m.drop[1])!=null?' · '+pctFmt(pct(m.drop[1])):''}</small>`:''}</a>`).join('')}</div>
 <p id="mnone" style="display:none;margin:12px 0 0">Nessun mostro trovato.</p></section>`}
 function filterMon(){const q=MF.q.trim().toLowerCase();let n=0;document.querySelectorAll('#mg .mc').forEach(a=>{const ok=(!q||a.dataset.s.includes(q))&&(MF.c==='all'||a.dataset.c.split(' ').includes(MF.c));a.hidden=!ok;if(ok)n++});const e=$('#mnone');if(e)e.style.display=n?'none':''}
 function monDetail(id){const m=BMI[id],ix=BM.indexOf(m),prev=BM[ix-1],next=BM[ix+1],col=m.boss?'#b03a2e':'#5b4bb0';
@@ -418,11 +418,58 @@ return `<section class="bk" style="--c:${col}"><span class="tabv">MOSTRI</span><
 <div class="pgr"><div class="stack"><div class="bigart">${m.src?`<img src="${esc(m.src)}" alt="${esc(m.n)}">`:''}</div>${m.it&&m.it!==m.n?`<p style="margin:0;font-size:14px;color:var(--mut)">Nome inglese: <b>${esc(m.n)}</b></p>`:''}
 <div class="dlg"><p data-type="${esc(monDesc(m))}"></p></div></div>
 <div class="stack"><section class="pn"><h3>Statistiche</h3><div class="sg">${st.map(([l,v,mx])=>`<b>${l}</b><span class="v" style="font:700 16px/1 'Barlow Condensed'">${v>=1000&&l==='Difesa'?'∞':v}</span><span class="bar2"><i style="--w:${Math.min(100,Math.sqrt(v/mx)*100)}%;--k:${k++}"></i></span><em></em>`).join('')}</div>
-<p class="ini2"><b>Premio:</b> ${m.exp!=null?m.exp.toLocaleString('it-IT')+' EXP':'–'} · ${m.gold??0} monete d'oro</p>${m.drop?`<table class="tb"><tbody><tr>${iconCell(m.drop[0])}<td class="n">${nameCell(m.drop[0])}</td><td class="s">${m.drop[1]?esc(m.drop[1].replace(/\s/g,'').replace(/^1\//,'1 volta su ')):''}</td></tr></tbody></table>`:''}</section>
+<p class="ini2"><b>Premio:</b> ${m.exp!=null?m.exp.toLocaleString('it-IT')+' EXP':'–'} · ${m.gold??0} monete d'oro</p>${m.drop?`<table class="tb"><tbody><tr>${iconCell(m.drop[0])}<td class="n">${nameCell(m.drop[0])}</td><td class="v" style="white-space:normal">${m.drop[1]?esc(pctTxt(m.drop[1])):''}</td></tr></tbody></table>`:''}</section>
 ${m.sp.length||m.sk.length?`<section class="pn"><h3>Magie e attacchi</h3><div class="chips" style="padding:10px 12px">${m.sp.map(x=>`<span class="m">✦ ${esc(x)}</span>`).join('')}${m.sk.map(x=>`<span>${esc(skIt(x))}</span>`).join('')}</div></section>`:''}
 <section class="pn"><h3>Resistenze</h3><div class="rs">${RESN.filter(([r])=>m.res[r]!=null).map(([r,l],i)=>{const v=m.res[r],[t,c]=resLab(v);return `<span>${l}</span><span class="bar2"><i style="--w:${v}%;--rc:${c}"></i></span><em style="--rc:${c}">${t}</em>`}).join('')}</div><p class="ini2" style="font-size:13px;color:var(--mut)">Barra piena = immune. "Nessuna" = l'effetto funziona sempre.</p></section>
 ${m.loc?`<section class="pn"><h3>Dove si trova</h3><div class="chips" style="padding:10px 12px">${m.loc.split(' · ').map(l=>{const base=l.replace(/\s*\(.*$/,'').replace(/\s+region$/i,''),p=W.places[base],ch=(l.match(/\((.*)\)/)||[])[1];return `<span>${esc((p&&p.it?p.it:base)+(/region/i.test(l)?' (dintorni)':''))}${ch?` · ${esc(ch.replace(/Chapters?/,'Cap.').replace('&','e'))}`:''}</span>`}).join('')}</div></section>`:''}</div></div>
 <nav class="nav2">${prev?`<a class="btn" href="#mon-${prev.id}">◀ ${esc(mName(prev))}</a>`:'<span></span>'}<a class="btn" href="#mon">Tutti</a>${next?`<a class="btn" href="#mon-${next.id}">${esc(mName(next))} ▶</a>`:'<span></span>'}</nav></section>`}
+
+// ---- indice degli oggetti: tesori, negozi, mostri, premi
+const EQT={};for(const c of Object.values(GG.chars))for(const [t,l] of Object.entries(c.eq||{}))for(const [n,b] of l)if(!EQT[slugI(n)])EQT[slugI(n)]=[t,b,n];
+const PRZ={};for(const [n,k,c] of G.prizes||[])(PRZ[slugI(n)]||(PRZ[slugI(n)]=[])).push([k,c]);
+const DROPS={};for(const m of BM)if(m.drop)(DROPS[slugI(m.drop[0])]||(DROPS[slugI(m.drop[0])]=[])).push(m);
+const PLCH={};for(const c of CH)for(const s of c.steps)if(s.w&&c.id!=='p')(PLCH[s.w]||(PLCH[s.w]=new Set())).add(c.id);
+const TES={},SHOPS={};
+for(const c of CH)c.steps.forEach((s,i)=>{for(const t of s.tes||[]){const [n,w]=Array.isArray(t)?t:[t,''];if(!isGold(n))(TES[slugI(n)]||(TES[slugI(n)]=[])).push({c,i,s,w})}});
+for(const [w,p] of Object.entries(W.places))for(const sh of p.shops)for(const [n,pr] of sh.items){const chs=[...(PLCH[w]||[])].filter(id=>!sh.ch||sh.ch.includes(id.slice(1)));(SHOPS[slugI(n)]||(SHOPS[slugI(n)]=[])).push({w,p,pr,lab:sh.lab,chs})}
+window.ISLUG={};const NAMEOF={};
+for(const n of [...Object.values(EQT).map(e=>e[2]),...Object.keys(GG.items),...Object.keys(W.items),...Object.keys(G.itemInfo||{}),...(G.prizes||[]).map(x=>x[0])].concat(...Object.values(TES).map(l=>l.map(x=>Array.isArray(x)?x[0]:null)),BM.filter(m=>m.drop).map(m=>m.drop[0])))if(n&&!isGold(n)){const k=slugI(n);if(!ISLUG[k])ISLUG[k]=n}
+for(const c of CH)for(const s of c.steps)for(const t of s.tes||[]){const n=Array.isArray(t)?t[0]:t;if(!isGold(n)&&!ISLUG[slugI(n)])ISLUG[slugI(n)]=n}
+for(const n of Object.keys(G.itemWhere||{}))if(!ISLUG[slugI(n)])ISLUG[slugI(n)]=n;
+const kindOf=k=>EQT[k]?EQT[k][0]:(G.itemInfo[ISLUG[k]]&&G.itemInfo[ISLUG[k]][0]==='k')?'chiave':'strumento';
+const ICAT=[...CAT,['strumento','Strumenti'],['chiave','Oggetti chiave']];
+const descOf=n=>spec(n)||(G.itemInfo[n]&&G.itemInfo[n][1])||'';
+function firstSource(k){const t=TES[k],sh=SHOPS[k],d=DROPS[k],pz=PRZ[k];
+if(sh&&sh.length){const x=sh.slice().sort((a,b)=>+a.pr-+b.pr)[0];return `Negozio di ${x.p.it||x.w} · ${Number(x.pr).toLocaleString('it-IT')} G`}
+if(t&&t.length)return `${t[0].c.num}: ${t[0].w||t[0].s.a}`;if(pz)return pz[0][0]==='medal'?`Re delle medaglie: ${pz[0][1]} Mini medal`:`Casinò di Endor: ${pz[0][1].toLocaleString('it-IT')} gettoni`;
+if(d)return `Lo lasciano ${d.length} mostri`;const iw=(G.itemWhere||{})[ISLUG[k]];return iw||''}
+function gearView(cat){const t=ICAT.find(c=>c[0]===cat)?cat:'arma';
+const keys=Object.keys(ISLUG).filter(k=>kindOf(k)===t);
+const val=k=>EQT[k]?parseInt((EQT[k][1].match(/\d+/)||[0])[0]):0;
+keys.sort((a,b)=>val(a)-val(b)||(IT(ISLUG[a])||ISLUG[a]).localeCompare(IT(ISLUG[b])||ISLUG[b]));
+const eqc=!!CAT.find(c=>c[0]===t);
+return `<section class="bk" style="--c:#2f5f9e"><span class="tabv">OGGETTI</span><div class="rib"><h1>Oggetti</h1><div class="ocb"><span>${keys.length} oggetti</span><span>Tocca un oggetto per sapere dove trovarlo</span></div></div>
+<nav class="tbs">${ICAT.map(([k,l])=>`<a href="#gear-${k}"${k===t?' class="on"':''}>${l}</a>`).join('')}</nav>
+<div class="box tip" style="margin-bottom:14px"><b>Si possono creare?</b>No: in Dragon Quest IV non c'è un sistema per costruire oggetti. Si trovano nei forzieri, si comprano, li lasciano i mostri o si vincono (Re delle medaglie e casinò). La scheda di ogni oggetto li elenca tutti.</div>
+<section class="pn"><h3>${ICAT.find(c=>c[0]===t)[1]}</h3><table class="tb"><thead><tr><th></th><th>Nome</th>${eqc?'<th>Bonus</th>':''}<th class="hs">${eqc?'Chi lo usa · ':''}Dove trovarlo</th></tr></thead><tbody>
+${keys.map(k=>{const n=ISLUG[k],src=firstSource(k);return `<tr>${iconCell(n)}<td class="n">${nameCell(n)}<div class="s mob">${eqc?whoFaces(n):''}${esc(src)}</div></td>${eqc?`<td class="v">${esc(bonus(EQT[k][1]))}</td>`:''}<td class="s spc">${eqc?whoFaces(n):''}${esc(src)}</td></tr>`}).join('')}
+</tbody></table></section></section>`}
+function itemView(k){const n=ISLUG[k],it=IT(n),kd=kindOf(k),eq=EQT[k],t=TES[k]||[],sh=SHOPS[k]||[],d=(DROPS[k]||[]).slice().sort((a,b)=>(pct(b.drop[1])||0)-(pct(a.drop[1])||0)),pz=PRZ[k]||[];
+const lab=(ICAT.find(c=>c[0]===kd)||[])[1]||'';
+const sec=(title,body)=>`<section class="pn"><h3>${title}</h3>${body}</section>`;
+const parts=[];
+if(t.length)parts.push(sec('📦 Nei forzieri e nei tesori',`<table class="tb"><tbody>${t.map(x=>`<tr><td class="v" style="width:5.5em">${esc(x.c.num.replace('Capitolo','Cap.'))}</td><td class="n"><a class="il" href="#${x.c.id}">${esc(x.s.a)}</a><small>${esc(x.w)}</small></td></tr>`).join('')}</tbody></table>`));
+if(sh.length)parts.push(sec('🛒 Nei negozi',`<table class="tb"><tbody>${sh.map(x=>`<tr><td class="n">${esc(x.p.it||x.w)}${x.p.it&&x.p.it!==x.w?`<small>${esc(x.w)}</small>`:''}${x.lab?`<small>${esc(x.lab)}</small>`:''}</td><td class="s">${x.chs.length?esc(x.chs.map(id=>id==='p'?'Prologo':'Cap. '+id.slice(1)).join(', ')):''}</td><td class="v">${Number(x.pr).toLocaleString('it-IT')} G</td></tr>`).join('')}</tbody></table>`));
+if(d.length)parts.push(sec('👾 Lo lasciano i mostri',`<table class="tb"><tbody>${d.map(m=>`<tr><td class="ic"><span>${m.src?`<img src="${esc(m.src)}" alt="" loading="lazy">`:''}</span></td><td class="n"><a class="il" href="#mon-${m.id}">${esc(mName(m))}</a>${m.it&&m.it!==m.n?`<small>${esc(m.n)}</small>`:''}<small>${esc(chLab(m))}</small></td><td class="v" style="white-space:normal;text-align:right">${esc(pctTxt(m.drop[1]))||'—'}</td></tr>`).join('')}</tbody></table>`));
+const iw=(G.itemWhere||{})[n];if(iw)parts.push(sec('📍 Dove trovarlo',`<p style="margin:0;padding:10px 12px">${esc(iw)}</p>`));
+if(pz.length)parts.push(sec('🏆 Premi',`<table class="tb"><tbody>${pz.map(([s,c])=>`<tr><td class="n">${s==='medal'?"Re delle medaglie (Minikin's Dominion)":'Casinò di Endor'}</td><td class="v">${s==='medal'?c+' Mini medal':c.toLocaleString('it-IT')+' gettoni'}</td></tr>`).join('')}</tbody></table>`));
+if(!parts.length)parts.push(`<div class="box warn"><b>Dove trovarlo</b>Le fonti di questa guida non dicono dove si trova: di solito sono oggetti del dungeon extra o premi rari.</div>`);
+return `<section class="bk" style="--c:#2f5f9e"><span class="tabv">OGGETTI</span><div class="rib"><h1>${esc(it||n)}</h1><div class="ocb"><span>${esc(lab)}</span><span>${eq?esc(bonus(eq[1])):''}</span></div></div>
+<div class="pgr"><div class="stack"><div class="bigart" style="min-height:200px">${IMG(n)?`<img src="${esc(IMG(n))}" alt="${esc(n)}" style="max-width:60%">`:''}</div>${it&&it!==n?`<p style="margin:0;font-size:14px;color:var(--mut)">Nome inglese: <b>${esc(n)}</b></p>`:''}
+${descOf(n)?`<div class="dlg"><p data-type="${esc(descOf(n))}"></p></div>`:''}${eq&&(WHO[n]||[]).length?`<section class="pn"><h3>Chi può usarlo</h3><div style="padding:10px 12px">${whoFaces(n)}</div></section>`:''}
+${GG.items[n]&&GG.items[n].buy?`<p style="margin:0;font-size:14px;color:var(--mut)">Prezzo in negozio: ${price(n)} · si rivende alla metà circa.</p>`:''}</div>
+<div class="stack">${parts.join('')}<p style="margin:0;font-size:13.5px;color:var(--mut)">Si possono creare? No: in Dragon Quest IV non c'è un sistema per costruire oggetti.</p></div></div>
+<nav class="nav2"><a class="btn" href="#gear-${kd}">◀ ${esc(lab)}</a><a class="btn" href="#gear">Tutti gli oggetti</a></nav></section>`}
 
 function tipsView(){return `<section class="bk" style="--c:#2f7d4a"><span class="tabv">CONSIGLI</span><div class="rib"><h1>Consigli generali</h1><div class="ocb"><span>Da sapere prima di giocare</span><span>${G.tips.length} consigli</span></div></div>
 <div class="tips">${G.tips.map(t=>`<section class="pn"><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></section>`).join('')}</div></section>`}
@@ -442,12 +489,12 @@ io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.cla
 els.forEach(e=>io.observe(e))}
 
 function render(anim){const h=location.hash.slice(1);let v=h;
-const pg=h.startsWith('pg-')&&PB[h.slice(3)],gc=h.startsWith('gear-'),md=h.startsWith('mon-')&&BMI[h.slice(4)];
-if(pg)v='party';else if(gc)v='gear';else if(md)v='mon';else if(!VIEWS.some(x=>x[0]===v))v='title';
+const pg=h.startsWith('pg-')&&PB[h.slice(3)],gc=h.startsWith('gear-'),md=h.startsWith('mon-')&&BMI[h.slice(4)],itm=h.startsWith('item-')&&ISLUG[h.slice(5)];
+if(pg)v='party';else if(gc||itm)v='gear';else if(md)v='mon';else if(!VIEWS.some(x=>x[0]===v))v='title';
 const c=CH.find(x=>x.id===v);tabs(v,c&&c.col);
-$('#app').innerHTML=pg?charView(h.slice(3)):md?monDetail(h.slice(4)):gc||v==='gear'?gearView(h.slice(5)):v==='title'?titleView():v==='party'?partyView():v==='build'?buildView():v==='mon'?monView():v==='tips'?tipsView():chapterView(v);
+$('#app').innerHTML=pg?charView(h.slice(3)):md?monDetail(h.slice(4)):itm?itemView(h.slice(5)):gc||v==='gear'?gearView(h.slice(5)):v==='title'?titleView():v==='party'?partyView():v==='build'?buildView():v==='mon'?monView():v==='tips'?tipsView():chapterView(v);
 if(v==='mon'&&!md)filterMon();
-document.title=md?mName(BMI[h.slice(4)])+' · DQ IV':pg?PB[h.slice(3)].n+' · DQ IV':v==='title'?'Guida DQ IV':(VIEWS.find(x=>x[0]===v)[1]+' · DQ IV');reveal(anim);typeAll(anim)}
+document.title=itm?(IT(itm)||itm)+' · DQ IV':md?mName(BMI[h.slice(4)])+' · DQ IV':pg?PB[h.slice(3)].n+' · DQ IV':v==='title'?'Guida DQ IV':(VIEWS.find(x=>x[0]===v)[1]+' · DQ IV');reveal(anim);typeAll(anim)}
 addEventListener('hashchange',()=>{render(true);scrollTo(0,0)});
 document.addEventListener('input',ev=>{if(ev.target.id==='mq'){MF.q=ev.target.value;filterMon()}});
 document.addEventListener('click',ev=>{const f=ev.target.closest('[data-mf]');if(f){MF.c=f.dataset.mf;document.querySelectorAll('[data-mf]').forEach(x=>x.classList.toggle('on',x===f));filterMon();return}

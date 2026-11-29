@@ -28,6 +28,9 @@ iniziali e massime, magie imparate, tutto l'equipaggiamento che può usare con l
 
 - `dq4/bestiary.js` e `dq4/img/mon/`: bestiario (statistiche, magie, oggetti lasciati, luoghi, resistenze
   e illustrazioni di oltre 200 mostri), generato da `node dq4/tools/fetch-bestiary.mjs`
+- Oggetti: ogni oggetto ha una scheda con tutti i modi per ottenerlo (forzieri, negozi, mostri con la
+  percentuale di drop, Re delle medaglie e casinò). In DQ IV non si possono creare oggetti.
+  Premi e fonti extra in `dq4/data.js` (`prizes`, `itemWhere`, `itemInfo`)
 - Build: in `dq4/data.js` (`builds`), l'equipaggiamento consigliato per ogni fase; la guida calcola
   ATT/DIF totali e trova da sola dove si compra o si trova ogni pezzo
 
