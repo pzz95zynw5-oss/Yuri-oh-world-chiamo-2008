@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guida DQ IV</title>
+<meta name="description" content="Guida passo per passo a Dragon Quest IV: Chapters of the Chosen (Nintendo DS): capitoli, boss, tesori e chi fa cosa nella squadra.">
+<meta name="theme-color" content="#04061a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DQ IV">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+/* VOICE  the paper strategy guide you keep next to the DS, spoken by the game's own windows
+   IDEA   every block is an in-game window: black panel, white rounded border, ▶ cursor, text that types itself
+   COLOUR night sky behind, black windows, white text, gold for titles, green HP bars; each chapter adds its own accent
+   TYPE   DotGothic16 everywhere (pixel lettering)
+   LAYOUT phone: one column of windows under a sticky command bar; laptop: chapter steps in a 2-column grid */
+:root{--sky:#04061a;--sky2:#0b1450;--win:#000;--edge:#fff;--txt:#f5f5f5;--mut:#b8bfdc;--gold:#ffd84a;--hp:#3ddc5b;--red:#ff5d5d;--blue:#58a6ff;--acc:#58a6ff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;color:var(--txt);background:var(--sky);font:17px/1.65 "DotGothic16",ui-monospace,monospace;overflow-x:clip;-webkit-tap-highlight-color:transparent;letter-spacing:.02em}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent),radial-gradient(1px 1px at 72% 12%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 40% 60%,#cfe 50%,transparent),radial-gradient(1px 1px at 88% 70%,#fff 50%,transparent),radial-gradient(1px 1px at 25% 85%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 58% 32%,#ffe 50%,transparent),radial-gradient(1px 1px at 8% 52%,#fff 50%,transparent),radial-gradient(1px 1px at 95% 40%,#fff 50%,transparent),linear-gradient(180deg,var(--sky2),var(--sky) 70%);animation:twinkle 6s ease-in-out infinite alternate}
+@keyframes twinkle{to{filter:brightness(1.35)}}
+a{color:var(--gold)}
+button{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw)}
+/* finestra stile DQ */
+.win{position:relative;background:var(--win);border:3px solid var(--edge);border-radius:12px;box-shadow:0 0 0 3px #000,0 8px 0 rgba(0,0,0,.45);padding:16px;margin:0}
+.win.op.in{animation:open .38s steps(6) both;animation-delay:calc(min(var(--i,0),3) * 70ms)}
+@keyframes open{0%{transform:scaleY(.06);opacity:.2}60%{transform:scaleY(1.04)}100%{transform:none}}
+.win .lab{position:absolute;top:-14px;left:14px;background:#000;padding:0 8px;color:var(--gold);font-size:15px;line-height:24px;border-radius:4px}
+.cur{display:inline-block;width:1em;color:#fff;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.more{display:inline-block;margin-left:6px;animation:blink .8s steps(1) infinite;color:#fff}
+/* barra comandi */
+.top{position:sticky;top:0;z-index:30;padding:8px 0 10px;background:linear-gradient(var(--sky) 70%,transparent)}
+.cmd{display:flex;align-items:center;gap:4px;padding:6px 8px;overflow-x:auto;scrollbar-width:none}
+.cmd::-webkit-scrollbar{display:none}
+.cmd a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 10px 0 6px;border-radius:8px;text-decoration:none;color:#fff;white-space:nowrap;font-size:16px}
+.cmd a::before{content:"▶";display:inline-block;width:1.1em;font-size:12px;color:transparent}
+.cmd a.on::before{color:#fff;animation:blink 1s steps(1) infinite}
+.cmd a.on{color:var(--gold)}
+.cmd a:focus-visible,.btn:focus-visible,.chk:focus-visible,.cs:focus-visible,.mn a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cmd .home{font-size:15px;color:var(--mut)}
+/* schermata del titolo */
+.title{text-align:center;padding:34px 0 10px}
+.logo{font-size:clamp(40px,12vw,84px);line-height:1;color:var(--gold);margin:0;letter-spacing:.04em;text-shadow:3px 3px 0 #a3271a,6px 6px 0 #000;animation:drop .9s cubic-bezier(.2,1.4,.4,1) both}
+.logo small{display:block;font-size:.42em;color:#fff;text-shadow:2px 2px 0 #000;margin-top:10px;letter-spacing:.12em}
+@keyframes drop{from{transform:translateY(-40px) scale(1.2);opacity:0}}
+.sub{color:var(--mut);margin:14px auto 0;max-width:46ch}
+.mn{display:grid;gap:2px;max-width:420px;margin:26px auto 0;text-align:left}
+.mn a{display:flex;align-items:center;gap:4px;min-height:48px;padding:0 10px;color:#fff;text-decoration:none;border-radius:8px}
+.mn a::before{content:"▶";width:1.2em;color:transparent;font-size:13px}
+.mn a:hover::before,.mn a:focus-visible::before,.mn a.first::before{color:#fff;animation:blink 1s steps(1) infinite}
+.mn a span{margin-left:auto;color:var(--mut);font-size:14px}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px 16px;margin-top:34px}
+.cs{display:grid;gap:8px;text-decoration:none;color:inherit;border-color:var(--c)}
+.cs .num{color:var(--c);font-size:15px}
+.cs b{font-weight:400;font-size:19px;color:#fff;line-height:1.3}
+.bar{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.bar i{flex:1;height:10px;border:2px solid #fff;border-radius:3px;background:#222;position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0;width:var(--p,0%);background:var(--c,var(--hp));transition:width .9s steps(12)}
+.who{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;border:2px solid currentColor;border-radius:6px;padding:0 6px;line-height:22px;white-space:nowrap}
+/* capitolo */
+.card{margin:26px 0 8px;text-align:center;padding:26px 16px 22px;border-color:var(--acc)}
+.card .num{color:var(--acc);font-size:18px;margin:0;animation:fadein .6s .1s both}
+.card h1{font-weight:400;font-size:clamp(26px,6.5vw,42px);line-height:1.2;color:var(--gold);margin:6px 0 0;text-shadow:3px 3px 0 #000;animation:drop .7s .15s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes fadein{from{opacity:0}}
+.say{margin-top:22px;text-align:left;min-height:6.5em}
+.say p{margin:0}
+.pty{margin-top:22px}
+.pty .who{margin-top:4px}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,470px),1fr));gap:26px 16px;margin:30px 0 10px;align-items:start}
+.st{display:grid;gap:12px}
+.st.done{border-color:#6b7280}
+.st.done .sh,.st.done .d{opacity:.6}
+.sh{display:flex;align-items:center;gap:12px}
+.no{flex:none;width:40px;height:40px;display:grid;place-items:center;border:2px solid var(--acc);border-radius:50%;color:var(--acc);font-size:17px}
+.st.done .no{background:var(--acc);color:#000}
+.loc{color:var(--gold);font-size:16px;line-height:1.3}
+.d{margin:0}
+.bx{border:2px dashed rgba(255,255,255,.5);border-radius:8px;padding:8px 12px;font-size:15.5px;line-height:1.55}
+.bx b{font-weight:400;display:block;font-size:14px;letter-spacing:.08em}
+.bx.tip b{color:var(--hp)}
+.bx.warn{border-color:var(--red)}
+.bx.warn b{color:var(--red)}
+.bx.tes b{color:var(--gold)}
+.bx ul{margin:2px 0 0;padding-left:20px}
+.bx li{margin:1px 0}
+.bx li::marker{content:"◆ ";color:var(--gold);font-size:11px}
+.boss{border:3px solid var(--red);border-radius:10px;padding:12px;background:linear-gradient(#1a0000,#000)}
+.boss.in{animation:shake .5s steps(5) both}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.boss .bn{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.boss .bn span{color:var(--red);font-size:14px;letter-spacing:.1em}
+.boss .bn b{font-weight:400;font-size:19px;color:#fff}
+.hpb{display:flex;align-items:center;gap:8px;margin:8px 0 6px;font-size:14px}
+.hpb i{flex:1;height:12px;border:2px solid #fff;border-radius:3px;background:#300;position:relative;overflow:hidden}
+.hpb i::after{content:"";position:absolute;inset:0;width:0;background:var(--hp)}
+.boss.in .hpb i::after{animation:fill 1.1s .2s steps(14) forwards}
+@keyframes fill{to{width:100%}}
+.boss dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;margin:6px 0 0;font-size:15.5px;line-height:1.5}
+.boss dt{color:var(--mut)}
+.boss dd{margin:0}
+@media(max-width:560px){.boss dl{grid-template-columns:1fr;gap:0}.boss dt{margin-top:8px;font-size:14px}}
+.ft{display:flex;justify-content:flex-end}
+.chk{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:2px solid #fff;border-radius:8px;background:#000;cursor:pointer;font-size:15px}
+.chk::before{content:"□";font-size:18px}
+.chk.on{background:#fff;color:#000}
+.chk.on::before{content:"■"}
+.io .op:not(.in){opacity:0}
+.nav2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:34px 0}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 16px;border:3px solid #fff;border-radius:10px;background:#000;color:#fff;text-decoration:none;box-shadow:0 0 0 3px #000}
+/* personaggi */
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:26px 16px;margin:30px 0}
+.pc{display:grid;gap:10px;border-color:var(--c)}
+.ph{display:flex;align-items:center;gap:12px}
+.ph svg{flex:none;width:52px;height:52px;padding:10px;border:3px solid var(--c);border-radius:10px;color:var(--c);background:#000}
+.ph h2{margin:0;font-weight:400;font-size:21px;color:#fff;line-height:1.2}
+.ph p{margin:0;color:var(--mut);font-size:14px}
+.sp{display:flex;flex-wrap:wrap;gap:6px}
+.sp span{font-size:13.5px;border:1px solid rgba(255,255,255,.45);border-radius:6px;padding:0 6px;line-height:24px}
+.sp em{font-style:normal;color:var(--gold)}
+h2.sec{font-weight:400;color:var(--gold);font-size:24px;margin:34px 0 0}
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:26px 16px;margin:30px 0}
+.tips h3{margin:0 0 6px;font-weight:400;color:var(--gold);font-size:19px}
+.tips p{margin:0}
+#toast{position:fixed;left:50%;bottom:18px;z-index:60;width:min(92vw,460px);transform:translate(-50%,160%);transition:transform .25s steps(4)}
+#toast.on{transform:translate(-50%,0)}
+.foot{color:var(--mut);font-size:14px;padding:20px 0 40px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,body::before{animation:none!important;transition:none!important}.io .op:not(.in){opacity:1}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><nav class="win cmd" id="cmd" aria-label="Capitoli"></nav></div></header>
+<main id="app" class="wrap"></main>
+<div class="wrap foot">Guida amatoriale non ufficiale. Trama, tesori e statistiche da Dragon Quest Wiki (dragon-quest.org). Nomi come nella versione inglese per Nintendo DS: nella versione italiana alcuni sono tradotti. Dragon Quest appartiene a Square Enix. <a href="../">← Le mie guide</a></div>
+<div id="toast" class="win" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script>
+{
+const G=window.DQ4,CH=G.chapters,PB=Object.fromEntries(G.party.map(p=>[p.id,p]));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DONE={};try{DONE=JSON.parse(localStorage.getItem('dq4')||'{}').D||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('dq4',JSON.stringify({D:DONE}))}catch(e){}};
+const sid=(c,i)=>c.id+':'+i;
+const prog=c=>{const t=c.steps.length,d=c.steps.filter((s,i)=>DONE[sid(c,i)]).length;return [d,t]};
+const ICO={
+sword:'<path d="M19 3l-9 9M14 3h5v5M5 14l5 5M3 21l4-4M8 12l4 4"/>',shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',drop:'<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>',
+fist:'<rect x="5" y="8" width="13" height="10" rx="3"/><path d="M9 8V5M13 8V5M17 9V6M5 12h4"/>',cross:'<path d="M12 3v18M6 9h12"/>',staff:'<path d="M7 21L17 7"/><circle cx="18" cy="5" r="3"/>',
+coin:'<circle cx="12" cy="12" r="8"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>',orb:'<circle cx="12" cy="10" r="6"/><path d="M7 20h10l-2-4H9z"/>',
+fan:'<path d="M12 20L4 9a10 10 0 0 1 16 0z"/><path d="M12 20V8M12 20l-5-9M12 20l5-9"/>',wagon:'<rect x="3" y="7" width="14" height="8" rx="1"/><circle cx="7" cy="18" r="2"/><circle cx="14" cy="18" r="2"/><path d="M17 11h4"/>',horn:'<path d="M5 20c0-8 3-13 8-16-2 5-1 9 2 11M19 20c0-6-2-10-6-12"/>'};
+const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n]||ICO.sword}</svg>`;
+function toast(t){const el=$('#toast');el.innerHTML=`<p style="margin:0">${t}<span class="more">▼</span></p>`;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
+
+// barra comandi
+const VIEWS=[['title','Titolo'],...CH.map(c=>[c.id,c.id==='p'?'Prologo':'Cap.'+c.id.slice(1)]),['party','Chi fa cosa'],['tips','Consigli']];
+function cmdBar(v){$('#cmd').innerHTML=`<a class="home" href="../">Guide</a>`+VIEWS.map(([id,n])=>`<a href="#${id}"${id===v?' class="on" aria-current="page"':''}>${esc(n)}</a>`).join('');const on=$('#cmd .on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
+
+// titolo
+function titleView(){const next=CH.find(c=>{const [d,t]=prog(c);return d<t})||CH[0],[nd,nt]=prog(next),started=Object.keys(DONE).length>0;
+return `<section class="title"><h1 class="logo">DRAGON QUEST IV<small>CHAPTERS OF THE CHOSEN</small></h1>
+<p class="sub">La guida passo per passo: cosa fare in ogni capitolo, dove sono i tesori, come battere i boss e chi fa cosa nella squadra.</p>
+<div class="win mn op"><a class="first" href="#${next.id}">${started?'Continua':'Inizia'}: ${esc(next.num)}<span>${nd}/${nt}</span></a><a href="#party">Chi fa cosa</a><a href="#tips">Consigli generali</a><a href="../">Le mie guide</a></div></section>
+<div class="chs">${CH.map((c,i)=>{const [d,t]=prog(c);return `<a class="win cs op" href="#${c.id}" style="--c:${c.col};--i:${i}"><span class="lab">${esc(c.num)}</span><b>${esc(c.t)}</b><div class="who">${c.who.slice(0,5).map(w=>`<span class="tag" style="color:${PB[w].col}">${esc(PB[w].n.split(' ')[0])}</span>`).join('')}${c.who.length>5?`<span class="tag" style="color:var(--mut)">+${c.who.length-5}</span>`:''}</div><div class="bar">${d}/${t}<i style="--p:${t?d/t*100:0}%"></i></div></a>`}).join('')}</div>`}
+
+// capitolo
+function bossBox(b){return `<div class="boss"><div class="bn"><span>BOSS</span><b>${esc(b.n)}</b></div><div class="hpb">HP <i></i> ${esc(b.hp)}</div><dl>
+<dt>Livello</dt><dd>${esc(b.lv)} (indicativo)</dd><dt>Attacchi</dt><dd>${esc(b.at)}</dd><dt>Punti deboli</dt><dd>${esc(b.wk)}</dd><dt>Strategia</dt><dd>${esc(b.st)}</dd><dt>Premio</dt><dd>${esc(b.rw)}</dd></dl></div>`}
+function chapterView(id){const c=CH.find(x=>x.id===id),ix=CH.indexOf(c),[d,t]=prog(c);
+return `<section class="win card op" style="--acc:${c.col}"><p class="num">${esc(c.num.toUpperCase())}</p><h1>${esc(c.t)}</h1>
+<div class="bar" style="--c:${c.col};max-width:320px;margin:16px auto 0">${d}/${t} passi<i style="--p:${t?d/t*100:0}%"></i></div></section>
+<div class="win say op" style="--i:1"><span class="lab">Il racconto</span><p data-type="${esc(c.intro)}"></p></div>
+<div class="win pty op" style="--i:2"><span class="lab">Chi gioca</span><div class="who">${c.who.map(w=>`<a class="tag" href="#party" style="color:${PB[w].col};text-decoration:none">${esc(PB[w].n)}</a>`).join('')}</div></div>
+<div class="steps" style="--acc:${c.col}">${c.steps.map((s,i)=>{const k=sid(c,i),on=!!DONE[k];
+return `<article class="win st op${on?' done':''}" style="--i:${i%4}"><div class="sh"><span class="no">${i+1}</span><span class="loc">${esc(s.a)}</span></div>
+<p class="d">${esc(s.d)}</p>
+${s.boss?bossBox(s.boss):''}
+${s.tes?`<div class="bx tes"><b>TESORI</b><ul>${s.tes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+${s.tip?`<div class="bx tip"><b>CONSIGLIO</b>${esc(s.tip)}</div>`:''}
+${s.warn?`<div class="bx warn"><b>ATTENZIONE</b>${esc(s.warn)}</div>`:''}
+<div class="ft"><button class="chk${on?' on':''}" type="button" data-k="${k}" aria-pressed="${on}">Fatto</button></div></article>`}).join('')}</div>
+<nav class="nav2">${ix>0?`<a class="btn" href="#${CH[ix-1].id}">◀ ${esc(CH[ix-1].num)}</a>`:'<span></span>'}${ix<CH.length-1?`<a class="btn" href="#${CH[ix+1].id}">${esc(CH[ix+1].num)} ▶</a>`:`<a class="btn" href="#party">Chi fa cosa ▶</a>`}</nav>`}
+
+function partyView(){return `<section class="win card op" style="--acc:var(--gold)"><p class="num">LA SQUADRA</p><h1>Chi fa cosa</h1></section>
+<div class="win say op" style="--i:1"><span class="lab">In breve</span><p data-type="Attaccanti: Alena, Ragnar, l'Eroe e Torneko. Cure: Kiryl, Meena e l'Eroe. Magia d'attacco: Maya (fuoco) e Borya (ghiaccio). Potenziamenti: Kiryl (difesa) e Borya (forza e velocità)."></p></div>
+<div class="pg">${G.party.map((p,i)=>`<article class="win pc op" style="--c:${p.col};--i:${i%4}"><div class="ph">${svg(p.ico)}<div><h2>${esc(p.n)}</h2><p>${esc(p.ch)}</p></div></div>
+<div class="who">${p.role.map(r=>`<span class="tag" style="color:${p.col}">${esc(r)}</span>`).join('')}</div><p class="d">${esc(p.d)}</p>
+${p.sp.length?`<div><div class="loc" style="font-size:14px;margin-bottom:6px">MAGIE ${p.sp[0][1]?'(livello)':''}</div><div class="sp">${p.sp.map(s=>`<span>${esc(s[0])}${s[1]?` <em>${s[1]}</em>`:''}</span>`).join('')}</div></div>`:''}
+${p.tip?`<div class="bx tip"><b>CONSIGLIO</b>${esc(p.tip)}</div>`:''}</article>`).join('')}</div>`}
+
+function tipsView(){return `<section class="win card op" style="--acc:var(--gold)"><p class="num">DA SAPERE</p><h1>Consigli generali</h1></section>
+<div class="tips">${G.tips.map((t,i)=>`<article class="win op" style="--i:${i%4}"><h3>▶ ${esc(t.t)}</h3><p>${esc(t.d)}</p></article>`).join('')}</div>`}
+
+// testo che si scrive da solo
+let typing=[];
+function typeAll(anim){typing.forEach(clearInterval);typing=[];document.querySelectorAll('[data-type]').forEach(el=>{const s=el.dataset.type;
+if(!anim||matchMedia('(prefers-reduced-motion:reduce)').matches){el.innerHTML=esc(s)+'<span class="more">▼</span>';return}
+let n=0;el.textContent='';const t=setInterval(()=>{n+=2;el.textContent=s.slice(0,n);if(n>=s.length){clearInterval(t);el.innerHTML=esc(s)+'<span class="more">▼</span>'}},22);typing.push(t);
+el.closest('.say').addEventListener('click',()=>{clearInterval(t);el.innerHTML=esc(s)+'<span class="more">▼</span>'},{once:true})})}
+
+// finestre che si aprono quando arrivano sullo schermo
+let io=null;
+function reveal(anim){const els=document.querySelectorAll('#app .op');
+if(!anim||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){els.forEach(e=>{e.classList.add('in');e.classList.remove('op');e.querySelectorAll('.boss').forEach(b=>b.classList.add('in'))});return}
+document.body.classList.add('io');if(io)io.disconnect();
+io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');x.target.querySelectorAll('.boss').forEach(b=>b.classList.add('in'));io.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px'});
+els.forEach(e=>io.observe(e))}
+
+function render(anim){let v=location.hash.slice(1);if(!VIEWS.some(x=>x[0]===v))v='title';
+cmdBar(v);const a=$('#app');a.innerHTML=v==='title'?titleView():v==='party'?partyView():v==='tips'?tipsView():chapterView(v);
+document.title=v==='title'?'Guida DQ IV':(VIEWS.find(x=>x[0]===v)[1]+' · DQ IV');reveal(anim);typeAll(anim)}
+
+addEventListener('hashchange',()=>{render(true);scrollTo(0,0)});
+document.addEventListener('click',ev=>{const b=ev.target.closest('.chk');if(!b)return;const k=b.dataset.k;
+if(DONE[k])delete DONE[k];else DONE[k]=1;save();
+const on=!!DONE[k],st=b.closest('.st');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);st.classList.toggle('done',on);
+const c=CH.find(x=>x.id===k.split(':')[0]),[d,t]=prog(c);const br=$('.card .bar');if(br){br.firstChild.textContent=`${d}/${t} passi`;br.querySelector('i').style.setProperty('--p',d/t*100+'%')}
+if(on)toast(d===t?`${esc(c.num)} completato! Ottimo lavoro.`:`Passo ${Number(k.split(':')[1])+1} completato. Ne mancano ${t-d}.`)});
+render(true);
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

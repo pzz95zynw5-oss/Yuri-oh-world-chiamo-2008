@@ -24,8 +24,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Prepara il sito (solo i file che servono all'app)
         run: |
-          mkdir _site
-          cp -r index.html manifest.webmanifest sw.js icon.svg icon-*.png img .nojekyll _site/
+          # tutte le guide (una cartella per gioco) e la pagina "Le mie guide";
+          # restano fuori gli script per scaricare i dati e i file del repository
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'tools' --exclude '.gitignore' --exclude 'README.md' ./ _site/
+          ls -R _site | head -40
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
