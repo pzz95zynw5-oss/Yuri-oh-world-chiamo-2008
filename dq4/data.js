@@ -107,7 +107,7 @@ chapters: [
     tip: "Vendi al vecchio le armature che non usi. Se puoi, prendi la Iron lance.", shop: 1 },
   { a: 'Lakanaba → Shinnock con Fido', w: 'Shinnock', d: "A Lakanaba il prigioniero che hai liberato ti presta il suo cane, Fido. Portalo a Shinnock: il cane smaschera le volpi, l'incantesimo si scioglie e Archie O'Tect, libero, parte per riparare il ponte.",
     tes: [['Full plate armour', 'nel paese, dopo che l\'incantesimo è sciolto']],
-    tip: "La Full plate armour è fortissima per questo punto del gioco: equipaggiala o vendila a caro prezzo." },
+    tip: "Torneko non può indossare la Full plate armour: vendila (o falla vendere a Tessie quando avrai la bottega), vale parecchio." },
   { a: 'Endor', w: 'Endor', d: "Attraversa il ponte riparato fino a Endor. Consegna la lettera alla principessa Veronica: il re benedice le nozze con Regan, Shamus rinuncia alla guerra e il re ti dà il permesso di aprire un negozio. Nell'angolo sud-ovest della città un vecchio vende la sua bottega per 35.000 gold. Un collezionista cerca una Silver Goddess Statue, nascosta in una grotta vicina.",
     tip: "Puoi assumere un aiutante: Laurel (alla locanda, 600 G per 5 giorni: Heal, Sizz, Snooze) o Hardie (davanti alla chiesa, 400 G per 4 giorni: forte e resistente).", shop: 1 },
   { a: 'Cistern Chapel', w: 'The Cistern Chapel', d: "La grotta è a nord-est del castello, in mezzo alla palude. Sali sulla zattera e vai a sud-est: cadi in un buco fino al piano B3. Sali le scale nell'angolo sud-est fino al B2: sul muro nord c'è un interruttore che allaga il piano sotto. Torna a sud-est: ora c'è una nuova scala che porta su una piattaforma del B3. Naviga, raccogli i tesori e dalla piattaforma a nord scendi al B4: lì c'è la statua.",
@@ -324,5 +324,75 @@ itemSp: {
 'Zenithian Sword': 'Il set leggendario. Usata in battaglia lancia Disruptive Wave; lo Zenith Dragon la potenzia.', 'Zenithian Helm': 'Protegge da sonno, confusione e paralisi.', 'Zenithian Armour': 'Riduce i danni delle magie.',
 'Zenithian Shield': 'Usato in battaglia lancia Bounce. Riduce i danni dei soffi.', 'Pandemonic sword': 'Premio della sfida a Chow Mein e Foo Yung (Capitolo 6).', 'Pandemonic shield': 'Premio della sfida a Chow Mein e Foo Yung (Capitolo 6).',
 'Pandemonic armour': 'Premio della sfida a Chow Mein e Foo Yung (Capitolo 6).', 'Pandemonic helm': 'Premio della sfida a Chow Mein e Foo Yung (Capitolo 6).'
+},
+
+// Build consigliate. Per ogni fase: equipaggiamento [oggetto, dove trovarlo (se vuoto lo cerca la guida)].
+// Tipi: arma, armatura, scudo, elmo, accessorio.
+builds: {
+hero: { ruolo: 'Spada, cure e fulmini: il jolly della squadra, sempre in campo.', stat: ['Forza', 'Agilità', 'Resistenza'],
+  semi: "Seed of strength e Seed of agility: attacca per primo e più forte. Qualche Seed of magic quando impara Omniheal (livello 32), che costa 36 MP.",
+  tattica: "Nei boss usa Zap/Kazap se il nemico non resiste ai fulmini; quando il gruppo è basso, Omniheal. Con il set zenithiano è anche il più protetto dagli stati alterati.",
+  fasi: [
+  { t: 'Inizio Capitolo 5', eq: { arma: ['Iron lance'], armatura: ['Iron armour'], scudo: ['Iron shield'], elmo: ['Hardwood headwear'] }, nota: "Tutto acquistabile a Endor. Parti con un bastone e abiti semplici: questo cambio è il primo da fare." },
+  { t: 'Metà Capitolo 5 (con la nave)', eq: { arma: ['Dream blade'], armatura: ['Dragon mail'], scudo: ['Dragon shield', "Cove's Cove, o a Riverton per 7.100 G"], elmo: ['Iron mask'], accessorio: ["Mercury's bandana"] }, nota: "Dragon mail e Dragon shield riducono i danni di fuoco e ghiaccio: perfetti contro Estark." },
+  { t: 'Fine Capitolo 5: set zenithiano', eq: { arma: ['Zenithian Sword', 'cima di Yggdrasil; lo Zenith Dragon la porta a +110'], armatura: ['Zenithian Armour'], scudo: ['Zenithian Shield', 'Femiscyra, dopo Kirk Buzzer'], elmo: ['Zenithian Helm'], accessorio: ['Meteorite bracer', 'casinò di Endor: 10.000 gettoni'] }, nota: "Il set è obbligatorio per salire a Zenithia. La spada usata in battaglia lancia Disruptive Wave, che annulla i potenziamenti dei boss." },
+  { t: 'Capitolo 6 e oltre', eq: { arma: ['Liquid metal sword', 'dungeon extra del Capitolo 6'], armatura: ['Zenithian Armour'], scudo: ['Zenithian Shield'], elmo: ['Zenithian Helm'], accessorio: ['Mighty armlet', 'Re delle medaglie: 47 Mini medal'] }, nota: "Tieni la Zenithian Sword nell'inventario per lanciare Disruptive Wave anche se attacchi con un'altra spada." }]},
+ragnar: { ruolo: "Il muro: tanti HP e tanta forza, porta le armature più pesanti.", stat: ['Forza', 'Resistenza', 'HP'],
+  semi: "Seed of agility: è il più lento della squadra e così agisce prima dei nemici. Poi Seed of strength.",
+  tattica: "In prima fila. Contro i boss fagli usare la forza di Oomph lanciata da Borya: con armi da +100 fa danni enormi.",
+  fasi: [
+  { t: 'Capitolo 1 – inizio', eq: { arma: ['Copper sword', 'equipaggiamento iniziale'], armatura: ['Chain mail'], scudo: ['Leather shield', 'gratis: negozio di armature di Burland, 2° piano'], elmo: ['Hardwood headwear'] }, nota: "Con i primi 470 G prendi Chain mail e Hardwood headwear a Burland." },
+  { t: 'Capitolo 1 – Loch Tur', eq: { arma: ['Cautery sword', 'forziere di Loch Tur'], armatura: ['Bronze armour'], scudo: ['Scale shield', 'forziere di Loch Tur'], elmo: ['Hardwood headwear'] }, nota: "La Bronze armour (700 G a Strathbaile) è un lusso: se non ti bastano i soldi resta con la Chain mail." },
+  { t: 'Capitolo 5 – quando si unisce', eq: { arma: ['Icicle dirk', 'castello di Burland, con la Ultimate Key'], armatura: ['Dragon mail'], scudo: ['Dragon shield', "Cove's Cove, o a Riverton per 7.100 G"], elmo: ['Iron mask'], accessorio: ['Strength ring', 'Re delle medaglie: 15 Mini medal'] }, nota: "Se non hai ancora la Ultimate Key, la Dream blade di Canalot (8.000 G) va benissimo." },
+  { t: 'Fine gioco', eq: { arma: ['Miracle sword', 'lasciata da Barbatos o Re delle medaglie (38 Mini medal)'], armatura: ['Liquid metal armour', 'negozio segreto di Endor (Magic Key): 35.000 G'], scudo: ['Mirror shield', 'Nadiria'], elmo: ['Iron mask'], accessorio: ['Mighty armlet', 'Re delle medaglie: 47 Mini medal'] }, nota: "La Miracle sword ti cura a ogni colpo: Ragnar diventa quasi immortale." }]},
+alena: { ruolo: "L'attaccante più forte per gran parte del gioco: velocissima e con tanti colpi critici.", stat: ['Forza', 'Agilità', 'Fortuna'],
+  semi: "Seed of resilience e Seed of life: è fragile e ha pochi HP. La forza la recupera da sola salendo di livello.",
+  tattica: "Sempre all'attacco. Da sola nel torneo: riempile l'inventario di Medicinal herb.",
+  fasi: [
+  { t: 'Capitolo 2 – inizio', eq: { arma: ['Oaken club', 'quella di Kiryl, quando lui prende la Copper sword'], armatura: ['Chain mail'], elmo: ['Feathered cap', 'camera di Alena, castello di Zamoksva'] }, nota: "A Taborov prendi l'Hunter's bow (350 G), a Vrenor la Chain sickle (550 G)." },
+  { t: 'Capitolo 2 – torneo', eq: { arma: ['Iron claw', 'negozio del torneo di Endor: 1.500 G'], armatura: ['Chain mail'], elmo: ['Feathered cap'] }, nota: "L'Iron claw (+38) fa la differenza nel torneo." },
+  { t: 'Capitolo 5', eq: { arma: ['Fire claw', 'Femiscyra, dietro la scalinata'], armatura: ['Pink leotard'], elmo: ['Golden tiara'], accessorio: ["Mercury's bandana"] }, nota: "La Fire claw usata come oggetto lancia Sizzle. La Golden tiara protegge dalla confusione." },
+  { t: 'Fine gioco', eq: { arma: ['Gringham whip', 'Re delle medaglie: 60 Mini medal (Capitolo 6)'], armatura: ['Spangled dress', 'casinò di Endor: 2.500 gettoni'], elmo: ['Golden tiara'], accessorio: ['Meteorite bracer', 'casinò di Endor: 10.000 gettoni'] }, nota: "La Gringham whip colpisce un intero gruppo; contro un boss solo, la Fire claw resta ottima." }]},
+kiryl: { ruolo: "Il guaritore principale: cure, resurrezione e difesa di gruppo.", stat: ['MP', 'Saggezza', 'Agilità'],
+  semi: "Seed of magic e Seed of wisdom per avere più MP; Seed of agility per curare prima che i nemici attacchino.",
+  tattica: "Non farlo attaccare: Kabuff a inizio battaglia, poi cure. Da livello 30 Multiheal cura tutti.",
+  fasi: [
+  { t: 'Capitolo 2', eq: { arma: ['Holy lance', 'Desert Bazaar o Endor: 1.250 G'], armatura: ['Iron armour'], scudo: ['Iron shield'], elmo: ['Hardwood headwear'] }, nota: "Prima Copper sword (Zalenagrad), poi Hunter's bow e Chain mail (Vrenor), poi Holy lance e Bronze armour (Bazaar)." },
+  { t: 'Capitolo 5', eq: { arma: ['Magma staff', 'tesoro del castello di Zamoksva'], armatura: ['Magic vestment'], scudo: ['Iron shield'], elmo: ['Iron helmet'], accessorio: ['Prayer ring'] }, nota: "La Magic vestment riduce i danni magici; il Prayer ring, usato, ridà MP." },
+  { t: 'Fine gioco', eq: { arma: ['Miracle sword', 'Re delle medaglie: 38 Mini medal'], armatura: ['Liquid metal armour', 'negozio segreto di Endor: 35.000 G'], scudo: ['Power shield', 'El Forado: 13.000 G'], elmo: ['Happy hat', 'Re delle medaglie: 43 Mini medal'], accessorio: ['Goddess ring', 'dungeon extra'] }, nota: "Happy hat e Goddess ring ridanno MP mentre cammini: Kiryl non resta mai a secco." }]},
+borya: { ruolo: "Il mago di supporto: ghiaccio sui gruppi, Oomph e Acceleratle sulla squadra, Sap sui boss.", stat: ['MP', 'Saggezza', 'Agilità'],
+  semi: "Seed of resilience e Seed of life: è il più fragile. Poi Seed of magic.",
+  tattica: "Contro i boss: Oomph sul più forte, Kasap sul nemico, Acceleratle se il nemico è veloce. Contro i gruppi: Crackle e Kacrack.",
+  fasi: [
+  { t: 'Capitolo 2', eq: { arma: ['Poison moth knife', 'Desert Bazaar: 750 G'], armatura: ['Leather armour'], scudo: ['Leather shield'], elmo: ['Leather hat'] }, nota: "Il Poison moth knife a volte paralizza il nemico." },
+  { t: 'Capitolo 5', eq: { arma: ['Magma staff', 'tesoro del castello di Zamoksva'], armatura: ['Cloak of evasion'], scudo: ['Scale shield'], elmo: ['Leather hat'], accessorio: ['Prayer ring'] }, nota: "Il Cloak of evasion fa schivare più spesso: utile per chi ha pochi HP." },
+  { t: 'Fine gioco', eq: { arma: ['Staff of antimagic', 'Royal Crypt'], armatura: ['Glombolero', 'dungeon extra'], scudo: ['Liquid metal shield', 'Re delle medaglie: 52 Mini medal'], elmo: ['Happy hat', 'Re delle medaglie: 43 Mini medal'], accessorio: ['Kamikazee bracer'] }, nota: "Lo scudo di metallo liquido (+60) è il più forte del gioco e Borya può usarlo." }]},
+torneko: { ruolo: "Il mercante: tanti HP, armi pesanti e azioni a sorpresa in battaglia.", stat: ['HP', 'Forza', 'Resistenza'],
+  semi: "Seed of agility: è lento. Torneko fa da secondo attaccante dietro Ragnar e Alena.",
+  tattica: "Lascialo attaccare: le sue azioni casuali a volte salvano la battaglia (ma non contarci).",
+  fasi: [
+  { t: 'Capitolo 3', eq: { arma: ['Cautery sword', 'negozio di armi di Lakanaba: 3.500 G'], armatura: ['Iron apron', 'Endor: 1.500 G'], scudo: ['Iron shield'], elmo: ['Hardwood headwear'] }, nota: "All'inizio Bronze armour (Lakanaba, 700 G) e la Chain sickle della Cave of Safekeeping. La Full plate armour del paese delle volpi Torneko non può indossarla: vendila, vale molto." },
+  { t: 'Capitolo 5', eq: { arma: ["Astraea's abacus", 'Endor: 1.600 G'], armatura: ['Spiked armour', 'negozio segreto di Endor (Magic Key): 9.800 G'], scudo: ['Iron shield'], elmo: ['Iron helmet'] }, nota: "L'Astraea's abacus usato in battaglia lancia Poof (fa sparire i nemici deboli)." },
+  { t: 'Fine gioco', eq: { arma: ['Miracle sword', 'Re delle medaglie: 38 Mini medal'], armatura: ['Liquid metal armour', 'negozio segreto di Endor: 35.000 G'], scudo: ['Power shield', 'El Forado: 13.000 G'], elmo: ['Iron helmet'], accessorio: ['Mighty armlet', 'Re delle medaglie: 47 Mini medal'] }, nota: "Il Power shield usato in battaglia lancia Midheal." }]},
+meena: { ruolo: "Seconda guaritrice e magie del vento; da livello 29 Insulatle contro i soffi.", stat: ['MP', 'Saggezza', 'Fortuna'],
+  semi: "Seed of magic e Seed of agility (deve curare prima dei nemici). Seed of resilience: è fragile.",
+  tattica: "Contro i boss che soffiano fuoco o ghiaccio: Insulatle al primo turno. Poi cure e Swoosh sui gruppi.",
+  fasi: [
+  { t: 'Capitolo 4', eq: { arma: ['Silver tarot cards', 'Mamon Mine'], armatura: ['Leather dress'], elmo: ['Hairband', 'Laissez Fayre: 110 G'] }, nota: "Le Silver tarot cards hanno effetti diversi a ogni uso." },
+  { t: 'Capitolo 5', eq: { arma: ['Magma staff'], armatura: ['Magic vestment'], scudo: ['Iron shield'], elmo: ['Golden tiara'], accessorio: ['Prayer ring'] }, nota: "Lo Staff of divine wrath (Re delle medaglie, 30 Mini medal) lancia Swoosh: alternativa al Magma staff." },
+  { t: 'Fine gioco', eq: { arma: ['Gringham whip', 'Re delle medaglie: 60 Mini medal (Capitolo 6)'], armatura: ['Liquid metal armour', 'negozio segreto di Endor: 35.000 G'], scudo: ['Liquid metal shield', 'Re delle medaglie: 52 Mini medal'], elmo: ['Happy hat', 'Re delle medaglie: 43 Mini medal'], accessorio: ['Goddess ring', 'dungeon extra'] }, nota: "Meena può portare armatura e scudo di metallo liquido: diventa robustissima." }]},
+maya: { ruolo: "La maga d'attacco: fuoco ed esplosioni su un nemico o su tutti.", stat: ['MP', 'Agilità', 'Fortuna'],
+  semi: "Seed of magic (le sue magie consumano molto) e Seed of resilience. Seed of agility per lanciare prima dei nemici.",
+  tattica: "Gruppi: Boom e Kaboom. Boss: Kafrizz. Tieni sempre una Magic water o il Prayer ring per l'MP.",
+  fasi: [
+  { t: 'Capitolo 4', eq: { arma: ['Iron fan', 'Havre Léon: 620 G'], armatura: ['Leather dress'], elmo: ['Hairband', 'Laissez Fayre: 110 G'] }, nota: "Parte con il Dancer's costume: cambialo appena puoi." },
+  { t: 'Capitolo 5', eq: { arma: ['Magma staff'], armatura: ['Pink leotard'], elmo: ['Golden tiara'], accessorio: ['Prayer ring'] }, nota: "Il Magma staff usato in battaglia lancia Bang senza consumare MP." },
+  { t: 'Fine gioco', eq: { arma: ['Staff of antimagic', 'Royal Crypt'], armatura: ['Angel leotard', 'dungeon extra'], scudo: ['Liquid metal shield', 'Re delle medaglie: 52 Mini medal'], elmo: ['Happy hat', 'Re delle medaglie: 43 Mini medal'], accessorio: ['Goddess ring', 'dungeon extra'] }, nota: "L'Angel leotard riduce i danni dei soffi di fuoco e ghiaccio." }]},
+psaro: { ruolo: "Nel Capitolo 6 è tra i più forti: attacca due volte e usa le armi maledette senza problemi.", stat: ['Forza', 'Agilità', 'HP'],
+  semi: "Arriva già fortissimo: dai i semi agli altri.",
+  tattica: "Attacco fisico ogni turno. Può indossare oggetti maledetti senza subirne gli effetti.",
+  fasi: [
+  { t: 'Quando si unisce', eq: { arma: ['Falcon blade', 'equipaggiamento iniziale'], armatura: ['Zombie mail', 'equipaggiamento iniziale (maledetta, ma lui non ne soffre)'], scudo: ['Iron shield', 'equipaggiamento iniziale'] }, nota: "La Falcon blade colpisce due volte per turno." },
+  { t: 'Set Pandemonic', eq: { arma: ['Pandemonic sword', 'sfida a Chow Mein e Foo Yung'], armatura: ['Pandemonic armour', 'sfida a Chow Mein e Foo Yung'], scudo: ['Pandemonic shield', 'sfida a Chow Mein e Foo Yung'], elmo: ['Pandemonic helm', 'sfida a Chow Mein e Foo Yung'], accessorio: ['Mighty armlet', 'Re delle medaglie: 47 Mini medal'] }, nota: "Ogni volta che batti di nuovo Chow Mein e Foo Yung ricevi un pezzo del set." }]}
 }
 };

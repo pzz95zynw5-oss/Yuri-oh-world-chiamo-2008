@@ -26,6 +26,11 @@ iniziali e massime, magie imparate, tutto l'equipaggiamento che può usare con l
   e le immagini di oggetti, mostri e boss; generato da `node dq4/tools/fetch-world.mjs`
   (da rilanciare quando aggiungi luoghi o tesori in `data.js`)
 
+- `dq4/bestiary.js` e `dq4/img/mon/`: bestiario (statistiche, magie, oggetti lasciati, luoghi, resistenze
+  e illustrazioni di oltre 200 mostri), generato da `node dq4/tools/fetch-bestiary.mjs`
+- Build: in `dq4/data.js` (`builds`), l'equipaggiamento consigliato per ogni fase; la guida calcola
+  ATT/DIF totali e trova da sola dove si compra o si trova ogni pezzo
+
 I percorsi dettagliati dei capitoli 1–3 (posizione esatta dei tesori) vengono da
 [StrategyWiki](https://strategywiki.org/wiki/Dragon_Warrior_IV); per i capitoli 4–6 la guida indica
 il luogo del tesoro quando la fonte lo riporta.
