@@ -1,7 +1,7 @@
 // Funziona anche offline: la pagina viene presa dalla rete quando c'è (così vedi gli aggiornamenti),
 // le immagini restano in cache dopo la prima visita.
-const CACHE = 'wc08-v1';
-const CORE = ['./', 'index.html', 'img/manifest.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png'];
+const CACHE = 'wc08-v2';
+const CORE = ['./', 'index.html', 'img/manifest.js', 'img/packs.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -14,7 +14,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   const sameOrigin = url.origin === location.origin;
-  const isImg = sameOrigin && url.pathname.includes('/img/') && !url.pathname.endsWith('manifest.js');
+  const isImg = sameOrigin && url.pathname.includes('/img/') && !url.pathname.endsWith('.js');
   const isFont = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (isImg || isFont) {
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {

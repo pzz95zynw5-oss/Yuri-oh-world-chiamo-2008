@@ -97,11 +97,12 @@ function save(buf, dir, slug, srcUrl, crop) {
   const ext = (srcUrl.match(/\.(png|jpe?g|gif|webp)(\?|$)/i)?.[1] || 'jpg').toLowerCase().replace('jpeg', 'jpg');
   const raw = path.join(dir, slug + '.' + ext);
   writeFileSync(raw, buf);
-  // le carte YGOPRODeck sono già piccole; il resto lo riduco a max 360px in WebP
-  if (hasConvert && !/ygoprodeck/.test(srcUrl)) {
+  // tutto in WebP; le carte YGOPRODeck sono già piccole, il resto lo riduco a max 360px
+  if (hasConvert) {
     const out = path.join(dir, slug + '.webp');
+    const card = /ygoprodeck/.test(srcUrl);
     try {
-      execFileSync('convert', [raw + '[0]', ...(crop ? ['-crop', crop, '+repage'] : []), '-resize', '360x360>', '-quality', '86', out]);
+      execFileSync('convert', [raw + '[0]', ...(crop ? ['-crop', crop, '+repage'] : []), ...(card ? [] : ['-resize', '360x360>']), '-quality', card ? '80' : '86', out]);
       if (out !== raw) unlinkSync(raw);
       return out;
     } catch { /* tengo l'originale */ }
