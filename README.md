@@ -1,7 +1,33 @@
-# Guida Yu-Gi-Oh! World Championship 2008
+# Le mie guide
 
-App web (funziona anche da telefono, si installa sulla schermata Home) con i mondi, le buste,
-le carte e i personaggi da sbloccare in *Yu-Gi-Oh! World Championship 2008* per Nintendo DS.
+Guide ai videogiochi come app web (funzionano anche da telefono e si installano sulla schermata Home).
+Ogni gioco ha la sua cartella e la sua grafica; la pagina iniziale `index.html` le elenca tutte.
+
+| Cartella | Gioco |
+| --- | --- |
+| `wc2008/` | *Yu-Gi-Oh! World Championship 2008* (Nintendo DS) |
+| `dq4/` | *Dragon Quest IV: Chapters of the Chosen* (Nintendo DS) |
+
+Per aggiungere un gioco: crea una nuova cartella con `index.html`, `manifest.webmanifest`, `sw.js` e le icone,
+e aggiungi la sua copertina in `index.html` (la pagina iniziale).
+
+## Dragon Quest IV (`dq4/`)
+
+Grafica nello stile delle finestre di Dragon Quest. Prologo e capitoli 1–6 passo per passo, con tesori,
+consigli, cose da non perdere e schede dei boss (HP, attacchi, punti deboli, strategia); la pagina
+*Chi fa cosa* ha una pagina per ogni personaggio in stile guida cartacea (illustrazione, statistiche
+iniziali e massime, magie imparate, tutto l'equipaggiamento che può usare con le immagini degli oggetti) e
+*Equipaggiamento* è il catalogo di armi, armature, scudi, elmi e accessori con chi può usarli.
+
+- `dq4/data.js`: capitoli, personaggi, magie e consigli (testi in italiano scritti a mano)
+- `dq4/gear.js` e `dq4/img/`: statistiche, equipaggiamento e immagini, generati da
+  `node dq4/tools/fetch-dq4.mjs` (dati e immagini da [Dragon Quest Wiki](https://dragon-quest.org/))
+
+Testi originali; trama, tesori e statistiche da Dragon Quest Wiki.
+
+## Yu-Gi-Oh! World Championship 2008 (`wc2008/`)
+
+Mondi, buste, carte e personaggi da sbloccare in *Yu-Gi-Oh! World Championship 2008* per Nintendo DS.
 
 - **247 immagini incluse**: 171 carte, 40 buste, 29 personaggi dell'anime e 7 del gioco.
   Manca solo la busta *Structure Decks*, che Yugipedia non ha: puoi caricarla tu dalla guida.
@@ -19,8 +45,8 @@ le carte e i personaggi da sbloccare in *Yu-Gi-Oh! World Championship 2008* per 
 1. Nel repository su GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
    (Con un account gratuito il repository deve essere pubblico.)
 2. Porta le modifiche sul ramo `main` (unisci la pull request).
-3. Il workflow *Pubblica la guida su GitHub Pages* parte da solo: dopo un minuto circa la guida è su
-   `https://<tuo-utente>.github.io/<nome-repository>/`.
+3. Il workflow *Pubblica la guida su GitHub Pages* parte da solo: dopo un minuto circa le guide sono su
+   `https://<tuo-utente>.github.io/<nome-repository>/` (Yu-Gi-Oh! in `wc2008/`, Dragon Quest IV in `dq4/`).
 4. Sul telefono apri il link → *Condividi* → **Aggiungi a Home** (iPhone) oppure menu → **Installa app** (Android).
 
 Ogni nuovo push su `main` aggiorna l'app.
@@ -29,26 +55,26 @@ Ogni nuovo push su `main` aggiorna l'app.
 
 | File | Cosa fa |
 | --- | --- |
-| `index.html` | La guida (dati, grafica e logica in un unico file) |
-| `img/` | Le immagini: `carte/`, `buste/`, `anime/`, `personaggi/` |
-| `img/manifest.js` | Abbina ogni voce della guida alla sua immagine (generato) |
-| `manifest.webmanifest`, `sw.js`, `icon*` | Rendono la guida un'app installabile e usabile offline |
-| `img/packs.js` | Carte di ogni busta con la rarità (generato) |
-| `img/rewards.js` | Carte vinte in Duel World, per evento e per spirito (generato) |
-| `tools/fetch-images.mjs` | Scarica le immagini e rigenera `img/manifest.js` |
-| `tools/fetch-packs.mjs` | Scarica da Yugipedia le carte di ogni busta, le immagini mancanti e rigenera `img/packs.js` |
-| `tools/fetch-rewards.mjs` | Scarica da Yugipedia le carte vinte in Duel World e rigenera `img/rewards.js` |
-| `tools/image-overrides.json` | Correzioni a mano: quale immagine usare per una voce |
+| `wc2008/index.html` | La guida (dati, grafica e logica in un unico file) |
+| `wc2008/img/` | Le immagini: `carte/`, `buste/`, `anime/`, `personaggi/` |
+| `wc2008/img/manifest.js` | Abbina ogni voce della guida alla sua immagine (generato) |
+| `wc2008/manifest.webmanifest`, `sw.js`, `icon*` | Rendono la guida un'app installabile e usabile offline |
+| `wc2008/img/packs.js` | Carte di ogni busta con la rarità (generato) |
+| `wc2008/img/rewards.js` | Carte vinte in Duel World, per evento e per spirito (generato) |
+| `wc2008/tools/fetch-images.mjs` | Scarica le immagini e rigenera `img/manifest.js` |
+| `wc2008/tools/fetch-packs.mjs` | Scarica da Yugipedia le carte di ogni busta, le immagini mancanti e rigenera `img/packs.js` |
+| `wc2008/tools/fetch-rewards.mjs` | Scarica da Yugipedia le carte vinte in Duel World e rigenera `img/rewards.js` |
+| `wc2008/tools/image-overrides.json` | Correzioni a mano: quale immagine usare per una voce |
 
 ## Aggiornare le immagini
 
 Serve Node.js 20 o più recente.
 
 ```sh
-node tools/fetch-images.mjs          # scarica solo quelle che mancano (es. dopo aver aggiunto voci alla guida)
-node tools/fetch-images.mjs --force  # riscarica tutto
-node tools/fetch-packs.mjs           # aggiorna il contenuto delle buste
-node tools/fetch-rewards.mjs         # aggiorna le carte vinte in Duel World
+node wc2008/tools/fetch-images.mjs          # scarica solo quelle che mancano (es. dopo aver aggiunto voci alla guida)
+node wc2008/tools/fetch-images.mjs --force  # riscarica tutto
+node wc2008/tools/fetch-packs.mjs           # aggiorna il contenuto delle buste
+node wc2008/tools/fetch-rewards.mjs         # aggiorna le carte vinte in Duel World
 ```
 
 Per gli spiriti di Darkness Yugipedia non elenca le carte che danno dopo il duello.

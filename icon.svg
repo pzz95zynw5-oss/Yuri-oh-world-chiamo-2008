@@ -1,13 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#16181d"/>
-  <g transform="rotate(-10 256 256)">
-    <rect x="150" y="96" width="212" height="310" rx="18" fill="#c2255c"/>
-    <rect x="150" y="96" width="212" height="310" rx="18" fill="none" stroke="#fff" stroke-width="10"/>
-  </g>
-  <g transform="rotate(8 256 256)">
-    <rect x="150" y="106" width="212" height="310" rx="18" fill="#2f9e44"/>
-    <rect x="174" y="136" width="164" height="150" rx="6" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".7" stroke-width="6"/>
-    <rect x="150" y="106" width="212" height="310" rx="18" fill="none" stroke="#fff" stroke-width="10"/>
-    <text x="256" y="372" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="64" fill="#fff">WC08</text>
-  </g>
+  <rect width="512" height="512" rx="112" fill="#14161c"/>
+  <rect x="96" y="120" width="86" height="290" rx="12" fill="#2f9e44"/>
+  <rect x="196" y="96" width="86" height="314" rx="12" fill="#000" stroke="#fff" stroke-width="10"/>
+  <rect x="210" y="150" width="58" height="12" rx="3" fill="#ffd84a"/>
+  <g transform="rotate(14 360 260)"><rect x="312" y="112" width="86" height="298" rx="12" fill="#7048e8"/></g>
+  <rect x="80" y="410" width="352" height="20" rx="6" fill="#e8e2d4"/>
 </svg>
