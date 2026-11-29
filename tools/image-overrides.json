@@ -1,0 +1,8 @@
+{
+  "h:yubel": { "file": "File:Yubel-WC09.png" },
+  "h:alexisrhodes": { "file": "File:AlexisRhodes-WC08.png" },
+  "h:yugimuto": { "file": "File:YugiMuto-WC08.png", "crop": "110x110+116+20" },
+  "h:marcelbonaparte": { "file": "File:MarcelBonaparte-WC08.png" },
+  "h:tania": { "file": "File:TaniaDL-WC08.png" },
+  "n:greenguardianembust": { "file": "File:GreenGuardianEmbust.png" }
+}
