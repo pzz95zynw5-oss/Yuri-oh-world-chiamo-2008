@@ -34,9 +34,9 @@ iniziali e massime, magie imparate, tutto l'equipaggiamento che può usare con l
 - Build: in `dq4/data.js` (`builds`), l'equipaggiamento consigliato per ogni fase; la guida calcola
   ATT/DIF totali e trova da sola dove si compra o si trova ogni pezzo
 
-I percorsi dettagliati dei capitoli 1–3 (posizione esatta dei tesori) vengono da
-[StrategyWiki](https://strategywiki.org/wiki/Dragon_Warrior_IV); per i capitoli 4–6 la guida indica
-il luogo del tesoro quando la fonte lo riporta.
+I percorsi dettagliati vengono da [StrategyWiki](https://strategywiki.org/wiki/Dragon_Warrior_IV) (capitoli 1–3)
+e dalla guida di [Woodus](https://www.woodus.com/den/games/dw4nes/walkthru.php) (capitoli 4–5, versione NES:
+i nomi sono stati portati a quelli del DS). Capitolo 6, Fungeon e Pioneer Town da Dragon Quest Wiki.
 
 Testi originali; trama, tesori e statistiche da Dragon Quest Wiki.
 
