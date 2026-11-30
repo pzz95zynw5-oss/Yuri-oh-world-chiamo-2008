@@ -394,5 +394,57 @@ psaro: { ruolo: "Nel Capitolo 6 è tra i più forti: attacca due volte e usa le 
   fasi: [
   { t: 'Quando si unisce', eq: { arma: ['Falcon blade', 'equipaggiamento iniziale'], armatura: ['Zombie mail', 'equipaggiamento iniziale (maledetta, ma lui non ne soffre)'], scudo: ['Iron shield', 'equipaggiamento iniziale'] }, nota: "La Falcon blade colpisce due volte per turno." },
   { t: 'Set Pandemonic', eq: { arma: ['Pandemonic sword', 'sfida a Chow Mein e Foo Yung'], armatura: ['Pandemonic armour', 'sfida a Chow Mein e Foo Yung'], scudo: ['Pandemonic shield', 'sfida a Chow Mein e Foo Yung'], elmo: ['Pandemonic helm', 'sfida a Chow Mein e Foo Yung'], accessorio: ['Mighty armlet', 'Re delle medaglie: 47 Mini medal'] }, nota: "Ogni volta che batti di nuovo Chow Mein e Foo Yung ricevi un pezzo del set." }]}
+},
+
+// Premi: [oggetto, 'medal' = Re delle medaglie (Mini medal) | 'casino' = casinò di Endor (gettoni), costo]
+prizes: [
+['Strength ring', 'medal', 15], ['Ruby of protection', 'medal', 20], ['Magical skirt', 'medal', 25], ['Staff of divine wrath', 'medal', 30],
+['Kerplunk bracer', 'medal', 34], ['Miracle sword', 'medal', 38], ['Happy hat', 'medal', 43], ['Mighty armlet', 'medal', 47],
+['Liquid metal shield', 'medal', 52], ['Gringham whip', 'medal', 60],
+['Magic water', 'casino', 30], ['Prayer ring', 'casino', 500], ['Gold bracer', 'casino', 1000], ['Spangled dress', 'casino', 2500],
+['Meteorite bracer', 'casino', 10000], ['Falcon blade', 'casino', 65000]
+],
+
+// Strumenti e oggetti chiave: [tipo ('s' strumento, 'k' oggetto chiave), cosa fa]
+itemInfo: {
+'Medicinal herb': ['s', 'Cura circa 30 HP a un personaggio.'], 'Antidotal herb': ['s', 'Cura il veleno.'], 'Holy water': ['s', 'Tiene lontani i mostri deboli per un po\'; in battaglia danneggia un nemico.'],
+'Chimaera wing': ['s', 'Ti riporta in un luogo già visitato, come la magia Zoom.'], 'Moonwort bulb': ['s', 'Cura la paralisi.'], 'Magic water': ['s', 'Ridà circa 30 MP.'],
+'Packed lunch': ['s', 'Il pranzo di Tessie: ridà un po\' di HP.'], 'Horse manure': ['s', 'Non serve a niente... ma si vende.'], 'Yggdrasil leaf': ['s', 'Resuscita un compagno caduto.'],
+'Yggdrasil dew': ['s', 'Cura tutti i compagni.'], 'Mini medal': ['s', 'Collezionale: le scambi con il Re delle medaglie in Minikin\'s Dominion.'],
+'Seed of strength': ['s', 'Aumenta per sempre la forza di chi lo mangia.'], 'Seed of agility': ['s', 'Aumenta per sempre l\'agilità.'], 'Seed of resilience': ['s', 'Aumenta per sempre la resistenza.'],
+'Seed of life': ['s', 'Aumenta per sempre gli HP massimi.'], 'Seed of magic': ['s', 'Aumenta per sempre gli MP massimi.'], 'Seed of wisdom': ['s', 'Aumenta per sempre la saggezza.'], 'Seed of luck': ['s', 'Aumenta per sempre la fortuna.'],
+'Talaria': ['k', 'Stivali magici: indossati portano Ragnar alla torre di Loch Tur (Capitolo 1).'], "Thief's Key": ['k', 'Apre le porte più semplici (Capitolo 2).'],
+'Magic Key': ['k', 'Apre le porte chiuse a chiave di livello medio (Capitolo 5).'], 'Ultimate Key': ['k', 'Apre tutte le porte del mondo (Capitolo 5).'],
+'Steel Strongbox': ['k', 'Con lei Torneko non perde metà dei soldi quando cade (Capitolo 3).'], 'Armlet of Transmutation': ['k', 'Il riscatto per la finta zarevna (Capitolo 2).'],
+'Birdsong nectar': ['k', 'Ridà la voce allo zar (Capitolo 2).'], 'Silver Goddess Statue': ['k', 'Il collezionista di Endor te la paga 25.000 gold (Capitolo 3).'],
+'Sphere of Silence': ['k', 'Usata in battaglia impedisce ai nemici di lanciare magie (non su tutti i boss).'], 'Powder keg': ['k', 'Fa un gran rumore: serve per spaventare il cancelliere (Capitolo 4).'],
+'Boarding pass': ['k', 'Il biglietto per la nave da Havre Léon a Endor (Capitolo 4).'], 'Mod Rod': ['k', 'Ti trasforma in mostro: serve per entrare nella Diabolic Hall.'],
+'Gas canister': ['k', 'Serve per gonfiare la mongolfiera di Riverton.'], 'Flute of Revelation': ['k', 'Il suo suono rivela i segreti nascosti.'],
+'Symbol of faith': ['k', 'Ridà fiducia a Hank Hoffman Jr. (Capitolo 5).']
+},
+
+// Dove si trovano gli oggetti che non sono nei tesori della procedura (fonte: Dragon Quest Wiki)
+itemWhere: {
+"Thief's Key": 'Capitolo 2: te la dà Anya a Vrenor, dopo lo scambio nel cimitero.',
+'Ultimate Key': 'Capitolo 5: ricompensa a Femiscyra dopo aver sconfitto Kirk Buzzer.',
+'Zenithian Shield': 'Capitolo 5: ricompensa a Femiscyra dopo aver sconfitto Kirk Buzzer.',
+'Symbol of faith': 'Capitolo 5: in fondo alla Con Cave.',
+'Packed lunch': 'Capitolo 3: Tessie te ne prepara uno ogni mattina a Lakanaba.',
+'Yggdrasil leaf': 'Capitolo 6: tra i premi delle rivincite contro Chow Mein e Foo Yung.',
+'Pandemonic sword': 'Capitolo 6: premio di una rivincita contro Chow Mein e Foo Yung.',
+'Pandemonic shield': 'Capitolo 6: premio della prima rivincita contro Chow Mein e Foo Yung.',
+'Pandemonic armour': 'Capitolo 6: premio di una rivincita contro Chow Mein e Foo Yung.',
+'Pandemonic helm': 'Capitolo 6: premio dell\'ultima rivincita contro Chow Mein e Foo Yung.',
+'Mirror shield': 'Capitolo 5: Nadiria Watchtower. Un altro nel quinto stadio della Pioneer Town.',
+'Lightning staff': 'Capitolo 5: Castle Nadiria; e nel Vault of Vrenor, in una scala nascosta che appare esaminando il forziere dell\'Armlet.',
+'Liquid metal sword': 'Postgame: Cascade Cave, dopo aver recuperato la Karstaway stone a Dunplundrin.',
+'Angel leotard': 'Postgame: negozio di armature della Pioneer Town (13.000 G) e nel Fungeon.',
+'Recovery ring': 'Postgame: nel Fungeon (dungeon extra).',
+'Goddess ring': "Postgame: Baron's Folly.",
+'Bunny tail': 'Pioneer Town, terzo e quarto stadio: 230 G.',
+'Elevating shoes': 'Postgame: nel Fungeon (dungeon extra).',
+'Demon spear': 'Postgame: due forzieri nel Fungeon.',
+'Flail of destruction': 'Pioneer Town, ultimo stadio.',
+'Mighty armlet': 'Capitolo 5: forziere nella Doorway to Nadiria.'
 }
 };

@@ -114,7 +114,10 @@ console.log('luoghi:', Object.keys(places).length, '| oggetti nei negozi:', shop
 
 // ---- 2) pagine di oggetti, mostri, boss, personaggi ----
 const CH = { hero: 'Hero (Dragon Quest IV)', ragnar: 'Ragnar McRyan', alena: 'Alena', kiryl: 'Kiryl', borya: 'Borya', torneko: 'Torneko Taloon', meena: 'Meena Mahabala', maya: 'Maya Mahabala', psaro: 'Psaro (Character)', healie: 'Healie', hank: 'Hank Hoffman Jr.' };
-const itemNames = [...new Set([...shopItems, ...tesNames.map(canon)])];
+// anche gli oggetti lasciati dai mostri (bestiary.js) e i premi
+const extra = [...(G.prizes || []).map(x => x[0]), ...Object.keys(G.itemInfo || {})];
+if (existsSync(path.join(ROOT, 'bestiary.js'))) { const bx = { window: {} }; vm.createContext(bx); vm.runInContext(readFileSync(path.join(ROOT, 'bestiary.js'), 'utf8'), bx); for (const m of bx.window.DQ4M) if (m.drop) extra.push(m.drop[0]) }
+const itemNames = [...new Set([...shopItems, ...tesNames.map(canon), ...extra.map(canon)])];
 const all = await pages([...itemNames, ...monNames, ...bossNames, ...Object.values(CH)]);
 const items = {}, mons = {}, bosses = {}, chars = {};
 for (const n of itemNames) items[n] = { it: itName(all[n]), f: infoImg(all[n]) };
