@@ -9,7 +9,7 @@ export function loadEntities(htmlPath) {
   const end = html.indexOf('const MONS=');
   if (start < 0 || end < 0) throw new Error('Struttura di index.html non riconosciuta');
   const code = html.slice(start, end) + '\n;globalThis.__ENT=ENT;';
-  const ctx = { globalThis: {} };
+  const ctx = { globalThis: {}, window: {} };
   ctx.globalThis = ctx;
   vm.createContext(ctx);
   vm.runInContext(code, ctx);

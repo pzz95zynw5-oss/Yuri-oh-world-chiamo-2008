@@ -71,7 +71,7 @@ Ogni nuovo push su `main` aggiorna l'app.
 | File | Cosa fa |
 | --- | --- |
 | `wc2008/index.html` | La guida (dati, grafica e logica in un unico file) |
-| `wc2008/img/` | Le immagini: `carte/`, `buste/`, `anime/`, `personaggi/` |
+| `wc2008/img/` | Le immagini: `carte/`, `buste/`, `anime/`, `personaggi/`, `look/` (Duel Disk e vestiti) |
 | `wc2008/img/manifest.js` | Abbina ogni voce della guida alla sua immagine (generato) |
 | `wc2008/manifest.webmanifest`, `sw.js`, `icon*` | Rendono la guida un'app installabile e usabile offline |
 | `wc2008/img/packs.js` | Carte di ogni busta con la rarità (generato) |
@@ -79,6 +79,7 @@ Ogni nuovo push su `main` aggiorna l'app.
 | `wc2008/tools/fetch-images.mjs` | Scarica le immagini e rigenera `img/manifest.js` |
 | `wc2008/tools/fetch-packs.mjs` | Scarica da Yugipedia le carte di ogni busta, le immagini mancanti e rigenera `img/packs.js` |
 | `wc2008/tools/fetch-rewards.mjs` | Scarica da Yugipedia le carte vinte in Duel World e rigenera `img/rewards.js` |
+| `wc2008/tools/fetch-look.mjs` | Scarica da Yugipedia le immagini dei Duel Disk e dei vestiti in `img/look/` (serve ImageMagick) |
 | `wc2008/tools/image-overrides.json` | Correzioni a mano: quale immagine usare per una voce |
 
 ## Aggiornare le immagini
@@ -90,6 +91,7 @@ node wc2008/tools/fetch-images.mjs          # scarica solo quelle che mancano (e
 node wc2008/tools/fetch-images.mjs --force  # riscarica tutto
 node wc2008/tools/fetch-packs.mjs           # aggiorna il contenuto delle buste
 node wc2008/tools/fetch-rewards.mjs         # aggiorna le carte vinte in Duel World
+node wc2008/tools/fetch-look.mjs            # riscarica le immagini di Duel Disk e vestiti
 ```
 
 Per gli spiriti di Darkness Yugipedia non elenca le carte che danno dopo il duello.
