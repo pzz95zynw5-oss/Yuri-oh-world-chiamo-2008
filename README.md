@@ -77,11 +77,13 @@ Ogni nuovo push su `main` aggiorna l'app.
 | `wc2008/img/packs.js` | Carte di ogni busta con la rarità (generato) |
 | `wc2008/img/rewards.js` | Carte vinte in Duel World, per evento e per spirito (generato) |
 | `wc2008/img/decks.js` | Mazzi di tutti i duellanti, Structure Deck, mazzo iniziale e carte chiave (generato) |
-| `wc2008/img/cards.js` | Dati di ogni carta per la scheda: tipo, attributo, livello, ATK/DEF e password (generato) |
+| `wc2008/img/cards.js` | Dati di ogni carta per la scheda: tipo, attributo, livello, ATK/DEF, password e nome italiano (generato) |
+| `wc2008/img/testi.json` | Testo in italiano di ogni carta, scaricato quando apri una scheda (generato) |
 | `wc2008/tools/fetch-images.mjs` | Scarica le immagini e rigenera `img/manifest.js` |
 | `wc2008/tools/fetch-packs.mjs` | Scarica da Yugipedia le carte di ogni busta, le immagini mancanti e rigenera `img/packs.js` |
 | `wc2008/tools/fetch-rewards.mjs` | Scarica da Yugipedia le carte vinte in Duel World e rigenera `img/rewards.js` |
-| `wc2008/tools/fetch-cards.mjs` | Scarica da YGOPRODeck i dati di tutte le carte della guida e rigenera `img/cards.js` |
+| `wc2008/tools/fetch-cards.mjs` | Scarica da YGOPRODeck i dati, i nomi e i testi italiani di tutte le carte della guida e rigenera `img/cards.js` e `img/testi.json` |
+| `wc2008/tools/it-overrides.json` | Nome e testo italiano delle poche carte mai stampate in italiano (tradotti a mano) |
 | `wc2008/tools/fetch-decks.mjs` | Scarica da Yugipedia i mazzi dei duellanti, gli Structure Deck e le carte chiave, le immagini mancanti e rigenera `img/decks.js` |
 | `wc2008/tools/fetch-look.mjs` | Scarica da Yugipedia le immagini dei Duel Disk e dei vestiti in `img/look/` (serve ImageMagick) |
 | `wc2008/tools/check.mjs` | Controllo automatico della guida: ogni vista su iPhone (chiaro e scuro) e desktop, errori, layout, interazioni e accessibilità |

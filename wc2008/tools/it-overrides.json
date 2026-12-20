@@ -1,0 +1,9 @@
+{
+  "_nota": "Carte senza testo ufficiale in italiano (mai stampate in italiano): nome e testo tradotti dalla guida. n = nome, t = testo. Senza n resta il nome inglese.",
+  "aquadragon": { "t": "\"Drago Fatato\" + \"Amazzone dei Mari\" + \"Zone Eater\"" },
+  "mechbass": { "t": "Questo mostro porta sulla sua possente schiena un devastante cannone al plasma." },
+  "moltenbehemoth": { "n": "Behemoth Fuso", "t": "Un gigante nato dal magma: attacca con un pugno di magma." },
+  "mooyancurry": { "t": "Scegli 1 giocatore: quel giocatore guadagna 200 Life Points." },
+  "unity": { "t": "Seleziona 1 mostro sul tuo lato del Terreno. Fino alla fine di questo turno, la DEF del mostro selezionato diventa pari alla somma delle DEF originali di tutti i mostri scoperti sul tuo lato del Terreno." },
+  "yujofriendship": { "t": "Offri una stretta di mano al tuo avversario. Se la accetta, i Life Points di ogni giocatore diventano la metà della somma dei Life Points di entrambi i giocatori. Se hai \"Unity\" in mano e la mostri al tuo avversario, deve accettare la stretta di mano." }
+}
