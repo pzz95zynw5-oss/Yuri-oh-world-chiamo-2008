@@ -81,6 +81,8 @@ try {
     if (!(await page.locator('#sh .cf .cfn h3').count())) fail(name, 'la scheda della carta non ha la cornice');
     if (!(await page.locator('#sh .cf .pwd code').count())) fail(name, 'la scheda della carta non mostra la password');
     if (!(await page.locator('#sh .lt[data-p]').count())) fail(name, 'la scheda della carta non mostra le buste');
+    // testo italiano della carta (scaricato quando apri la scheda)
+    try { await page.locator('#sh .cfx p:not(.hint)').waitFor({ timeout: 5000 }) } catch { fail(name, 'la scheda della carta non mostra il testo in italiano') }
     await page.locator('#sh .lt[data-p]').first().click();
     if (!(await page.locator('#sh .bk').count())) fail(name, 'dalla busta non si torna alla carta');
     await page.locator('#sh .bk').click();
@@ -99,6 +101,9 @@ try {
     await page.keyboard.press('Escape');
     await page.fill('#dkq', 'jinzo');
     await page.waitForFunction(() => document.querySelectorAll('#dk-box .dkr').length > 0);
+    // una carta si trova anche col nome italiano
+    await page.fill('#dkq', 'forza riflessa');
+    try { await page.waitForFunction(() => document.querySelectorAll('#dk-box .dkr').length > 0, null, { timeout: 3000 }) } catch { fail(name, 'nei mazzi la ricerca col nome italiano non trova nulla') }
 
     await page.goto(BASE + '#free', { waitUntil: 'networkidle' });
     const row = page.locator('.op').first();
@@ -114,6 +119,11 @@ try {
     await page.click('#sbtn');
     await page.fill('#q', 'kaiba');
     await page.waitForSelector('#app h2');
+    // la stessa carta col nome inglese e con quello italiano (anche senza accenti e con l'apostrofo curvo)
+    for (const q of ['blue-eyes white', 'drago bianco occhi', 'pinguino dell’incubo', 'nightmare penguin']) {
+      await page.fill('#q', q);
+      try { await page.locator('#app .sr .tile').first().waitFor({ timeout: 3000 }) } catch { fail(name, `la ricerca “${q}” non trova la carta`) }
+    }
 
     if (errors.length) fail(name, 'errori JavaScript: ' + [...new Set(errors)].join(' | '));
     await ctx.close();

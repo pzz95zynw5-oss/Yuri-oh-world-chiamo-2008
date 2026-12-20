@@ -1,5 +1,7 @@
 // Scarica da YGOPRODeck i dati di ogni carta della guida (tipo, attributo, livello, ATK/DEF, password)
-// e scrive img/cards.js, usato dalla scheda della carta.
+// e i nomi e i testi in italiano. Scrive img/cards.js (dati e nomi italiani, caricato subito)
+// e img/testi.json (testi italiani, caricato solo quando apri una carta).
+// Le carte mai stampate in italiano prendono nome e testo da tools/it-overrides.json.
 // Uso:  node tools/fetch-cards.mjs
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -82,8 +84,36 @@ for (const [k, c] of [...found].sort((a, b) => a[0].localeCompare(b[0]))) {
   if (out[k].at(-1) === '') out[k].pop();
 }
 const miss = [...names.keys()].filter(k => !found.has(k)).map(k => names.get(k));
+
+// 5) nomi e testi in italiano (stessa password; in cache per un giorno)
+const itFile = path.join(CACHE, 'ygoprodeck-it.json');
+let itdb;
+if (existsSync(itFile) && Date.now() - statSync(itFile).mtimeMs < 864e5) itdb = JSON.parse(readFileSync(itFile, 'utf8'));
+else {
+  const d = await get('https://db.ygoprodeck.com/api/v7/cardinfo.php?language=it');
+  itdb = d.data.map(c => ({ id: c.id, n: c.name, d: c.desc, en: c.name_en }));
+  writeFileSync(itFile, JSON.stringify(itdb));
+}
+const IT_ID = new Map(itdb.map(c => [c.id, c])), IT_EN = new Map(itdb.map(c => [norm(c.en || ''), c]));
+const OVR = JSON.parse(readFileSync(path.join(ROOT, 'tools/it-overrides.json'), 'utf8'));
+const itName = {}, itText = {}, tr = [], noIt = [];
+const clean = t => t.replace(/\r\n?/g, '\n').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+for (const [k, c] of [...found].sort((a, b) => a[0].localeCompare(b[0]))) {
+  const it = IT_ID.get(c.id) || IT_EN.get(norm(c.n)), o = OVR[k];
+  const n = it?.n || o?.n, t = it?.d || o?.t;
+  if (n && n !== c.n && n !== names.get(k)) itName[k] = n;
+  if (t) itText[k] = clean(t);
+  if (!it && o?.t) tr.push(k);
+  if (!t) noIt.push(names.get(k));
+}
+
 writeFileSync(path.join(ROOT, 'img/cards.js'),
   '// Generato da tools/fetch-cards.mjs: dati delle carte da YGOPRODeck\n' +
   '// mostro [cornice, attributo, livello, ATK, DEF, tipo, password, extra] · magia/trappola [s|t, proprietà, password]\n' +
-  'window.WC08_CARDS={' + Object.entries(out).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n') + '};\n');
+  'window.WC08_CARDS={' + Object.entries(out).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n') + '};\n' +
+  '// nomi italiani (solo quelli diversi dal nome inglese)\n' +
+  'window.WC08_IT={' + Object.entries(itName).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n') + '};\n');
+writeFileSync(path.join(ROOT, 'img/testi.json'), JSON.stringify({ _tr: tr, ...itText }));
 console.log(`${Object.keys(out).length} carte su ${names.size}; senza dati: ${miss.length}${miss.length ? '\n  ' + miss.join(' | ') : ''}`);
+console.log(`nomi italiani diversi dall'inglese: ${Object.keys(itName).length}; testi italiani: ${Object.keys(itText).length} (tradotti dalla guida: ${tr.length})` +
+  (noIt.length ? `\n  senza testo italiano: ${noIt.join(' | ')}` : ''));
