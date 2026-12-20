@@ -76,6 +76,19 @@ try {
     await page.goto(BASE + '#buste', { waitUntil: 'networkidle' });
     await page.locator('.pk .tile').first().click();
     if (!(await page.locator('#sheet:not([hidden]) .pcg .tile').count())) fail(name, 'la busta non mostra le sue carte');
+    // scheda della carta: cornice con i dati, dove trovarla, mazzi che la usano
+    await page.locator('#sh .pcg .tile').nth(2).click();
+    if (!(await page.locator('#sh .cf .cfn h3').count())) fail(name, 'la scheda della carta non ha la cornice');
+    if (!(await page.locator('#sh .cf .pwd code').count())) fail(name, 'la scheda della carta non mostra la password');
+    if (!(await page.locator('#sh .lt[data-p]').count())) fail(name, 'la scheda della carta non mostra le buste');
+    await page.locator('#sh .lt[data-p]').first().click();
+    if (!(await page.locator('#sh .bk').count())) fail(name, 'dalla busta non si torna alla carta');
+    await page.locator('#sh .bk').click();
+    const deckLink = page.locator('#sh .lt[data-deck]').first();
+    if (await deckLink.count()) {
+      await deckLink.click();
+      if ((await page.locator('#sh .dkg .tile').count()) < 10) fail(name, 'dalla carta non si apre il mazzo');
+    }
     await page.keyboard.press('Escape');
 
     await page.goto(BASE + '#mazzi', { waitUntil: 'networkidle' });

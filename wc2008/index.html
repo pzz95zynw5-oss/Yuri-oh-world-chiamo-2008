@@ -340,6 +340,8 @@ p.wh{margin:26px 0 4px}
 .mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mini .ini{font-size:14px;padding:0;margin:0}
 .mini.kp{width:34px}
+.mini.xs{width:20px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.dkb .mini.xs{width:22px}
 .dkx{display:grid;gap:2px;min-width:0}
 .dkx b{font-size:16px;line-height:1.25;overflow-wrap:anywhere}
 .dkx small{font-size:14px;line-height:1.3;color:var(--mut)}
@@ -365,6 +367,45 @@ ol.hw{margin:6px 0 12px;padding-left:22px;font-size:15px;line-height:1.5}
 .dkb svg,.chip.dkc svg{width:15px;height:15px;flex:none}
 .chip.dkc{display:inline-flex;align-items:center;gap:5px;min-height:32px;border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:600;color:inherit;background:color-mix(in srgb,#2b6cb0 16%,var(--pan))}
 .still .dkr,.still .sdc{animation:none}
+/* Scheda della carta in stile Yu-Gi-Oh: cornice del colore del tipo, attributo, stelle, ATK/DEF, password */
+.shk{margin:4px 52px 10px 0}
+.cf{--fc:#8a8f98;padding:8px;border-radius:14px;background:linear-gradient(150deg,color-mix(in srgb,var(--fc) 62%,#fff) 0%,var(--fc) 45%,color-mix(in srgb,var(--fc) 72%,#000) 100%);box-shadow:inset 0 0 0 2px rgba(0,0,0,.28),0 3px 0 rgba(0,0,0,.14)}
+.cfn{display:flex;align-items:center;gap:8px;min-height:46px;padding:5px 6px 5px 10px;border-radius:8px;background:color-mix(in srgb,var(--pan) 90%,var(--fc));box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.28)}
+.cfn h3{flex:1;font-size:clamp(17px,4.8vw,21px);line-height:1.1;overflow-wrap:anywhere}
+.orb{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 30%,color-mix(in srgb,var(--ac) 45%,#fff),var(--ac) 68%);color:#fff;font:700 18px/1 system-ui,sans-serif;text-shadow:0 1px 1px rgba(0,0,0,.45);box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),0 1px 2px rgba(0,0,0,.4)}
+.cfm{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;margin-top:8px;align-items:start}
+.cfa{cursor:default}
+.cfa .art{border-radius:5px;box-shadow:0 0 0 2px rgba(0,0,0,.3)}
+.cft{display:grid;gap:7px;align-content:start;min-height:100%;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--pan) 93%,var(--fc));box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.22)}
+.cft p{margin:0}
+.lv{display:flex;flex-wrap:wrap;gap:2px}
+.lv i{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffa94d,#c92a2a 72%);color:#ffe066;font:normal 11px/17px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.ty{font-weight:700;font-size:15px;line-height:1.25}
+.ty .ps{display:inline-grid;place-items:center;width:22px;height:22px;margin-left:4px;border-radius:50%;background:var(--fc);color:#fff;font-size:13px;vertical-align:-3px}
+.ad{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:14px;font-weight:600;border-top:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);padding-top:6px}
+.ad b{font:800 19px/1 Cinzel,serif}
+.pwd{display:grid;gap:3px;font-size:13px;font-weight:600;color:var(--mut)}
+.pwr{display:flex;align-items:center;gap:6px}
+.pwd code{font:700 16px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:7px;padding:5px 7px}
+.qm{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);background:var(--pan);color:var(--ink);font-weight:800;text-decoration:none}
+.acts.sm{margin:10px 0 0}
+.acts.sm .btn{min-height:44px;padding:0 12px;font-size:15px}
+.ltg{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:12px 6px;margin-top:8px}
+.lt{position:relative;display:grid;justify-items:center;align-content:start;gap:3px;min-height:44px;padding:4px 2px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;text-align:center;cursor:pointer;text-decoration:none}
+.lt:hover{background:var(--soft)}
+.lt:focus-visible,.qm:focus-visible{outline:3px solid #4c6ef5;outline-offset:2px}
+.lt .tile{--tw:62px;cursor:pointer}
+.lt .t-h,.lt .t-n{--tw:58px}
+.lt .ltc{font-size:12.5px;line-height:1.2;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.lt small{font-size:12px;line-height:1.15;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lt .rb{font-size:11px;padding:2px 7px}
+.lt .ltw{width:30px;height:5px;border-radius:3px;background:var(--c)}
+.qx.kx{background:#e8a317;color:#1f1600}
+.wnav.sm{margin:8px 0 0;gap:6px}
+.wnav.sm .wb{text-decoration:none}
+.pc h4.fh{display:flex;align-items:center;gap:8px}
+.pc h4.fh::before{content:"";flex:none;width:14px;height:20px;border-radius:3px;background:var(--fc);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.25)}
+.chip.fm{background:color-mix(in srgb,var(--fc) 22%,var(--pan))}
 @media(min-width:760px){.nt{--tw:82px}.tile{--tw:82px}.t-h{--tw:74px}.ring{width:46px;height:46px}}
 @media(max-width:600px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.rule{flex-direction:column;align-items:flex-start;gap:6px}.brand{display:none}.tabs a{padding:0 8px;font-size:15px}.lkg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lk2 .lb{padding:10px 10px 12px}.lk2 h3{font-size:16px}.lk2 p{font-size:14px}.lk2 .chk{min-height:40px;padding:0 12px;font-size:14px}.lk2 .src{font-size:11px;padding:2px 8px}.prog{text-align:left}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -390,7 +431,7 @@ ol.hw{margin:6px 0 12px;padding-left:22px;font-size:15px;line-height:1.5}
   </div>
 </header>
 <main id="app"></main>
-<footer class="wrap foot">Dati dalla guida del progetto (Yugipedia, guida di Paradisio, cheatcc, RetroAchievements). Nomi in inglese come nelle guide: nella versione italiana alcuni possono essere tradotti. Immagini delle carte da YGOPRODeck; di buste, personaggi, Duel Disk e vestiti da Yugipedia, come le liste dei mazzi e le carte chiave. Guida amatoriale non ufficiale: Yu-Gi-Oh! e le sue immagini appartengono a Konami e Kazuki Takahashi.</footer>
+<footer class="wrap foot">Dati dalla guida del progetto (Yugipedia, guida di Paradisio, cheatcc, RetroAchievements). Nomi in inglese come nelle guide: nella versione italiana alcuni possono essere tradotti. Immagini, dati e password delle carte da YGOPRODeck; di buste, personaggi, Duel Disk e vestiti da Yugipedia, come le liste dei mazzi e le carte chiave. Guida amatoriale non ufficiale: Yu-Gi-Oh! e le sue immagini appartengono a Konami e Kazuki Takahashi.</footer>
 <div class="sheet" id="sheet" hidden><div class="sh" id="sh" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="f1" class="vh" accept="image/*" tabindex="-1" aria-hidden="true">
@@ -399,6 +440,7 @@ ol.hw{margin:6px 0 12px;padding-left:22px;font-size:15px;line-height:1.5}
 <script src="img/packs.js"></script>
 <script src="img/decks.js"></script>
 <script src="img/rewards.js"></script>
+<script src="img/cards.js"></script>
 <script>
 {
 const SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
@@ -729,8 +771,8 @@ const RN={UR:'Ultra Rara',SR:'Super Rara',R:'Rara',C:'Comune','':'Altre'};
 const RWD=window.WC08_REW||{},RIN={};
 const rwImg=c=>{const k='c:'+norm(c[0]);if(c[3]!==0&&!PIMG[k])PIMG[k]='img/carte/'+norm(c[0])+'.'+(c[3]||'webp')};
 const rwAdd=(id,src)=>(RWD[id]||[]).forEach(c=>{rwImg(c);const k='c:'+norm(c[0]);(RIN[k]||(RIN[k]=[])).some(x=>x.id===src.id)||(RIN[k]||(RIN[k]=[])).push(src)});
-REW.forEach(x=>{const w=WBY[x.w];x.ev.forEach(e=>{const src={id:'ev-'+e.key,t:bare(e.p),a:e.a,w};(e.g?e.g.map(g=>g[1]):e.id?[e.id]:[]).forEach(id=>rwAdd(id,src))});
-x.sp.forEach(([n,a])=>rwAdd(norm(n),{id:'ev-'+norm(n),t:n,a,w,sp:1}))});
+REW.forEach(x=>{const w=WBY[x.w];x.ev.forEach(e=>{const src={id:'ev-'+e.key,t:bare(e.p),p:e.p,a:e.a,w};(e.g?e.g.map(g=>g[1]):e.id?[e.id]:[]).forEach(id=>rwAdd(id,src))});
+x.sp.forEach(([n,a])=>rwAdd(norm(n),{id:'ev-'+norm(n),t:n,p:n,a,w,sp:1}))});
 const PKNOTE={
 'p:structuredecks':['Contiene le carte degli Structure Deck del gioco:',["Dragon's Roar",'Zombie Madness','Blaze of Destruction','Fury from the Deep',"Warrior's Triumph","Spellcaster's Judgment",'Invincible Fortress','Lord of the Storm',"Dinosaur's Rage",'Machine Re-Volt','Surge of Radiance','Curse of Darkness','Rise of the Dragon Lords']],
 'p:allatrandom':['Contiene tutte le carte di tutte le altre buste e di tutti gli Structure Deck, a caso.',[]]};
@@ -787,7 +829,7 @@ return `<section class="band" style="--wc:#0b7285;--on:#fff"><div class="wrap"><
 <h2>Carte vinte in Duel World</h2><p class="sub" style="margin:0">Mondo per mondo: gli eventi speciali che regalano carte e gli spiriti che, quando li batti, a volte ti danno una carta della loro lista. Tocca una carta per vederla.</p>
 <nav class="wnav" aria-label="Mondi">${REW.map(x=>{const w=WBY[x.w];return `<button type="button" class="wb" data-go="w-${w.id}" style="--c:${w.c};--o:${w.on}"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${EM[w.id]}</svg>${esc(w.n)}</button>`}).join('')}</nav>
 ${REW.map(rewWorld).join('')}
-<h2>Password delle carte</h2><div class="pw">${tile('"A" Cell Breeding Device')}<code>34541863</code><p>Nel negozio c'è la macchina delle password: inserisci il codice a 8 cifre stampato su una carta vera e la compri con i DP. Funziona solo per carte che possiedi già o che stanno in una busta sbloccata.</p></div>
+<h2 id="pw">Password delle carte</h2><div class="pw">${tile('"A" Cell Breeding Device')}<code>34541863</code><p>Nel negozio c'è la macchina delle password: inserisci il codice a 8 cifre stampato su una carta vera e la compri con i DP. Funziona solo per carte che possiedi già o che stanno in una busta sbloccata.</p></div>
 <p><a class="btn" href="#buste">${ICO.card} Vai alle buste</a></p></div>`}
 
 function rwTiles(id){const cs=RWD[id]||[];return `<div class="rw">${cs.map((c,k)=>`<div class="rc" style="--k:${k}">${tile(c[0])}${c[2]?`<span class="chip pr">${esc(c[2])}</span>`:c[1]?`<span class="rb r-${c[1]}">${RN[c[1]]}</span>`:''}</div>`).join('')}</div>`}
@@ -933,19 +975,16 @@ else if(d.t==='s'){const w=WBY[d.world];kind='Structure Deck · ricetta';head=d.
 sw2=`<div class="pc"><h4>Gli altri Structure Deck</h4><div class="pin">${DK.S.map((s,j)=>'s'+j===id?'':`<button class="pl" type="button" data-deck="s${j}">${esc(s[0])}</button>`).join('')}</div></div>`;
 how=`<div class="pc"><h4>Come avere la ricetta</h4><ol class="hw"><li>Arriva al mondo ${w?`<a href="#${w.id}" data-close>${esc(w.n)}</a>`:'Darkness'} in Duel World.</li><li>Nel Colosseo di <a href="#grace" data-close>Grace</a> batti Amazoness Paladin usando questo Structure Deck.</li><li>Compralo nel negozio per ${d.cost} DP: ricevi le carte e la ricetta, che carichi dal menu del mazzo.</li></ol>${chk('sd:'+norm(d.name),"Ce l'ho")}</div>`}
 else{kind='Mazzo iniziale';info='<p class="where">Il mazzo con cui cominci il gioco</p>'}
-const counts=d.cards.length?`<p class="dkn"><b>${dsum(main)}</b> carte nel mazzo${ex.length?` · <b>${dsum(ex)}</b> nell'Extra Deck`:''}${d.side.length?` · <b>${dsum(d.side)}</b> nel Side Deck`:''}</p><div class="pin"><span class="chip">Mostri ${n3('ner')}</span><span class="chip">Magie ${n3('s')}</span><span class="chip">Trappole ${n3('t')}</span></div>`:'<p class="note">La lista di questo mazzo non è su Yugipedia.</p>';
-const key=d.key>=0?`<div class="pc"><h4>Carta chiave</h4><div class="kcb">${dkGrid([d.key])}<p class="hint">L'asso del mazzo. Se la distruggi o la bandisci (dalla mano o dal campo) ottieni il bonus “Key Card”.</p></div></div>`:'';
-const groups=DGL.map(([g,l])=>{const cs=d.cards.filter(x=>dty(x)===g);return cs.length?`<div class="pc"><h4>${l} · ${dsum(cs)}</h4>${dkGrid(cs)}</div>`:''}).join('')+(d.side.length?`<div class="pc"><h4>Side Deck · ${dsum(d.side)}</h4>${dkGrid(d.side)}</div>`:'');
+const counts=d.cards.length?`<p class="dkn"><b>${dsum(main)}</b> carte nel mazzo${ex.length?` · <b>${dsum(ex)}</b> nell'Extra Deck`:''}${d.side.length?` · <b>${dsum(d.side)}</b> nel Side Deck`:''}</p><div class="pin"><span class="chip fm" style="--fc:${FRC.e}">Mostri ${n3('ner')}</span><span class="chip fm" style="--fc:${FRC.s}">Magie ${n3('s')}</span><span class="chip fm" style="--fc:${FRC.t}">Trappole ${n3('t')}</span></div>`:'<p class="note">La lista di questo mazzo non è su Yugipedia.</p>';
+const key=d.key>=0?`<div class="pc"><h4>Carta chiave</h4><div class="kcb">${dkGrid([d.key])}<p class="hint">L'asso del mazzo: distruggila o bandiscila per il bonus “Key Card”.</p></div></div>`:'';
+const groups=DGL.map(([g,l])=>{const cs=d.cards.filter(x=>dty(x)===g);return cs.length?`<div class="pc"><h4 class="fh" style="--fc:${FRC[g]}">${l} · ${dsum(cs)}</h4>${dkGrid(cs)}</div>`:''}).join('')+(d.side.length?`<div class="pc"><h4>Side Deck · ${dsum(d.side)}</h4>${dkGrid(d.side)}</div>`:'');
 $('#sh').setAttribute('aria-label','Mazzo '+d.name);
 $('#sh').innerHTML=`<button class="ib x" type="button" data-close aria-label="Chiudi">${ICO.close}</button>
 <div class="shtop dkh">${head}<div><p class="kind">${esc(kind)}</p><h3>${esc(d.name)}</h3>${info}</div></div>${sw}${how}${counts}${key}${groups}${sw2}`;
 $('#sh').scrollTop=0;$('#sheet').hidden=false}
-function inDecks(k){const ids=CIN[k];if(!ids)return '';const sd=ids.filter(x=>x[0]!=='r'),op=ids.filter(x=>x[0]==='r');
-return `<div class="pc"><h4>Nei mazzi</h4>${sd.length?`<p class="hint">Ricette che la contengono</p><div class="pin">${sd.map(id=>`<button class="pl" type="button" data-deck="${id}">${esc(dkGet(id).name)}</button>`).join('')}</div>`:''}
-${op.length?`<p class="hint"${sd.length?' style="margin-top:10px"':''}>${op.length===1?'La usa 1 duellante':`La usano ${op.length} mazzi dei duellanti`}</p><div class="pin">${op.slice(0,30).map(id=>{const r=DK.R[+id.slice(1)];return `<button class="pl" type="button" data-deck="${id}">${esc(bare(chName(r[1])))}<span class="chip">${esc(r[2])}</span></button>`}).join('')}${op.length>30?`<span class="hint">e altri ${op.length-30}: cercali nella sezione Mazzi</span>`:''}</div>`:''}</div>`}
 const dkChip=r=>{if(!r._w||!r.w)return '';const ids=[...new Set(r.w.split('|').flatMap(n=>DKC[r._w+'|'+dnb(n)]||[]))];if(!ids.length)return '';
-return `<button type="button" class="chip dkc" data-deck="${ids[0]}">${ICO.card}${ids.length>1?ids.length+' mazzi':'Mazzo “'+esc(DK.R[+ids[0].slice(1)][2])+'”'}</button>`};
-const dkBtn=(n,deck,sec)=>{const id=dkFind(sec,n,deck);return id?`<button type="button" class="dkb" data-deck="${id}">${ICO.card}${esc(deck)}</button>`:`“${esc(deck)}”`};
+const d0=dkGet(ids[0]);return `<button type="button" class="chip dkc" data-deck="${ids[0]}">${d0&&d0.key>=0?pic(DC[d0.key][0],'xs'):ICO.card}${ids.length>1?ids.length+' mazzi':'Mazzo “'+esc(DK.R[+ids[0].slice(1)][2])+'”'}</button>`};
+const dkBtn=(n,deck,sec)=>{const id=dkFind(sec,n,deck),d=id&&dkGet(id);return id?`<button type="button" class="dkb" data-deck="${id}">${d&&d.key>=0?pic(DC[d.key][0],'xs'):ICO.card}${esc(deck)}</button>`:`“${esc(deck)}”`};
 
 function searchView(q){const hit=s=>(s||'').toLowerCase().includes(q);let out='',i=0;
 W.forEach(w=>{const rs=w.rows.filter(r=>hit(r.w)||hit(r.g)||hit(r.d)||hit(r.n)||hit(r.a)||(r.sub||[]).some(s=>hit(s[0])||hit(s[1])));if(rs.length)out+=`<a class="wh" href="#${w.id}" style="--c:${w.c}"><i></i>${esc(w.n)}</a><div class="list">${rs.map(r=>step(r,i++,w)).join('')}</div>`});
@@ -1000,20 +1039,67 @@ if(note)return `<div class="pc"><h4>Contenuto</h4><p class="hint">${esc(note[0])
 if(!list||!list.length)return '';
 const groups=['UR','SR','R','C',''].map(r=>[r,list.filter(c=>c[1]===r)]).filter(g=>g[1].length);
 return `<div class="pc"><h4>Contiene ${list.length} carte</h4>${groups.map(([r,cs])=>`<p class="rh"><span class="rb r-${r||'x'}">${RN[r]}</span> ${cs.length}</p><div class="pcg">${cs.map(c=>tile(c[0])).join('')}</div>`).join('')}</div>`}
-function inWorld(k){const rs=RIN[k];if(!rs)return '';
-return `<div class="pc"><h4>In Duel World</h4><div class="pin">${rs.map(r=>`<button class="pl" type="button" data-go="${esc(r.id)}"><i class="wd" style="background:${r.w.c}"></i>${esc(r.t)}<span class="chip">${esc(r.w.n)} · ${esc(r.a)}</span></button>`).join('')}</div></div>`}
-function inPacks(k){const ps=PIN[k];if(!ps)return inWorld(k);
-return inWorld(k)+`<div class="pc"><h4>Nelle buste</h4><div class="pin">${ps.map(([pk,r])=>{const e=ENT[pk];return `<button class="pl" type="button" data-p="${esc(pk)}">${e?esc(e.n):esc(pk)}<span class="rb r-${r||'x'}">${RN[r]}</span></button>`}).join('')}</div></div>`}
+// ---- scheda della carta: dati, dove trovarla, mazzi che la usano
+const CD=window.WC08_CARDS||{};
+const FRN={n:'Mostro normale',e:'Mostro con effetto',r:'Mostro rituale',f:'Mostro fusione',s:'Carta Magia',t:'Carta Trappola',k:'Token'};
+const FRC={n:'#d1a23a',e:'#c8652a',r:'#3f74c2',f:'#8152b0',s:'#14876f',t:'#b03478',k:'#8a8f98'};
+const ATT={L:['Luce','光','#d39e00'],D:['Oscurità','闇','#4b2370'],E:['Terra','地','#7a5230'],W:['Acqua','水','#1f6fbf'],F:['Fuoco','炎','#c4301b'],V:['Vento','風','#2a8a48'],X:['Divino','神','#a07a12'],s:['Magia','魔','#14876f'],t:['Trappola','罠','#b03478']};
+const RACE={Aqua:'Acqua',Beast:'Bestia','Beast-Warrior':'Guerriero-Bestia',Dinosaur:'Dinosauro',Dragon:'Drago',Fairy:'Fata',Fiend:'Demone',Fish:'Pesce',Insect:'Insetto',Machine:'Macchina',Plant:'Pianta',Pyro:'Pyro',Reptile:'Rettile',Rock:'Roccia','Sea Serpent':'Serpente Marino',Spellcaster:'Incantatore',Thunder:'Tuono',Warrior:'Guerriero','Winged Beast':'Bestia Alata',Zombie:'Zombie',Psychic:'Psichico','Divine-Beast':'Divinità-Bestia'};
+const PROP={Normal:'Normale',Continuous:'Continua',Equip:'Equipaggiamento',Field:'Terreno','Quick-Play':'Rapida',Ritual:'Rituale',Counter:'Contro-Trappola'};
+const PSYM={Continuous:'∞',Equip:'✚',Field:'⌖','Quick-Play':'ϟ',Ritual:'✺',Counter:'↩'};
+const XT={Toon:'Toon',Spirit:'Spirito',Union:'Unione',Gemini:'Gemello',Flip:'Scoprimento'};
+const DCI={};DC.forEach((c,j)=>{DCI['c:'+norm(c[0])]=j});
+const CHD={};DK.R.forEach((r,i)=>{const k=keyOf(chName(r[1]));(CHD[k]||(CHD[k]=[])).push('r'+i)});
+const qIn=(l,j)=>l.reduce((s,x)=>{const [a,b]=dq(x);return a===j?s+b:s},0);
+/** immagine (o iniziali) di una voce, senza pulsante: per i riquadri-collegamento */
+const artOf=(n,pk,cls)=>{const k=keyOf(n,pk),src=imgSrc(k),nm=bare(n||'?');return `<span class="tile t-${pk?'p':kindOf(n||'')}${src?' has':''}${cls?' '+cls:''}"><span class="art" style="--h:${hue(nm)}">${src?`<img src="${esc(src)}" alt="" loading="lazy">`:`<span class="ini">${esc(ini(nm))}</span>`}</span></span>`};
+/** riquadro-collegamento: immagine grande, nome sotto, eventuale numero di copie o stella */
+const lt=(n,pk,o)=>`<button type="button" class="lt" ${o.a}><span class="dq">${artOf(n,pk)}${o.b?`<b class="qx${o.kx?' kx':''}">${o.b}</b>`:''}</span>${o.bar?`<i class="ltw" style="--c:${o.bar}"></i>`:''}<span class="ltc">${esc(o.l)}</span>${o.sub?`<small>${o.sub}</small>`:''}${o.tag||''}</button>`;
+const wPill=id=>{const w=WBY[id];return `<a class="wb" href="#${id}" data-close style="--c:${w.c};--o:${w.on}"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${EM[id]}</svg>${esc(w.n)}</a>`};
+function cardFrame(k,e){const d=CD[k.slice(2)],fr=d?d[0]:'',src=imgSrc(k);
+let orb='',lv='',ty='',ad='',pw='';
+if(d){const sp=fr==='s'||fr==='t',at=ATT[sp?fr:d[1]];
+if(at)orb=`<span class="orb" style="--ac:${at[2]}" role="img" aria-label="${sp?at[0]:'Attributo '+at[0]}" title="${at[0]}">${at[1]}</span>`;
+if(sp){const pr=d[1];ty=`<p class="ty">${fr==='t'&&pr==='Counter'?'Contro-Trappola':(fr==='s'?'Magia ':'Trappola ')+(PROP[pr]||pr)}${PSYM[pr]?`<span class="ps" aria-hidden="true">${PSYM[pr]}</span>`:''}</p>`;pw=d[2]}
+else{const v=x=>x<0?'?':x;lv=d[2]?`<p class="lv" role="img" aria-label="Livello ${d[2]}">${'<i aria-hidden="true">★</i>'.repeat(d[2])}</p>`:'';
+ty=`<p class="ty">[${[RACE[d[5]]||d[5],...(d[7]?d[7].split(' ').map(x=>XT[x]||x):[]),{n:'Normale',e:'Effetto',r:'Rituale',f:'Fusione'}[fr]||''].filter(Boolean).join('/')}]</p>`;
+ad=`<p class="ad"><span>ATK/<b>${v(d[3])}</b></span><span>DEF/<b>${v(d[4])}</b></span></p>`;pw=d[6]}
+if(pw)pw=`<div class="pwd"><span>Password</span><span class="pwr"><code>${String(pw).padStart(8,'0')}</code><a class="qm" href="#carte" data-jump="pw" data-close aria-label="Come si usa la password">?</a></span></div>`}
+return `<p class="kind shk">${d?FRN[fr]||'Carta':'Carta'}</p><div class="cf" style="--fc:${FRC[fr]||'#8a8f98'}"><div class="cfn"><h3>${esc(e.n)}</h3>${orb}</div>
+<div class="cfm"><span class="tile t-c${src?' has':''} cfa" style="--tw:112px"><span class="art" style="--h:${hue(e.n)}">${src?`<img src="${esc(src)}" alt="Immagine di ${esc(e.n)}">`:`<span class="ini">${esc(ini(e.n))}</span>`}</span></span><div class="cft">${lv}${ty}${ad}${pw}${d?'':'<p class="hint">Dati della carta non disponibili.</p>'}</div></div></div>`}
+function sdCover(id,q){const d=dkGet(id);return lt(d.key>=0?DC[d.key][0]:'',0,{l:d.name,b:q>1?'×'+q:'',a:`data-deck="${id}"`,sub:d.t==='s'?d.cost+' DP':''})}
+function charDecks(k,e){const ids=CHD[k]||[];if(!ids.length)return '';const seen=new Set(),list=ids.map(dkGet).filter(d=>d&&!seen.has(d.id)&&seen.add(d.id));
+return `<div class="pc"><h4>${list.length>1?'I suoi '+list.length+' mazzi':'Il suo mazzo'}</h4><div class="ltg">${list.map(d=>lt(d.key>=0?DC[d.key][0]:'',0,{l:d.name,sub:d.t==='r'?'forza '+d.rating:d.cost+' DP',a:`data-deck="${d.id}"`})).join('')}</div></div>`}
+function inGuide(e){const ws=e.w.filter(w=>WBY[w]),ot=e.w.filter(w=>!WBY[w]&&w!=='carte'&&w!=='buste');if(!ws.length&&!ot.length)return '';
+return `<div class="pc"><h4>Nella guida</h4><div class="wnav sm">${ws.map(wPill).join('')}${ot.map(w=>`<a class="pl" href="#${w}" data-close>${esc(WHERE[w])}</a>`).join('')}</div></div>`}
+function cardLinks(k,e){const ps=PIN[k]||[],rs=RIN[k]||[],ids=CIN[k]||[],sd=ids.filter(x=>x[0]==='s'),j=DCI[k];let out='';
+// dove trovarla
+let wh='';
+if(ps.length)wh+=`<p class="rh">Nelle buste · ${ps.length}</p><div class="ltg">${ps.map(([pk,r])=>{const n=ENT[pk]?ENT[pk].n:pk.slice(2);return lt(n,1,{l:n,tag:`<span class="rb r-${r||'x'}">${RN[r]}</span>`,a:`data-p="${esc(pk)}" data-b="${esc(k)}"`})}).join('')}</div>`;
+if(rs.length)wh+=`<p class="rh">Premio in Duel World</p><div class="ltg">${rs.map(r=>lt(r.p||r.t,0,{l:r.t,sub:esc(r.w.n+(r.a?' · '+r.a:'')),bar:r.w.c,a:`data-go="${esc(r.id)}"`})).join('')}</div>`;
+if(!wh)wh=`<p class="hint">${sd.length?'Non è in nessuna busta: la trovi negli Structure Deck qui sotto.':'Non è in nessuna busta né tra i premi che la guida conosce.'}</p>`;
+out+=`<div class="pc"><h4>Dove trovarla</h4>${wh}</div>`;
+out+=inGuide(e)+charDecks(k,e);
+// ricette
+const rec=[...sd,...ids.filter(x=>x==='i')];
+if(rec.length&&j!=null)out+=`<div class="pc"><h4>Negli Structure Deck · ${sd.length}</h4><div class="ltg">${rec.map(id=>sdCover(id,qIn(dkGet(id).cards,j))).join('')}</div></div>`;
+// duellanti che la usano
+const us=ids.filter(x=>x[0]==='r');
+if(us.length&&j!=null){const cnt={};us.forEach(id=>{const c=nbare(chName(DK.R[+id.slice(1)][1]));cnt[c]=(cnt[c]||0)+1});
+const L=us.map(id=>{const r=DK.R[+id.slice(1)],q=qIn(r[5],j)+qIn(r[6],j);return {id,r,q,key:r[4]===j}}).sort((a,b)=>(b.key-a.key)||(b.q-a.q));
+const MAX=24,sh=L.slice(0,MAX);
+out+=`<div class="pc"><h4>La usano ${us.length===1?'1 duellante':us.length+' mazzi dei duellanti'}</h4>${L.some(x=>x.key)?'<p class="hint">★ = è la carta chiave del mazzo</p>':''}<div class="ltg">${sh.map(x=>{const n=chName(x.r[1]);return lt(n,0,{l:bare(n),sub:cnt[nbare(n)]>1?esc(x.r[2]):'',b:x.key?'★':x.q>1?'×'+x.q:'',kx:x.key,a:`data-deck="${x.id}" aria-label="${esc(bare(n)+' · mazzo '+x.r[2]+(x.key?' · carta chiave':'')+(x.q>1?' · '+x.q+' copie':''))}"`})}).join('')}</div>${L.length>MAX?`<p><button class="btn" type="button" data-dks="${esc(e.n)}">Tutti i ${L.length} mazzi nella sezione Mazzi</button></p>`:''}</div>`}
+return out}
 function openTile(k,back){const e=ENT[k];if(!e)return;cur=k;const src=imgSrc(k);
 const q=ALIAS[e.n]||e.n;const url='https://yugipedia.com/index.php?search='+encodeURIComponent(e.k==='p'?q+' World Championship 2008':q)+(e.k==='p'?'':'&go=Go');
 const fake=e.k==='p'?e.n:(e.k==='h'?'@':e.k==='n'?'!':'')+e.n;
 $('#sh').setAttribute('aria-label',e.n);
 $('#sh').innerHTML=`<button class="ib x" type="button" data-close aria-label="Chiudi">${ICO.close}</button>
 ${back&&back.startsWith('deck:')&&dkGet(back.slice(5))?`<button class="bk" type="button" data-deck="${esc(back.slice(5))}">← ${esc(dkGet(back.slice(5)).name)}</button>`:back&&ENT[back]?`<button class="bk" type="button" data-p="${esc(back)}">← ${esc(ENT[back].n)}</button>`:''}
-<div class="shtop">${tile(fake,e.k==='p')}<div><p class="kind">${KN[e.k]}</p><h3>${esc(e.n)}</h3>${e.w.length?`<p class="where">Compare in: ${e.w.map(w=>`<a href="#${w}" data-close>${esc(WHERE[w])}</a>`).join(', ')}</p>`:''}</div></div>
-<div class="acts"><label class="btn pri" for="f1">${ICO.up} ${src?'Cambia immagine':'Carica immagine'}</label><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${ICO.link} Cerca su Yugipedia</a>${own(k)?`<button class="btn del" type="button" id="rm">${BIN[k]||PIMG[k]?'Usa immagine della guida':'Rimuovi'}</button>`:''}</div>
-<p class="hint">${(BIN[k]||PIMG[k])&&!own(k)?'Immagine inclusa nella guida. Puoi sostituirla con una tua: resta salvata in questo browser.':src?'':"Su iPhone: apri Yugipedia, tieni premuto sull'immagine, scegli “Aggiungi a Foto”, poi torna qui e caricala dalla galleria."}</p>
-${e.k==='p'?packList(k):inPacks(k)+inDecks(k)}`;
+${e.k==='c'?cardFrame(k,e):`<div class="shtop">${tile(fake,e.k==='p')}<div><p class="kind">${KN[e.k]}</p><h3>${esc(e.n)}</h3></div></div>`}
+<div class="acts${e.k==='c'?' sm':''}"><label class="btn${src?'':' pri'}" for="f1">${ICO.up} ${src?'Cambia immagine':'Carica immagine'}</label><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${ICO.link} Yugipedia</a>${own(k)?`<button class="btn del" type="button" id="rm">${BIN[k]||PIMG[k]?'Usa immagine della guida':'Rimuovi'}</button>`:''}</div>
+${src?'':`<p class="hint">Su iPhone: apri Yugipedia, tieni premuto sull'immagine, scegli “Aggiungi a Foto”, poi torna qui e caricala dalla galleria.</p>`}
+${e.k==='p'?packList(k):e.k==='c'?cardLinks(k,e):inGuide(e)+charDecks(k,e)}`;
 $('#sh').scrollTop=0;$('#sheet').hidden=false}
 function openHelp(){cur=null;const G=Object.keys(ENT).filter(k=>ENT[k].w.length),tot=G.length,have=G.filter(k=>imgSrc(k)).length,inc=G.filter(k=>BIN[k]).length,mine=Object.keys(ENT).filter(own).length;
 const st=mode==='cloud'?'Salvate nel tuo account: le vedi anche sugli altri dispositivi.':mode==='slow'?'Il salvataggio online non risponde ancora: per ora salvo nel browser.':'Salvate solo in questo browser su questo dispositivo.';
@@ -1039,7 +1125,7 @@ function goTo(id){closeSheet();if($('#q').value){$('#q').value='';$('#sbar').hid
 const show=()=>{const el=document.getElementById(id);if(!el)return;el.classList.add('in');el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});if(el.classList.contains('ev')){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}};
 if(location.hash!=='#carte'||!document.getElementById(id)){pend=show;if(location.hash==='#carte')render(false),show(),pend=null;else location.hash='carte'}else show()}
 document.addEventListener('click',ev=>{const t=ev.target;
-if(t.closest('[data-close]')||t===$('#sheet')){closeSheet();return}
+if((t.closest('[data-close]')&&!t.closest('[data-jump]'))||t===$('#sheet')){closeSheet();return}
 const c=t.closest('.chk');if(c){const rk=c.dataset.r;if(DONE[rk])delete DONE[rk];else DONE[rk]=1;saveDone();const y=scrollY;render(false);scrollTo(0,y);if(c.closest('.sh')&&CURD){const sy=$('#sh').scrollTop;openDeck(CURD);$('#sh').scrollTop=sy}document.querySelectorAll('.chk[data-r="'+CSS.escape(rk)+'"]').forEach(b=>b.classList.add('popa'));return}
 if(t.closest('#rm')&&cur){const k=cur,id=IMG[k];if(id){delete IMG[k];saveImgs();if(assets)assets.delete(id).catch(()=>{})}delete IMGL[k];saveLocal();refreshTiles();closeSheet();toast(BIN[k]||PIMG[k]?'Torna l\'immagine della guida':'Immagine rimossa');return}
 const vb=t.closest('.vb');if(vb&&!vb.disabled){const k=vb.dataset.vk,d=+vb.dataset.d,o=FALL.find(x=>x.k===k);if(!o)return;const b=V[k]||0,c0=cnt('s',5),t0=cnt('t',5),v=Math.max(0,Math.min(o.max,b+d));if(v)V[k]=v;else delete V[k];saveLocal();
@@ -1052,12 +1138,13 @@ if(msg)toast(msg);return}
 const sx=t.closest('[data-sex]');if(sx){SEX=sx.dataset.sex;saveLocal();const y=scrollY;render(false);scrollTo(0,y);return}
 const fk=t.closest('[data-fk]');if(fk){FK=fk.dataset.fk;if(FK==='t'&&FF==='10')FF='all';const y=scrollY;render(false);scrollTo(0,y);return}
 const ff=t.closest('[data-ff]');if(ff){FF=ff.dataset.ff;const y=scrollY;render(false);scrollTo(0,y);return}
-const jp=t.closest('[data-jump]');if(jp){ev.preventDefault();const id=jp.dataset.jump,h=jp.getAttribute('href')||'',sc=sm=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:sm&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto',block:'start'})};if(!document.getElementById(id)&&h.length>1&&h!==location.hash){pend=()=>sc(false);location.hash=h.slice(1)}else sc(true);return}
+const jp=t.closest('[data-jump]');if(jp){ev.preventDefault();if(jp.closest('.sh'))closeSheet();const id=jp.dataset.jump,h=jp.getAttribute('href')||'',sc=sm=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:sm&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto',block:'start'})};if(!document.getElementById(id)&&h.length>1&&h!==location.hash){pend=()=>sc(false);location.hash=h.slice(1)}else sc(true);return}
+const dks=t.closest('[data-dks]');if(dks){DQ=dks.dataset.dks.toLowerCase();const c=x=>DK.R.filter((r,j)=>DKS[x](r)&&dkMatch('r'+j)).length;if(!c(DKT))DKT=['w','s','t','g'].find(x=>c(x))||DKT;closeSheet();const sc=()=>{const el=document.getElementById('dk-all');if(el)el.scrollIntoView({block:'start'})};if(location.hash!=='#mazzi'){pend=sc;location.hash='mazzi'}else{render(false);sc()}return}
 const dkt=t.closest('[data-dkt]');if(dkt){DKT=dkt.dataset.dkt;const b=$('#dk-box');if(b)b.innerHTML=deckBox();return}
 const dkk=t.closest('[data-deck]');if(dkk){openDeck(dkk.dataset.deck);return}
 const dkc=t.closest('.dkg .tile');if(dkc){openTile(dkc.dataset.k,CURD?'deck:'+CURD:null);return}
 const go=t.closest('[data-go]');if(go){goTo(go.dataset.go);return}
-const pl=t.closest('[data-p]');if(pl&&t.closest('.sh')){openTile(pl.dataset.p);return}
+const pl=t.closest('[data-p]');if(pl&&t.closest('.sh')){openTile(pl.dataset.p,pl.dataset.b||null);return}
 const inner=t.closest('.pcg .tile');if(inner){const from=cur;openTile(inner.dataset.k,ENT[from]&&ENT[from].k==='p'?from:null);return}
 const tl=t.closest('.tile');if(tl&&!tl.closest('.sh')){const k=tl.dataset.k;if(k[0]==='p'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){tl.classList.remove('tear');void tl.offsetWidth;tl.classList.add('tear');setTimeout(()=>{tl.classList.remove('tear');openTile(k)},360)}else openTile(k)}});
 let tdq;document.addEventListener('input',ev=>{if(ev.target.id!=='dkq')return;DQ=ev.target.value.trim().toLowerCase();clearTimeout(tdq);tdq=setTimeout(()=>{const b=$('#dk-box');if(b)b.innerHTML=deckBox()},150)});
