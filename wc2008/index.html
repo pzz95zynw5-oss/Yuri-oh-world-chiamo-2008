@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Guida WC 2008</title>
-<meta name="description" content="Guida a Yu-Gi-Oh! World Championship 2008: mondi, buste, carte, premi del Free Duel e personaggi da sbloccare.">
+<meta name="description" content="Guida a Yu-Gi-Oh! World Championship 2008: mondi, buste, carte, premi del Free Duel, mazzi di tutti i duellanti, ricette e personaggi da sbloccare.">
 <meta name="theme-color" content="#16181d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -332,6 +332,39 @@ p.wh{margin:26px 0 4px}
 .still .mrow,.still .lk2,.still .op{animation:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip.ok{background:#1f3d27;color:#b2f2bb}:root:not([data-theme=light]) .chip.dd{background:#3d3418;color:#ffe066}}
 :root[data-theme=dark] .chip.ok{background:#1f3d27;color:#b2f2bb}:root[data-theme=dark] .chip.dd{background:#3d3418;color:#ffe066}
+.dkl{display:grid;gap:8px;margin-top:10px}
+.dkr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--pan);border:1px solid var(--line);border-left:5px solid var(--c,var(--wc));border-radius:14px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer;animation:deal .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(min(var(--i),12) * 30ms)}
+.dkr:hover,.sdb:hover{border-color:color-mix(in srgb,var(--c,var(--wc)) 45%,var(--line))}
+.dkr:focus-visible,.sdb:focus-visible,.dkb:focus-visible,.chip.dkc:focus-visible{outline:3px solid #4c6ef5;outline-offset:2px}
+.mini{position:relative;display:block;flex:none;width:44px;aspect-ratio:59/86;border-radius:6px;overflow:hidden;background:linear-gradient(155deg,hsl(var(--h) 62% 55%),hsl(calc(var(--h) + 35) 58% 26%));box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mini .ini{font-size:14px;padding:0;margin:0}
+.mini.kp{width:34px}
+.dkx{display:grid;gap:2px;min-width:0}
+.dkx b{font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.dkx small{font-size:14px;line-height:1.3;color:var(--mut)}
+.dkx small.kc{color:var(--ink)}
+.sdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px;margin-top:14px}
+.sdc{display:grid;gap:6px;background:var(--pan);border:1px solid var(--line);border-left:5px solid var(--wc);border-radius:16px;padding:10px 12px;animation:deal .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(min(var(--i,0),12) * 30ms)}
+.sdb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:0;font:inherit;color:inherit;cursor:pointer}
+.sdb .mini{width:54px}
+.sdc .chk{justify-self:end;min-height:40px}
+.dks input{display:block;width:100%;min-height:48px;margin-top:14px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--pan);color:var(--ink);font:inherit;font-size:16px}
+.dks input:focus-visible{outline:3px solid #4c6ef5;outline-offset:1px}
+.dkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:14px 8px;justify-items:center;margin-top:8px}
+.dkg .tile{--tw:64px}
+.dq{position:relative}
+.qx{position:absolute;top:-7px;right:-7px;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:#2b6cb0;color:#fff;font:800 13px/26px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--pan);pointer-events:none}
+.kcb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.kcb .dkg{display:block;margin:0}
+.dkn{margin:14px 0 0;font-size:15px}
+.dkh .tile{--tw:96px}
+ol.hw{margin:6px 0 12px;padding-left:22px;font-size:15px;line-height:1.5}
+.dkp{margin:6px 0 4px;gap:6px}
+.dkb{display:inline-flex;align-items:center;gap:5px;min-height:38px;margin:0;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;vertical-align:middle;max-width:100%;text-align:left}
+.dkb svg,.chip.dkc svg{width:15px;height:15px;flex:none}
+.chip.dkc{display:inline-flex;align-items:center;gap:5px;min-height:32px;border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:600;color:inherit;background:color-mix(in srgb,#2b6cb0 16%,var(--pan))}
+.still .dkr,.still .sdc{animation:none}
 @media(min-width:760px){.nt{--tw:82px}.tile{--tw:82px}.t-h{--tw:74px}.ring{width:46px;height:46px}}
 @media(max-width:600px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.rule{flex-direction:column;align-items:flex-start;gap:6px}.brand{display:none}.tabs a{padding:0 8px;font-size:15px}.lkg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lk2 .lb{padding:10px 10px 12px}.lk2 h3{font-size:16px}.lk2 p{font-size:14px}.lk2 .chk{min-height:40px;padding:0 12px;font-size:14px}.lk2 .src{font-size:11px;padding:2px 8px}.prog{text-align:left}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -348,6 +381,7 @@ p.wh{margin:26px 0 4px}
         <a href="#carte" data-v="carte">Carte</a>
         <a href="#anime" data-v="anime">Anime</a>
         <a href="#free" data-v="free">Free Duel</a>
+        <a href="#mazzi" data-v="mazzi">Mazzi</a>
       </nav>
       <button class="ib" id="sbtn" type="button" aria-label="Cerca" aria-expanded="false"></button>
       <button class="ib" id="ibtn" type="button" aria-label="Le tue immagini"></button>
@@ -356,13 +390,14 @@ p.wh{margin:26px 0 4px}
   </div>
 </header>
 <main id="app"></main>
-<div class="wrap foot">Dati dalla guida del progetto (Yugipedia, guida di Paradisio, cheatcc, RetroAchievements). Nomi in inglese come nelle guide: nella versione italiana alcuni possono essere tradotti. Immagini delle carte da YGOPRODeck; di buste, personaggi, Duel Disk e vestiti da Yugipedia. Guida amatoriale non ufficiale: Yu-Gi-Oh! e le sue immagini appartengono a Konami e Kazuki Takahashi.</div>
+<div class="wrap foot">Dati dalla guida del progetto (Yugipedia, guida di Paradisio, cheatcc, RetroAchievements). Nomi in inglese come nelle guide: nella versione italiana alcuni possono essere tradotti. Immagini delle carte da YGOPRODeck; di buste, personaggi, Duel Disk e vestiti da Yugipedia, come le liste dei mazzi e le carte chiave. Guida amatoriale non ufficiale: Yu-Gi-Oh! e le sue immagini appartengono a Konami e Kazuki Takahashi.</div>
 <div class="sheet" id="sheet" hidden><div class="sh" id="sh" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="f1" class="vh" accept="image/*" tabindex="-1" aria-hidden="true">
 <input type="file" id="fm" class="vh" accept="image/*" multiple tabindex="-1" aria-hidden="true">
 <script src="img/manifest.js"></script>
 <script src="img/packs.js"></script>
+<script src="img/decks.js"></script>
 <script src="img/rewards.js"></script>
 <script>
 {
@@ -665,7 +700,7 @@ const keyOf=(n,pk)=>(pk?'p':kindOf(n))+':'+norm(bare(n));
 const hue=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
 const ini=n=>n.replace(/[^A-Za-z0-9#. ]/g,' ').split(/\s+/).filter(w=>w&&!/^(of|the|and|from|a|in|on)$/i.test(w)).slice(0,2).map(w=>/^(#\d|LV\d|\d)/i.test(w)?w.replace('#',''):w[0]).join('').toUpperCase();
 const WID=W.map(w=>w.id),WBY=Object.fromEntries(W.map(w=>[w.id,w]));
-const VIEWS=[...WID,'buste','carte','anime','free'];
+const VIEWS=[...WID,'buste','carte','anime','free','mazzi'];
 const KN={c:'Carta',h:"Personaggio dell'anime",n:'Personaggio del gioco',p:'Busta'};
 
 function PKC0(){return window.WC08_PACKS||{}}
@@ -680,7 +715,7 @@ reg('"A" Cell Breeding Device',0,'carte');
 FDS.forEach(s=>reg(s[0],0,'free'));FDT.forEach(t=>{reg(t[1],0,'free');reg(t[3],0,'free')});
 for(const list of Object.values(PKC0()))for(const c of list)reg(c[0]);
 const MONS=[];W.forEach(w=>w.rows.forEach(r=>{if(r.m)MONS.push({w,r})}));
-const WHERE={buste:'Buste',carte:'Carte',anime:'Anime',free:'Duello libero'};W.forEach(w=>WHERE[w.id]=w.n);
+const WHERE={buste:'Buste',carte:'Carte',anime:'Anime',free:'Duello libero',mazzi:'Mazzi'};W.forEach(w=>WHERE[w.id]=w.n);
 
 let IMG={},IMGL={},DONE={},V={},SEX='m',FK='s',FF='all',NAMES=true,LASTW='grace',db=null,assets=null,mode='local',canWrite=true,cur=null,prevC=null;
 try{const o=JSON.parse(localStorage.getItem('wc08')||'{}');IMGL=o.L||{};DONE=o.D||{};V=o.V||{};SEX=o.G==='f'?'f':'m';NAMES=o.N!==false;LASTW=WID.includes(o.W)?o.W:'grace'}catch(e){}
@@ -697,7 +732,7 @@ const rwAdd=(id,src)=>(RWD[id]||[]).forEach(c=>{rwImg(c);const k='c:'+norm(c[0])
 REW.forEach(x=>{const w=WBY[x.w];x.ev.forEach(e=>{const src={id:'ev-'+e.key,t:bare(e.p),a:e.a,w};(e.g?e.g.map(g=>g[1]):e.id?[e.id]:[]).forEach(id=>rwAdd(id,src))});
 x.sp.forEach(([n,a])=>rwAdd(norm(n),{id:'ev-'+norm(n),t:n,a,w,sp:1}))});
 const PKNOTE={
-'p:structuredecks':['Contiene le carte degli Structure Deck del gioco:',["Dragon's Roar",'Zombie Madness','Blaze of Destruction','Fury from the Deep',"Warrior's Triumph","Spellcaster's Judgment",'Invincible Fortress','Lord of the Storm',"Dinosaur's Rage",'Machine Re-Volt','Surge of Radiance','Curse of Darkness','Revival of the Great Dragon']],
+'p:structuredecks':['Contiene le carte degli Structure Deck del gioco:',["Dragon's Roar",'Zombie Madness','Blaze of Destruction','Fury from the Deep',"Warrior's Triumph","Spellcaster's Judgment",'Invincible Fortress','Lord of the Storm',"Dinosaur's Rage",'Machine Re-Volt','Surge of Radiance','Curse of Darkness','Rise of the Dragon Lords']],
 'p:allatrandom':['Contiene tutte le carte di tutte le altre buste e di tutti gli Structure Deck, a caso.',[]]};
 const own=k=>!!(IMG[k]||IMGL[k]);
 const imgSrc=k=>IMG[k]?'/_blob/'+IMG[k]:(IMGL[k]||BIN[k]||PIMG[k]||'');
@@ -715,7 +750,7 @@ function step(r,i,col){const gets=r.g?r.g.split('|'):[],done=!!DONE[r.rk];
 const st=col?`--i:${i};--wc:${col.c};--on:${col.on}`:`--i:${i}`;
 const left=r.sub?`<div class="sub2">${r.sub.map(s=>`<div class="si">${tile(s[0])}<p>${esc(s[1])}</p></div>`).join('')}</div>`:`<div class="grp">${r.w.split('|').map(n=>tile(n,0,r.m?'stone':'')).join('')}</div>`;
 const right=gets.length?`<div class="grp">${gets.map(n=>tile(n)).join('')}</div>`:`<div class="nt${(r.n||'').length>26?' wide':''}">${ICO[ntIco(r)]}<span>${esc(r.n||'')}</span></div>`;
-const chips=[];if(r.m)chips.push('<span class="chip ar2">Monumento di pietra</span>');if(r.gt)chips.push('<span class="chip ar2">Porta</span>');if(r.a)chips.push(`<span class="chip ar2">${esc(r.a)}</span>`);chips.push(`<span class="chip">${esc(r.t||'Avversario (mazzo)')}</span>`);if(r.n&&gets.length)chips.push(`<span class="chip">${esc(r.n)}</span>`);if(r.f)chips.push('<span class="chip fan">Fonte fan</span>');
+const chips=[];if(r.m)chips.push('<span class="chip ar2">Monumento di pietra</span>');if(r.gt)chips.push('<span class="chip ar2">Porta</span>');if(r.a)chips.push(`<span class="chip ar2">${esc(r.a)}</span>`);chips.push(`<span class="chip">${esc(r.t||'Avversario (mazzo)')}</span>`);chips.push(dkChip(r));if(r.n&&gets.length)chips.push(`<span class="chip">${esc(r.n)}</span>`);if(r.f)chips.push('<span class="chip fan">Fonte fan</span>');
 return `<article class="step${r.m?' mon':''}${done?' done':''}" style="${st}"><div class="flow">${left}<div class="bdg"><span class="ring">${badge(r)}</span>${ICO.arrow}</div>${right}</div>${r.d?`<p class="do">${esc(r.d)}</p>`:''}<div class="meta">${chips.join('')}${chk(r.rk)}</div></article>`}
 
 const wStats=w=>{const t=w.rows.length,d=w.rows.filter(r=>DONE[r.rk]).length;return [d,t]};
@@ -782,7 +817,7 @@ const FDO={s:FDS.map(([n,deck,r])=>{let w='s',how="Disponibile dall'inizio";
 for(const x of W){const row=x.rows.find(rr=>(rr.g||'').split('|').some(g=>nbare(g)===nbare(n)));if(row){w=x.id;how=row.w.split('|').map(bare).join(' + ')+': '+row.d;break}}
 if(w==='s'){const a=AN.find(a=>nbare(a.p)===nbare(n));if(a&&a.s){w='rec';how=a.s}}
 return {k:'s:'+nbare(n),n,t:[n],deck,r,w,how,dd:DISK10[bare(n)],max:10}}),
-t:FDT.map(([n,m1,d1,m2,d2,r,w,how])=>({k:'t:'+norm(n),n,t:[m1,m2],deck:d1+'” e “'+d2,r,w,how,team:1,max:5}))};
+t:FDT.map(([n,m1,d1,m2,d2,r,w,how])=>({k:'t:'+norm(n),n,t:[m1,m2],deck:d1+'” e “'+d2,d1,d2,r,w,how,team:1,max:5}))};
 const FALL=[...FDO.s,...FDO.t];
 const cnt=(g,n)=>FDO[g].filter(o=>(V[o.k]||0)>=n).length;
 const lookOk=l=>l[3]==='x'||l[3]===SEX;
@@ -804,7 +839,7 @@ function oppRow(o,i){const v=Math.min(V[o.k]||0,o.max),nm=bare(o.n),badges=[];
 if(v>=5)badges.push(`<span class="chip ok">Conta per i traguardi ${o.team?'Tag':'Single'}</span>`);
 if(!o.team&&v>=10)badges.push('<span class="chip ok">Compagno di Tag</span>');
 if(o.dd)badges.push(`<span class="chip dd">${v>=10?'Hai vinto':'A 10 vittorie:'} ${esc(LBY[o.dd][1])}</span>`);
-return `<article class="op${v>=5?' g5':''}" style="--i:${i};--wc:${FWC[o.w][1]}" id="op-${o.k.replace(':','-')}"><div class="${o.team?'duo':'one'}">${o.t.map(n=>tile(n)).join('')}</div><div class="ob2"><h3>${esc(o.team?'Squadra “'+nm+'”':nm)}</h3><p class="dk">${o.team?'Mazzi':'Mazzo'} “${esc(o.deck)}” · forza ${o.r}</p><p class="how">${esc(o.how)}</p>
+return `<article class="op${v>=5?' g5':''}" style="--i:${i};--wc:${FWC[o.w][1]}" id="op-${o.k.replace(':','-')}"><div class="${o.team?'duo':'one'}">${o.t.map(n=>tile(n)).join('')}</div><div class="ob2"><h3>${esc(o.team?'Squadra “'+nm+'”':nm)}</h3><p class="dk">${o.team?'Mazzi':'Mazzo'} · forza ${o.r}</p><div class="pin dkp">${o.team?dkBtn(o.t[0],o.d1,'tag')+dkBtn(o.t[1],o.d2,'tag'):dkBtn(o.n,o.deck,'single')}</div><p class="how">${esc(o.how)}</p>
 <div class="vc"><button type="button" class="vb" data-vk="${o.k}" data-d="-1" aria-label="Togli una vittoria contro ${esc(nm)}"${v?'':' disabled'}>−</button><span class="pips" aria-hidden="true">${Array.from({length:o.max},(_,j)=>`<i${j<v?' class="on"':''}></i>`).join('')}</span><output>${v} su ${o.max}</output><button type="button" class="vb" data-vk="${o.k}" data-d="1" aria-label="Aggiungi una vittoria contro ${esc(nm)}"${v>=o.max?' disabled':''}>+</button></div>
 ${badges.length?`<div class="obs">${badges.join('')}</div>`:''}</div></article>`}
 function oppList(){const pass=o=>{const v=V[o.k]||0;return FF==='all'||(FF==='lt5'&&v<5)||(FF==='ge5'&&v>=5)||(FF==='10'&&v>=10)};
@@ -829,6 +864,89 @@ ${FMS.map(msGroup).join('')}
 <h2 id="fd-opp">Avversari e vittorie</h2><p class="sub" style="margin:0">Tocca + ogni volta che batti un avversario: i traguardi qui sopra si aggiornano da soli. La forza è il punteggio del mazzo (Rating): più è alta, più è difficile. Le vittorie restano salvate in questo browser.</p>
 ${oppList()}</div>`}
 
+// ---- Mazzi e ricette (dati: img/decks.js) ----
+const DK=window.WC08_DECKS||{C:[],R:[],S:[],I:[]},DC=DK.C,DCOL='#2b6cb0';
+DC.forEach(c=>{const k='c:'+norm(c[0]);if(c[2]!==0&&!PIMG[k])PIMG[k]='img/carte/'+norm(c[0])+'.'+(c[2]||'webp')});
+W.forEach(w=>w.rows.forEach(r=>r._w=w.id));
+const dq=x=>Array.isArray(x)?x:[x,1],dty=x=>DC[dq(x)[0]][1],dsum=l=>l.reduce((s,x)=>s+dq(x)[1],0);
+const DSEC={single:'Free Duel · Single Duel',tag:'Free Duel · Tag Duel',ghost:'Fantasma scaricabile'};W.forEach(w=>DSEC[w.id]='Duel World · '+w.n);
+// nomi scritti in modo diverso su Yugipedia e nella guida
+const DALI={blazingbutterfly:'Blazewing Butterfly',professortheloniusviper:'@Professor Thelonious Viper',exodiustheultimateforbiddenone:'Exodius the Ultimate Forbidden Lord',alkanaknightjoker:'Arcana Knight Joker',arcanaforceextrathelightruler:'Arcana Force EX - The Light Ruler'},dnb=n=>nbare(DALI[nbare(n)]||n);
+const DKC={};DK.R.forEach((r,i)=>{const k=r[0]+'|'+dnb(r[1]);(DKC[k]||(DKC[k]=[])).push('r'+i)});
+const dkFind=(sec,n,deck)=>{const ids=DKC[sec+'|'+dnb(n)]||[];return ids.find(id=>norm(DK.R[+id.slice(1)][2])===norm(deck||''))||ids[0]};
+const CHN={};[...FDS.map(s=>s[0]),...FDT.flatMap(t=>[t[1],t[3]]),...W.flatMap(w=>w.rows.flatMap(r=>(r.w||'').split('|'))),...AN.map(a=>a.p)].forEach(n=>{if(n){const k=nbare(n);if(!CHN[k])CHN[k]=n}});
+const chName=n=>CHN[dnb(n)]||DALI[nbare(n)]||n;
+const CIN={};const cinAdd=(id,l)=>l.forEach(x=>{const k='c:'+norm(DC[dq(x)[0]][0]),a=CIN[k]||(CIN[k]=[]);if(!a.includes(id))a.push(id)});
+DK.R.forEach((r,i)=>{if(!r[7]){cinAdd('r'+i,r[5]);cinAdd('r'+i,r[6])}});DK.S.forEach((s,i)=>cinAdd('s'+i,s[4]));cinAdd('i',DK.I);
+function dkGet(id){if(id==='i')return {id,t:'i',name:'Mazzo iniziale',cards:DK.I,side:[],key:-1};
+const i=+id.slice(1);if(id[0]==='s'){const s=DK.S[i];return s?{id,t:'s',name:s[0],cost:s[1],world:s[2],key:s[3],cards:s[4],side:[]}:null}
+const r=DK.R[i];if(!r)return null;
+if(r[7]){const j=DK.S.findIndex(s=>s[0]===r[7]);if(j>=0)return dkGet('s'+j)}
+return {id,t:'r',sec:r[0],char:r[1],name:r[2],rating:r[3],key:r[4],cards:r[5],side:r[6]}}
+const pic=(n,cls)=>{const src=n?imgSrc(keyOf(n)):'';return `<span class="mini${cls?' '+cls:''}" style="--h:${hue(bare(n||'?'))}" aria-hidden="true">${src?`<img src="${esc(src)}" alt="" loading="lazy">`:`<span class="ini">${esc(ini(bare(n||'?')))}</span>`}</span>`};
+let DKT='w',DQ='',CURD=null;
+function dkRow(id,i){const d=dkGet(id);if(!d)return '';let p,title,sub,same=true;
+if(id[0]==='r'){const r=DK.R[+id.slice(1)],n=chName(r[1]);p=pic(n);title=r[2];sub=`${esc(bare(n))} · forza ${r[3]}`;same=d.key<0||norm(DC[d.key][0])===nbare(n)}
+else{p=pic(d.key>=0?DC[d.key][0]:'');title=d.name;sub=`Structure Deck · ${d.cost} DP`}
+const nk=dsum(d.cards.filter(x=>dty(x)!=='f'));
+return `<button type="button" class="dkr" data-deck="${id}" style="--i:${i}">${p}<span class="dkx"><b>${esc(title)}</b><small>${sub}${nk?` · ${nk} carte`:' · lista non disponibile'}</small>${d.key>=0?`<small class="kc">Carta chiave: ${esc(DC[d.key][0])}</small>`:''}</span>${!same?pic(DC[d.key][0],'kp'):''}</button>`}
+function dkMatch(id){if(!DQ)return true;const r=DK.R[+id.slice(1)],d=dkGet(id),h=s=>s.toLowerCase().includes(DQ);
+return h(r[1])||h(r[2])||d.cards.concat(d.side).some(x=>h(DC[dq(x)[0]][0]))}
+const DKS={w:r=>WID.includes(r[0]),s:r=>r[0]==='single',t:r=>r[0]==='tag',g:r=>r[0]==='ghost'};
+function deckList(){let i=0;const ids=DK.R.map((r,j)=>'r'+j).filter(id=>DKS[DKT](DK.R[+id.slice(1)])&&dkMatch(id));
+const grp=(lab,c,href,list)=>list.length?(href?`<a class="wh" href="${href}" style="--c:${c}"><i></i>${esc(lab)}</a>`:`<p class="wh" style="--c:${c}"><i></i>${esc(lab)}</p>`)+`<div class="dkl" style="--c:${c}">${list.map(id=>dkRow(id,i++)).join('')}</div>`:'';
+let out='';
+if(DKT==='w')out=W.map(w=>grp('Mondo '+w.n,w.c,'#'+w.id,ids.filter(id=>DK.R[+id.slice(1)][0]===w.id))).join('');
+else if(DKT==='s'){const gs={};ids.forEach(id=>{const o=FDO.s.find(o=>nbare(o.n)===dnb(DK.R[+id.slice(1)][1])),w=o?o.w:'s';(gs[w]||(gs[w]=[])).push(id)});
+out=['s',...WID,'rec'].map(w=>gs[w]?grp(WID.includes(w)?'Si sbloccano in '+FWC[w][0]:FWC[w][0],FWC[w][1],WID.includes(w)?'#'+w:'',gs[w]):'').join('')}
+else if(DKT==='t'){const used=new Set();
+out=FDT.map(t=>{const l=[dkFind('tag',t[1],t[2]),dkFind('tag',t[3],t[4])].filter(x=>x&&ids.includes(x));l.forEach(x=>used.add(x));return grp('Squadra “'+t[0]+'”',(FWC[t[6]]||FWC.s)[1],'',l)}).join('');
+out+=grp('Altri mazzi Tag','#5c636e','',ids.filter(x=>!used.has(x)))}
+else out=`<p class="note">Erano avversari da scaricare con la Nintendo Wi-Fi Connection nel 2008. Il servizio è chiuso dal 2014: oggi non si possono più ottenere, ma le loro liste sono utili come idee per i tuoi mazzi.</p>`+grp('Fantasmi scaricabili','#7048e8','',ids);
+return out||'<p class="empty">Nessun mazzo trovato. Prova con il nome di un duellante, di un mazzo o di una carta.</p>'}
+function deckBox(){const c=k=>DK.R.filter((r,j)=>DKS[k](r)&&dkMatch('r'+j)).length;
+return `<div class="ff" role="group" aria-label="Quali duellanti">${[['w','Duel World'],['s','Single Duel'],['t','Tag Duel'],['g','Fantasmi']].map(([k,l])=>`<button type="button" data-dkt="${k}" aria-pressed="${DKT===k}">${l} · ${c(k)}</button>`).join('')}</div>${deckList()}`}
+const sdCard=(s,i)=>`<article class="sdc" style="--i:${i}"><button type="button" class="sdb" data-deck="s${i}">${pic(s[3]>=0?DC[s[3]][0]:s[0])}<span class="dkx"><b>${esc(s[0])}</b><small>${dsum(s[4])} carte · ${s[1]} DP</small>${s[3]>=0?`<small class="kc">Carta chiave: ${esc(DC[s[3]][0])}</small>`:''}</span></button>${chk('sd:'+norm(s[0]),"Ce l'ho")}</article>`;
+const SDHOW=`<div class="rules"><div class="rule"><span class="ring">1</span><span><b>Arriva al mondo Darkness</b> in Duel World</span></div><div class="rule"><span class="ring">2</span><span>Nel Colosseo di Grace <b>batti Amazoness Paladin</b> usando quello Structure Deck</span></div><div class="rule"><span class="ring">DP</span><span><b>Compralo nel negozio</b> per 2000 DP: ricevi le 40 carte e la ricetta</span></div><div class="rule"><span class="ring">${ICO.card}</span><span>Nel menu del mazzo <b>carichi la ricetta</b>: il gioco usa le carte che hai</span></div></div>`;
+function deckView(){prevC=null;const have=DK.S.filter(s=>DONE['sd:'+norm(s[0])]).length,ic=DK.I.find(x=>dty(x)!=='s'&&dty(x)!=='t');
+return `<section class="band" style="--wc:${DCOL};--on:#fff"><div class="wrap"><div class="wt"><div><h1>Mazzi e ricette</h1><p class="sub">Le carte di tutti i ${DK.R.length} mazzi dei duellanti, con la carta chiave di ognuno, e come avere le ricette dei 13 Structure Deck.</p></div><div class="prog"><b>${have} / ${DK.S.length}</b><span>ricette che hai</span></div></div>
+<div class="mbar"><div class="t"><i style="width:${(have/Math.max(1,DK.S.length)*100).toFixed(1)}%"></i></div></div></div></section>
+<div class="wrap" style="--wc:${DCOL};--on:#fff">
+<nav class="fnav" aria-label="Parti della sezione">${[['dk-rec','Ricette'],['dk-init','Mazzo iniziale'],['dk-all','Mazzi dei duellanti']].map(([id,l])=>`<a href="#mazzi" data-jump="${id}">${l}</a>`).join('')}</nav>
+<h2 id="dk-rec">Ricette: gli Structure Deck</h2><p class="sub" style="margin:0">Le ricette pronte del gioco sono i 13 Structure Deck. Si sbloccano tutti allo stesso modo:</p>
+${SDHOW}
+<p class="note">Anche i tuoi mazzi si possono salvare come ricette, e il gioco ricorda pure la carta chiave che scegli. I mazzi degli avversari invece non diventano ricette: qui sotto trovi le loro liste per ricostruirli a mano.</p>
+<div class="sdg">${DK.S.map(sdCard).join('')}</div>
+<h2 id="dk-init">Il mazzo iniziale</h2><p class="sub" style="margin:0">Il mazzo con cui cominci il gioco.</p>
+<div class="sdg"><article class="sdc"><button type="button" class="sdb" data-deck="i">${pic(ic?DC[dq(ic)[0]][0]:'')}<span class="dkx"><b>Mazzo iniziale</b><small>${dsum(DK.I)} carte</small></span></button></article></div>
+<h2 id="dk-all">Mazzi dei duellanti</h2><p class="sub" style="margin:0">Tocca un mazzo per vedere tutte le carte. La carta chiave è l'asso del mazzo: se la distruggi o la bandisci ottieni il bonus “Key Card”.</p>
+<div class="dks"><input id="dkq" type="search" placeholder="Cerca un mazzo, un duellante o una carta" value="${esc(DQ)}" autocomplete="off" aria-label="Cerca nei mazzi"></div>
+<div id="dk-box">${deckBox()}</div></div>`}
+const DGL=[['n','Mostri normali'],['e','Mostri con effetto'],['r','Mostri rituali'],['s','Magie'],['t','Trappole'],['f','Extra Deck (Fusione)']];
+const dkGrid=l=>`<div class="dkg">${l.map(x=>{const [j,q]=dq(x);return `<div class="dq">${tile(DC[j][0])}${q>1?`<b class="qx" aria-label="${q} copie">×${q}</b>`:''}</div>`}).join('')}</div>`;
+function openDeck(id){const d=dkGet(id);if(!d)return;cur=null;CURD=d.id;
+const main=d.cards.filter(x=>dty(x)!=='f'),ex=d.cards.filter(x=>dty(x)==='f'),n3=t=>dsum(main.filter(x=>t.includes(dty(x))));
+let kind,head='',info='',sw='',sw2='',how='';
+if(d.t==='r'){const n=chName(d.char);kind=DSEC[d.sec]||'';head=tile(n);info=`<p class="where">Mazzo di ${esc(bare(n))} · forza ${d.rating}</p>`;
+const sib=DKC[d.sec+'|'+dnb(d.char)]||[];if(sib.length>1)sw=`<div class="ff" role="group" aria-label="Mazzi di ${esc(bare(n))}">${sib.map(s=>`<button type="button" data-deck="${s}" aria-pressed="${s===id}">${esc(DK.R[+s.slice(1)][2])}</button>`).join('')}</div>`}
+else if(d.t==='s'){const w=WBY[d.world];kind='Structure Deck · ricetta';head=d.key>=0?tile(DC[d.key][0]):'';info=`<p class="where">${d.cost} DP nel negozio · lo usa Amazoness Paladin nel Colosseo</p>`;
+sw2=`<div class="pc"><h4>Gli altri Structure Deck</h4><div class="pin">${DK.S.map((s,j)=>'s'+j===id?'':`<button class="pl" type="button" data-deck="s${j}">${esc(s[0])}</button>`).join('')}</div></div>`;
+how=`<div class="pc"><h4>Come avere la ricetta</h4><ol class="hw"><li>Arriva al mondo ${w?`<a href="#${w.id}" data-close>${esc(w.n)}</a>`:'Darkness'} in Duel World.</li><li>Nel Colosseo di <a href="#grace" data-close>Grace</a> batti Amazoness Paladin usando questo Structure Deck.</li><li>Compralo nel negozio per ${d.cost} DP: ricevi le carte e la ricetta, che carichi dal menu del mazzo.</li></ol>${chk('sd:'+norm(d.name),"Ce l'ho")}</div>`}
+else{kind='Mazzo iniziale';info='<p class="where">Il mazzo con cui cominci il gioco</p>'}
+const counts=d.cards.length?`<p class="dkn"><b>${dsum(main)}</b> carte nel mazzo${ex.length?` · <b>${dsum(ex)}</b> nell'Extra Deck`:''}${d.side.length?` · <b>${dsum(d.side)}</b> nel Side Deck`:''}</p><div class="pin"><span class="chip">Mostri ${n3('ner')}</span><span class="chip">Magie ${n3('s')}</span><span class="chip">Trappole ${n3('t')}</span></div>`:'<p class="note">La lista di questo mazzo non è su Yugipedia.</p>';
+const key=d.key>=0?`<div class="pc"><h4>Carta chiave</h4><div class="kcb">${dkGrid([d.key])}<p class="hint">L'asso del mazzo. Se la distruggi o la bandisci (dalla mano o dal campo) ottieni il bonus “Key Card”.</p></div></div>`:'';
+const groups=DGL.map(([g,l])=>{const cs=d.cards.filter(x=>dty(x)===g);return cs.length?`<div class="pc"><h4>${l} · ${dsum(cs)}</h4>${dkGrid(cs)}</div>`:''}).join('')+(d.side.length?`<div class="pc"><h4>Side Deck · ${dsum(d.side)}</h4>${dkGrid(d.side)}</div>`:'');
+$('#sh').setAttribute('aria-label','Mazzo '+d.name);
+$('#sh').innerHTML=`<button class="ib x" type="button" data-close aria-label="Chiudi">${ICO.close}</button>
+<div class="shtop dkh">${head}<div><p class="kind">${esc(kind)}</p><h3>${esc(d.name)}</h3>${info}</div></div>${sw}${how}${counts}${key}${groups}${sw2}`;
+$('#sh').scrollTop=0;$('#sheet').hidden=false}
+function inDecks(k){const ids=CIN[k];if(!ids)return '';const sd=ids.filter(x=>x[0]!=='r'),op=ids.filter(x=>x[0]==='r');
+return `<div class="pc"><h4>Nei mazzi</h4>${sd.length?`<p class="hint">Ricette che la contengono</p><div class="pin">${sd.map(id=>`<button class="pl" type="button" data-deck="${id}">${esc(dkGet(id).name)}</button>`).join('')}</div>`:''}
+${op.length?`<p class="hint"${sd.length?' style="margin-top:10px"':''}>${op.length===1?'La usa 1 duellante':`La usano ${op.length} mazzi dei duellanti`}</p><div class="pin">${op.slice(0,30).map(id=>{const r=DK.R[+id.slice(1)];return `<button class="pl" type="button" data-deck="${id}">${esc(bare(chName(r[1])))}<span class="chip">${esc(r[2])}</span></button>`}).join('')}${op.length>30?`<span class="hint">e altri ${op.length-30}: cercali nella sezione Mazzi</span>`:''}</div>`:''}</div>`}
+const dkChip=r=>{if(!r._w||!r.w)return '';const ids=[...new Set(r.w.split('|').flatMap(n=>DKC[r._w+'|'+dnb(n)]||[]))];if(!ids.length)return '';
+return `<button type="button" class="chip dkc" data-deck="${ids[0]}">${ICO.card}${ids.length>1?ids.length+' mazzi':'Mazzo “'+esc(DK.R[+ids[0].slice(1)][2])+'”'}</button>`};
+const dkBtn=(n,deck,sec)=>{const id=dkFind(sec,n,deck);return id?`<button type="button" class="dkb" data-deck="${id}">${ICO.card}${esc(deck)}</button>`:`“${esc(deck)}”`};
+
 function searchView(q){const hit=s=>(s||'').toLowerCase().includes(q);let out='',i=0;
 W.forEach(w=>{const rs=w.rows.filter(r=>hit(r.w)||hit(r.g)||hit(r.d)||hit(r.n)||hit(r.a)||(r.sub||[]).some(s=>hit(s[0])||hit(s[1])));if(rs.length)out+=`<a class="wh" href="#${w.id}" style="--c:${w.c}"><i></i>${esc(w.n)}</a><div class="list">${rs.map(r=>step(r,i++,w)).join('')}</div>`});
 const ps=PK.filter(p=>hit(p[0])||hit(p[1]));
@@ -839,13 +957,15 @@ REW.forEach(x=>{const w=WBY[x.w];x.ev.forEach(e=>{if(hit(bare(e.p))||hit(e.a)||h
 if(rv)out+=`<h2>Carte vinte in Duel World</h2><div class="evs">${rv}</div>`;
 const as=AN.filter(a=>hit(a.p)||hit(a.s)||hit(a.t)||hit(a.tp));if(as.length)out+=`<h2>Anime</h2><div class="list">${as.map(a=>`<div class="ar" style="--i:${i++}">${tile(a.p)}<div><h3>${esc(bare(a.p))}</h3><dl>${a.s?`<div><dt>Single Duel</dt><dd>${esc(a.s)}</dd></div>`:''}${a.t?`<div><dt>Tag Duel</dt><dd>${a.tp?tile(a.tp):''}<span>${esc(a.t)}</span></dd></div>`:''}</dl></div></div>`).join('')}</div>`;
 const fo=FALL.filter(o=>hit(bare(o.n))||hit(o.deck)||o.t.some(n=>hit(bare(n))));if(fo.length)out+=`<h2>Duello libero</h2><div class="list">${fo.map(o=>oppRow(o,i++)).join('')}</div>`;
+const dm=[...DK.S.map((s,j)=>'s'+j).filter(id=>hit(DK.S[+id.slice(1)][0])),...DK.R.map((r,j)=>'r'+j).filter(id=>{const r=DK.R[+id.slice(1)];return !r[7]&&(hit(r[2])||hit(r[1]))})];
+if(dm.length)out+=`<h2>Mazzi</h2><div class="dkl">${dm.slice(0,40).map(id=>dkRow(id,i++)).join('')}</div>${dm.length>40?`<p class="hint">Altri ${dm.length-40}: scrivi un nome più preciso.</p>`:''}`;
 const lo=LOOK.filter(l=>lookOk(l)&&(hit(l[1])||hit(l[5])));if(lo.length)out+=`<h2>Duel Disk e vestiti</h2><div class="lkg">${lo.map(lookCard).join('')}</div>`;
 return `<div class="wrap"><h2>Risultati per “${esc(q)}”</h2>${out||'<p class="empty">Nessun risultato. Prova con una parte del nome, per esempio “Kaiba” o “Dragon”.</p>'}</div>`}
 
 function render(anim){const q=$('#q').value.trim().toLowerCase();let v=location.hash.slice(1);if(!VIEWS.includes(v))v=LASTW;
 const isW=WID.includes(v);document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===(isW?'mondi':v)));
 tabFit();const m=$('#app');m.classList.toggle('still',!anim);
-m.innerHTML=q.length>1?searchView(q):isW?worldView(v):v==='buste'?packsView():v==='carte'?cardsView():v==='free'?freeView():animeView();
+m.innerHTML=q.length>1?searchView(q):isW?worldView(v):v==='buste'?packsView():v==='carte'?cardsView():v==='free'?freeView():v==='mazzi'?deckView():animeView();
 $('#tabm').setAttribute('href','#'+LASTW);document.body.classList.toggle('nonames',!NAMES);reveal(anim)}
 function tabFit(){const t=$('.tabs'),on=t.querySelector('a.on');if(on){const a=on.getBoundingClientRect(),b=t.getBoundingClientRect();if(a.right>b.right-8||a.left<b.left)t.scrollLeft+=a.left-b.left-(b.width-a.width)/2}t.classList.toggle('end',t.scrollLeft+t.clientWidth>=t.scrollWidth-2)}
 $('.tabs').addEventListener('scroll',()=>$('.tabs').classList.toggle('end',$('.tabs').scrollLeft+$('.tabs').clientWidth>=$('.tabs').scrollWidth-2),{passive:true});
@@ -876,7 +996,7 @@ const b=await shrink(file,280);IMGL[k]=await toData(b);saveLocal()}
 function shineKey(k){document.querySelectorAll('.tile[data-k="'+CSS.escape(k)+'"]').forEach(t=>{t.classList.remove('shine');void t.offsetWidth;t.classList.add('shine')})}
 
 function packList(k){const list=PKC[k],note=PKNOTE[k];
-if(note)return `<div class="pc"><h4>Contenuto</h4><p class="hint">${esc(note[0])}</p>${note[1].length?`<ul class="mlist">${note[1].map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}</div>`;
+if(note)return `<div class="pc"><h4>Contenuto</h4><p class="hint">${esc(note[0])}</p>${note[1].length?(k==='p:structuredecks'?`<div class="pin">${note[1].map(n=>{const j=DK.S.findIndex(s=>norm(s[0])===norm(n));return j>=0?`<button class="pl" type="button" data-deck="s${j}">${esc(n)}</button>`:`<span class="pl">${esc(n)}</span>`}).join('')}</div>`:`<ul class="mlist">${note[1].map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`):''}</div>`;
 if(!list||!list.length)return '';
 const groups=['UR','SR','R','C',''].map(r=>[r,list.filter(c=>c[1]===r)]).filter(g=>g[1].length);
 return `<div class="pc"><h4>Contiene ${list.length} carte</h4>${groups.map(([r,cs])=>`<p class="rh"><span class="rb r-${r||'x'}">${RN[r]}</span> ${cs.length}</p><div class="pcg">${cs.map(c=>tile(c[0])).join('')}</div>`).join('')}</div>`}
@@ -889,11 +1009,11 @@ const q=ALIAS[e.n]||e.n;const url='https://yugipedia.com/index.php?search='+enco
 const fake=e.k==='p'?e.n:(e.k==='h'?'@':e.k==='n'?'!':'')+e.n;
 $('#sh').setAttribute('aria-label',e.n);
 $('#sh').innerHTML=`<button class="ib x" type="button" data-close aria-label="Chiudi">${ICO.close}</button>
-${back&&ENT[back]?`<button class="bk" type="button" data-p="${esc(back)}">← ${esc(ENT[back].n)}</button>`:''}
+${back&&back.startsWith('deck:')&&dkGet(back.slice(5))?`<button class="bk" type="button" data-deck="${esc(back.slice(5))}">← ${esc(dkGet(back.slice(5)).name)}</button>`:back&&ENT[back]?`<button class="bk" type="button" data-p="${esc(back)}">← ${esc(ENT[back].n)}</button>`:''}
 <div class="shtop">${tile(fake,e.k==='p')}<div><p class="kind">${KN[e.k]}</p><h3>${esc(e.n)}</h3>${e.w.length?`<p class="where">Compare in: ${e.w.map(w=>`<a href="#${w}" data-close>${esc(WHERE[w])}</a>`).join(', ')}</p>`:''}</div></div>
 <div class="acts"><label class="btn pri" for="f1">${ICO.up} ${src?'Cambia immagine':'Carica immagine'}</label><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${ICO.link} Cerca su Yugipedia</a>${own(k)?`<button class="btn del" type="button" id="rm">${BIN[k]||PIMG[k]?'Usa immagine della guida':'Rimuovi'}</button>`:''}</div>
 <p class="hint">${(BIN[k]||PIMG[k])&&!own(k)?'Immagine inclusa nella guida. Puoi sostituirla con una tua: resta salvata in questo browser.':src?'':"Su iPhone: apri Yugipedia, tieni premuto sull'immagine, scegli “Aggiungi a Foto”, poi torna qui e caricala dalla galleria."}</p>
-${e.k==='p'?packList(k):inPacks(k)}`;
+${e.k==='p'?packList(k):inPacks(k)+inDecks(k)}`;
 $('#sh').scrollTop=0;$('#sheet').hidden=false}
 function openHelp(){cur=null;const G=Object.keys(ENT).filter(k=>ENT[k].w.length),tot=G.length,have=G.filter(k=>imgSrc(k)).length,inc=G.filter(k=>BIN[k]).length,mine=Object.keys(ENT).filter(own).length;
 const st=mode==='cloud'?'Salvate nel tuo account: le vedi anche sugli altri dispositivi.':mode==='slow'?'Il salvataggio online non risponde ancora: per ora salvo nel browser.':'Salvate solo in questo browser su questo dispositivo.';
@@ -920,7 +1040,7 @@ const show=()=>{const el=document.getElementById(id);if(!el)return;el.classList.
 if(location.hash!=='#carte'||!document.getElementById(id)){pend=show;if(location.hash==='#carte')render(false),show(),pend=null;else location.hash='carte'}else show()}
 document.addEventListener('click',ev=>{const t=ev.target;
 if(t.closest('[data-close]')||t===$('#sheet')){closeSheet();return}
-const c=t.closest('.chk');if(c){const rk=c.dataset.r;if(DONE[rk])delete DONE[rk];else DONE[rk]=1;saveDone();const y=scrollY;render(false);scrollTo(0,y);document.querySelectorAll('.chk[data-r="'+CSS.escape(rk)+'"]').forEach(b=>b.classList.add('popa'));return}
+const c=t.closest('.chk');if(c){const rk=c.dataset.r;if(DONE[rk])delete DONE[rk];else DONE[rk]=1;saveDone();const y=scrollY;render(false);scrollTo(0,y);if(c.closest('.sh')&&CURD){const sy=$('#sh').scrollTop;openDeck(CURD);$('#sh').scrollTop=sy}document.querySelectorAll('.chk[data-r="'+CSS.escape(rk)+'"]').forEach(b=>b.classList.add('popa'));return}
 if(t.closest('#rm')&&cur){const k=cur,id=IMG[k];if(id){delete IMG[k];saveImgs();if(assets)assets.delete(id).catch(()=>{})}delete IMGL[k];saveLocal();refreshTiles();closeSheet();toast(BIN[k]||PIMG[k]?'Torna l\'immagine della guida':'Immagine rimossa');return}
 const vb=t.closest('.vb');if(vb&&!vb.disabled){const k=vb.dataset.vk,d=+vb.dataset.d,o=FALL.find(x=>x.k===k);if(!o)return;const b=V[k]||0,c0=cnt('s',5),t0=cnt('t',5),v=Math.max(0,Math.min(o.max,b+d));if(v)V[k]=v;else delete V[k];saveLocal();
 const y=scrollY;render(false);scrollTo(0,y);const row=document.getElementById('op-'+k.replace(':','-'));if(row){const out=row.querySelector('output');out.classList.add('bump');const bt=row.querySelector(`.vb[data-d="${d}"]`);(bt&&!bt.disabled?bt:row.querySelector('.vb:not(:disabled)')||out).focus({preventScroll:true})}
@@ -933,10 +1053,14 @@ const sx=t.closest('[data-sex]');if(sx){SEX=sx.dataset.sex;saveLocal();const y=s
 const fk=t.closest('[data-fk]');if(fk){FK=fk.dataset.fk;if(FK==='t'&&FF==='10')FF='all';const y=scrollY;render(false);scrollTo(0,y);return}
 const ff=t.closest('[data-ff]');if(ff){FF=ff.dataset.ff;const y=scrollY;render(false);scrollTo(0,y);return}
 const jp=t.closest('[data-jump]');if(jp){ev.preventDefault();const el=document.getElementById(jp.dataset.jump);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});return}
+const dkt=t.closest('[data-dkt]');if(dkt){DKT=dkt.dataset.dkt;const b=$('#dk-box');if(b)b.innerHTML=deckBox();return}
+const dkk=t.closest('[data-deck]');if(dkk){openDeck(dkk.dataset.deck);return}
+const dkc=t.closest('.dkg .tile');if(dkc){openTile(dkc.dataset.k,CURD?'deck:'+CURD:null);return}
 const go=t.closest('[data-go]');if(go){goTo(go.dataset.go);return}
 const pl=t.closest('[data-p]');if(pl&&t.closest('.sh')){openTile(pl.dataset.p);return}
 const inner=t.closest('.pcg .tile');if(inner){const from=cur;openTile(inner.dataset.k,ENT[from]&&ENT[from].k==='p'?from:null);return}
 const tl=t.closest('.tile');if(tl&&!tl.closest('.sh')){const k=tl.dataset.k;if(k[0]==='p'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){tl.classList.remove('tear');void tl.offsetWidth;tl.classList.add('tear');setTimeout(()=>{tl.classList.remove('tear');openTile(k)},360)}else openTile(k)}});
+let tdq;document.addEventListener('input',ev=>{if(ev.target.id!=='dkq')return;DQ=ev.target.value.trim().toLowerCase();clearTimeout(tdq);tdq=setTimeout(()=>{const b=$('#dk-box');if(b)b.innerHTML=deckBox()},150)});
 document.addEventListener('change',ev=>{if(ev.target.id==='nm'){NAMES=ev.target.checked;saveLocal();document.body.classList.toggle('nonames',!NAMES)}});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 $('#f1').addEventListener('change',async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f||!cur)return;const k=cur;closeSheet();toast('Carico l\'immagine…');
