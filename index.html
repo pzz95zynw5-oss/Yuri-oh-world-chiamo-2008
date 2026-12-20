@@ -65,7 +65,7 @@ const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){ret
 const wcDone=Object.keys(read('wc08').D||{}).length;
 const dqDone=Object.keys(read('dq4').D||{}).length,dqTot=(window.DQ4?DQ4.chapters:[]).reduce((n,c)=>n+c.steps.length,0);
 const G=[
-{href:'wc2008/',cls:'wc',art:'<b>WC 2008</b><span>YU-GI-OH! WORLD CHAMPIONSHIP</span>',t:"Yu-Gi-Oh! World Championship 2008",d:'Mondi di Duel World, buste con tutte le carte, carte vinte agli eventi e personaggi da sbloccare.',pr:wcDone?`${wcDone} segnati come fatti`:'Non ancora iniziata',p:0,c:'#2f9e44'},
+{href:'wc2008/',cls:'wc',art:'<b>WC 2008</b><span>YU-GI-OH! WORLD CHAMPIONSHIP</span>',t:"Yu-Gi-Oh! World Championship 2008",d:'Mondi di Duel World, buste con tutte le carte, carte vinte agli eventi, premi del Free Duel e personaggi da sbloccare.',pr:wcDone?`${wcDone} segnati come fatti`:'Non ancora iniziata',p:0,c:'#2f9e44'},
 {href:'dq4/',cls:'dq',art:'<span class="cur">▶</span><div class="win"><b>DRAGON QUEST IV</b><small>CHAPTERS OF THE CHOSEN</small></div>',t:'Dragon Quest IV: Chapters of the Chosen',d:'Prologo e 6 capitoli passo per passo, boss, tesori, chi fa cosa nella squadra e consigli.',pr:dqTot?`${dqDone} passi su ${dqTot}`:'',p:dqTot?dqDone/dqTot*100:0,c:'#ffd84a'}];
 document.getElementById('shelf').innerHTML=G.map((g,i)=>`<a class="cv" href="${g.href}" style="--i:${i}"><div class="art ${g.cls}">${g.art}</div><div class="body"><h2>${g.t}</h2><p>${g.d}</p><div class="pr" style="--c:${g.c}"><span>${g.pr}</span>${g.p?`<i style="--p:${g.p}%"></i>`:''}</div></div></a>`).join('');
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});

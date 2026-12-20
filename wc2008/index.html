@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Guida WC 2008</title>
-<meta name="description" content="Guida a Yu-Gi-Oh! World Championship 2008: mondi, buste, carte e personaggi da sbloccare.">
+<meta name="description" content="Guida a Yu-Gi-Oh! World Championship 2008: mondi, buste, carte, premi del Free Duel e personaggi da sbloccare.">
 <meta name="theme-color" content="#16181d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -34,8 +34,10 @@ button,input,label.btn{font:inherit;color:inherit}
 .top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:6px;padding-block:6px}
 .brand{font:800 19px/1 Cinzel,serif;margin-right:10px;white-space:nowrap}
-.tabs{display:flex;gap:2px;flex:1}
-.tabs a{flex:0 1 auto;display:grid;place-items:center;min-height:44px;padding:0 12px;border-radius:12px;text-decoration:none;font-weight:600;font-size:16px}
+.tabs{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.tabs::-webkit-scrollbar{display:none}
+.tabs:not(.end){-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent)}
+.tabs a{flex:none;white-space:nowrap;display:grid;place-items:center;min-height:44px;padding:0 12px;border-radius:12px;text-decoration:none;font-weight:600;font-size:16px}
 .tabs a.on{background:var(--ink);color:var(--bg)}
 .ib{width:44px;height:44px;flex:none;display:grid;place-items:center;border:1px solid var(--line);background:var(--pan);border-radius:12px;cursor:pointer}
 .ib svg{width:21px;height:21px}
@@ -257,8 +259,81 @@ th{font-size:14px;color:var(--mut)}
 .vh{position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0}
 .foot{color:var(--mut);font-size:14px;padding-block:30px 40px}
 .empty{color:var(--mut);margin-top:20px}
+/* Duello libero */
+.nx{margin:8px 0 0;font-size:15px}
+.sx{display:inline-flex;align-items:center;gap:4px;margin-top:16px;padding:4px 4px 4px 14px;border-radius:999px;background:color-mix(in srgb,#000 22%,transparent)}
+.sx span{font-size:14px;font-weight:600;margin-right:6px}
+.sx button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:transparent;color:var(--on);font-weight:700;font-size:15px;cursor:pointer}
+.sx button[aria-pressed=true]{background:var(--on);color:var(--wc)}
+.fnav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.fnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:color-mix(in srgb,var(--wc) 14%,var(--pan));border:1.5px solid color-mix(in srgb,var(--wc) 30%,var(--line));font-weight:700;font-size:15px;text-decoration:none}
+.sx button:focus-visible,.fnav a:focus-visible,.vb:focus-visible,.seg button:focus-visible,.ff button:focus-visible{outline:3px solid #4c6ef5;outline-offset:2px}
+.mh{font-size:21px;margin:26px 0 12px}
+.trk2{position:relative;display:grid;gap:12px}
+.trk2::before{content:"";position:absolute;left:25px;top:28px;bottom:28px;width:4px;border-radius:4px;background:var(--line)}
+.mrow{position:relative;display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:start;animation:deal .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(min(var(--i),10) * 45ms)}
+.mn{position:relative;width:54px;height:54px;margin-top:6px;border-radius:50%;display:grid;place-items:center;background:var(--pan);border:3px solid var(--line);color:var(--ink)}
+.mn b{font:800 19px/1 Cinzel,serif}
+.mn.sm b{font-size:14px;font-family:Barlow,sans-serif}
+.mrow.hit .mn{background:var(--wc);border-color:var(--wc);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--wc) 25%,transparent)}
+.mb{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:12px;display:grid;gap:10px}
+.mrow.hit .mb{border-color:color-mix(in srgb,var(--wc) 45%,var(--line))}
+.ml{margin:0;font-size:15px;line-height:1.35;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.mb .hint{margin:0;font-size:14px}
+.frs{display:flex;flex-wrap:wrap;gap:14px 12px;align-items:flex-start}
+.fr{display:grid;justify-items:center;gap:6px;max-width:150px}
+.fr .tile{--tw:72px}
+.fr .chk{margin:0;min-height:40px;padding:0 12px;font-size:14px}
+.fc{font-size:13px;line-height:1.2;text-align:center;font-weight:600}
+.duo{display:flex;gap:4px;align-items:flex-start}
+.duo .tile{--tw:54px}
+.duo .cap{font-size:11px;-webkit-hyphens:auto;hyphens:auto}
+.lp{width:136px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#7d1212}
+.lp img,.lk2 .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.noimg{height:100%;display:grid;place-content:center;justify-items:center;gap:6px;padding:8px;color:#fff;font-size:13px;line-height:1.2;text-align:center}
+.noimg svg{width:24px;height:24px;opacity:.8}
+.chip.ok{background:#d3f9d8;color:#1b5e20}
+.chip.dd{background:#fff3bf;color:#5c4400}
+.lkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;margin-top:14px}
+.lk2{background:var(--pan);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;animation:deal .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(min(var(--i),12) * 35ms)}
+.lk2 .pic{position:relative;aspect-ratio:4/3;background:#7d1212}
+.lk2.done .pic::after{content:"";position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:#2b8a3e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 10 17l9-10'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.lk2 .lb{padding:12px 14px 14px;display:grid;gap:6px;align-content:start}
+.lk2 h3{font-size:19px}
+.lk2 p{margin:0;font-size:15px;line-height:1.35}
+.lk2 .vt{font-size:14px;color:var(--mut)}
+.lk2 .chk{margin:4px 0 0;justify-self:start}
+.src{justify-self:start;font-size:12px;font-weight:700;color:#fff;background:var(--sc);border-radius:999px;padding:3px 10px}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--soft);margin-top:14px}
+.seg button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:transparent;font-weight:700;font-size:15px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pan);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.ff{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.ff button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--pan);font-weight:600;font-size:14px;cursor:pointer}
+.ff button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+p.wh{margin:26px 0 4px}
+.op{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--pan);border:1px solid var(--line);border-left:5px solid var(--wc);border-radius:16px;padding:12px;animation:deal .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(min(var(--i),12) * 30ms);scroll-margin-top:84px}
+.op .one .tile{--tw:62px}
+.op .duo .tile{--tw:46px}
+.op h3{font-size:18px;margin:0 0 2px}
+.op .dk{margin:0;font-size:14px;color:var(--mut)}
+.op .how{margin:6px 0 0;font-size:14px;line-height:1.35}
+.vc{display:flex;align-items:center;gap:8px;margin-top:10px}
+.vb{width:44px;height:44px;flex:none;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);font:700 24px/1 Barlow,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .15s}
+.vb:active{transform:scale(.92)}
+.vb:disabled{opacity:.35;cursor:default}
+.pips{display:flex;gap:3px;flex:1;max-width:190px}
+.pips i{flex:1;height:12px;border-radius:3px;background:var(--line)}
+.pips i.on{background:var(--wc)}
+.pips i:nth-child(5){margin-right:5px}
+.vc output{font-weight:700;font-size:14px;white-space:nowrap;min-width:4.4em;text-align:center}
+.vc output.bump{animation:chk .4s ease}
+.obs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.op.g5{border-color:color-mix(in srgb,var(--wc) 45%,var(--line))}
+.still .mrow,.still .lk2,.still .op{animation:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip.ok{background:#1f3d27;color:#b2f2bb}:root:not([data-theme=light]) .chip.dd{background:#3d3418;color:#ffe066}}
+:root[data-theme=dark] .chip.ok{background:#1f3d27;color:#b2f2bb}:root[data-theme=dark] .chip.dd{background:#3d3418;color:#ffe066}
 @media(min-width:760px){.nt{--tw:82px}.tile{--tw:82px}.t-h{--tw:74px}.ring{width:46px;height:46px}}
-@media(max-width:600px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.rule{flex-direction:column;align-items:flex-start;gap:6px}.brand{display:none}.tabs a{padding:0 9px;font-size:15px}.prog{text-align:left}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+@media(max-width:600px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.rule{flex-direction:column;align-items:flex-start;gap:6px}.brand{display:none}.tabs a{padding:0 8px;font-size:15px}.lkg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lk2 .lb{padding:10px 10px 12px}.lk2 h3{font-size:16px}.lk2 p{font-size:14px}.lk2 .chk{min-height:40px;padding:0 12px;font-size:14px}.lk2 .src{font-size:11px;padding:2px 8px}.prog{text-align:left}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -272,6 +347,7 @@ th{font-size:14px;color:var(--mut)}
         <a href="#buste" data-v="buste">Buste</a>
         <a href="#carte" data-v="carte">Carte</a>
         <a href="#anime" data-v="anime">Anime</a>
+        <a href="#free" data-v="free">Free Duel</a>
       </nav>
       <button class="ib" id="sbtn" type="button" aria-label="Cerca" aria-expanded="false"></button>
       <button class="ib" id="ibtn" type="button" aria-label="Le tue immagini"></button>
@@ -280,7 +356,7 @@ th{font-size:14px;color:var(--mut)}
   </div>
 </header>
 <main id="app"></main>
-<div class="wrap foot">Dati dalla guida del progetto (Yugipedia, guida di Paradisio, cheatcc, RetroAchievements). Nomi in inglese come nelle guide: nella versione italiana alcuni possono essere tradotti. Immagini delle carte da YGOPRODeck, di buste e personaggi da Yugipedia. Guida amatoriale non ufficiale: Yu-Gi-Oh! e le sue immagini appartengono a Konami e Kazuki Takahashi.</div>
+<div class="wrap foot">Dati dalla guida del progetto (Yugipedia, guida di Paradisio, cheatcc, RetroAchievements). Nomi in inglese come nelle guide: nella versione italiana alcuni possono essere tradotti. Immagini delle carte da YGOPRODeck; di buste, personaggi, Duel Disk e vestiti da Yugipedia. Guida amatoriale non ufficiale: Yu-Gi-Oh! e le sue immagini appartengono a Konami e Kazuki Takahashi.</div>
 <div class="sheet" id="sheet" hidden><div class="sh" id="sh" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="f1" class="vh" accept="image/*" tabindex="-1" aria-hidden="true">
@@ -361,13 +437,13 @@ const W=[
 {id:'darkness',n:'Darkness',c:'#6741d9',on:'#fff',tag:'solo Tag Duel',z:'Castello, cielo e la porta di Renge.',intro:'Qui è tutto Tag Duel. Qualsiasi avversario CPU battuto 10 volte in totale diventa disponibile come partner Tag.',rows:[
 {w:'Neo-Spacian Dark Panther',x:'×1',d:'Duello Tag di prova (vale anche se perdi)',n:'Modalità Tag Duel; diventa il tuo primo partner',t:'Modalità + partner'},
 {w:'Mythical Beast Cerberus|Darkblaze Dragon',d:'5 vittorie',g:'Different Dimension Dragon|Decoy Dragon',n:'squadra “Dragon Drive”',t:'Squadra Tag (2 mazzi)'},
-{w:'Goe Goe the Gallant Ninja|Lady Ninja Yae',d:'5 vittorie',g:'Ben Kei|Mataza the Zapper',n:'Ben Kei forse è Armed Ninja: nome incerto',f:1,t:'Squadra Tag (2 mazzi)'},
-{w:"Vanity's Ruler|Vanity's Fiend",d:'5 vittorie',g:'Sasuke Samurai|Sasuke Samurai #2',f:1,t:'Squadra Tag (2 mazzi)'},
+{w:'Goe Goe the Gallant Ninja|Lady Ninja Yae',d:'5 vittorie',g:'Sasuke Samurai|Sasuke Samurai #2',n:'squadra “Swordfight Decider”',t:'Squadra Tag (2 mazzi)'},
+{w:"Vanity's Ruler|Vanity's Fiend",d:'5 vittorie',g:'Machine King|Perfect Machine King',n:'squadra “Ruler of Machines”',t:'Squadra Tag (2 mazzi)'},
 {w:'Renge, Gatekeeper of Dark World',x:'card',d:'Squadre di Dark World: scommetti una carta “Dark World”; ogni vittoria te ne dà una',g:'Brron, Mad King of Dark World|Reign-Beaux, Overlord of Dark World',t:'Squadra Tag + carte Dark World'},
 {w:'Gogiga Gagagigo|Mobius the Frost Monarch|Vampire Lord|Vampire Lady',a:'Castello',x:'duel',d:'Compare dopo aver ribattuto le squadre “lavate nel cervello”: batti Gogiga + Mobius, poi Vampire Lord + Vampire Lady',g:'Vampire Lord|Vampire Lady',t:'Squadra Tag (2 mazzi)'},
-{w:'Alien Hypno|Lich Lord, King of the Underworld',a:'Cielo',d:'5 vittorie',g:'Alien Psychic|Alien Mars',t:'Squadra Tag (2 mazzi)'},
-{w:'Harpie Queen|Harpie Girl',a:'Cielo',d:'5 vittorie',g:'Harpie Lady 1|Harpie Lady 2',t:'Squadra Tag (2 mazzi)'},
-{w:'Satellite Cannon|Metal Shooter',a:'Cielo',d:'5 vittorie',g:'Adhesive Explosive|Blast Sphere',f:1,t:'Squadra Tag (2 mazzi)'},
+{w:'Alien Hypno|Lich Lord, King of the Underworld',a:'Cielo',d:'5 vittorie',g:'Alien Psychic|Alien Mars',n:'squadra “Counter Culture”',t:'Squadra Tag (2 mazzi)'},
+{w:'Harpie Queen|Harpie Girl',a:'Cielo',d:'5 vittorie',g:'Harpie Lady 1|Harpie Lady 2',n:'squadra “Air Shredder Fang”',t:'Squadra Tag (2 mazzi)'},
+{w:'Satellite Cannon|Metal Shooter',a:'Cielo',d:'5 vittorie',g:'Adhesive Explosive|Blast Sphere',n:'squadra “Startled Mad”',t:'Squadra Tag (2 mazzi)'},
 {w:'Alien Infiltrator|Alien Shocktrooper',x:'duel',d:'Dopo una vittoria su ogni squadra del cielo: duello gestito interamente dalla CPU, può servire più di un tentativo',g:'Alien Infiltrator|Alien Shocktrooper',n:'si apre la porta',t:'Squadra Tag (2 mazzi) + accesso'},
 {w:'!Dark World Guardian - Gigori|!Underworld Guardian - Moley',gt:1,x:'3/5',d:'5 combinazioni di mazzi: 3 per passare, tutte e 5 per Aster',g:'@Aster Phoenix',t:'Avversario + accesso'},
 {w:'Vennominaga the Deity of Poisonous Snakes',m:1,d:"Dopo 5 vittorie su ogni squadra: vinci con l'effetto di Vennominaga",g:'@Professor Thelonious Viper'}]},
@@ -416,7 +492,7 @@ const PK=[
 ['Mother Earth','Avanzando nel mondo','w','chaos'],['Structure Decks','Avanzando nel mondo','w','chaos'],['Magma Eruption','Avanzando nel mondo','w','chaos'],['Chaos of Nothing','Neo Space (sopra): tutti gli spiriti × 5','w','chaos'],['Bearer of Demise','Zona sotto: tutti gli spiriti × 5','w','chaos'],
 ['Menacing Ruler','Torneo livello 1 vinto 5 volte','r'],['World in Between','Torneo livello 2 vinto 5 volte','r'],['Light from Clouds','Torneo livello 3 vinto 5 volte','r'],
 ['All at Random','Sblocca tutte le altre buste e arriva al 95% della collezione','z']];
-const PG=[['s',"Disponibili dall'inizio",''],['f','Free Duel in WC','Batti avversari diversi 5 volte ciascuno: il numero sotto è quanti ne servono.'],['t','Duelli giocati in totale',''],['w','Duel World','Si sbloccano giocando la storia, mondo per mondo.'],['r','Tornei',''],['z','La busta finale','']];
+const PG=[['s',"Disponibili dall'inizio",''],['f','Free Duel in WC','Batti avversari diversi 5 volte ciascuno: il numero sotto è quanti ne servono. Puoi contarli nella sezione Free Duel.'],['t','Duelli giocati in totale',''],['w','Duel World','Si sbloccano giocando la storia, mondo per mondo.'],['r','Tornei',''],['z','La busta finale','']];
 
 // Carte vinte in Duel World. "id" = elenco di carte in img/rewards.js (da Yugipedia).
 // ev = eventi speciali {id|g, p: chi (tile), a: dove, x: costo/condizione, d: come}; sp = spiriti [nome, dove]
@@ -465,18 +541,120 @@ const AN=[
 {p:'@Chazz Princeton',s:'Monumento VWXYZ (mondo 3)',tp:'@Alexis Rhodes',t:'100 Tag Duel'},
 {p:'@Alexis Rhodes',s:'Guardiano Savan (mondo 2)',tp:'@Chazz Princeton',t:'100 Tag Duel'},
 {p:'@Jasmine',tp:'@Mindy',t:'Squadra “Far Out Duo”: 50 Tag Duel'},
-{p:'@Yubel',s:'Monumento di Armityle (mondo 6, vedi nota)',tp:'@Marcel Bonaparte',t:'Possedere 10.000 DP (cheatcc)'},
-{p:'@Dark Zane',s:'Sky Guardian - Sefolile (mondo 5)',tp:'@Chancellor Sheppard',t:'Un mostro a 20.000 ATK in un duello (cheatcc); una lista fan dice invece 15 tornei vinti'},
-{p:'@Bastion Misawa',s:'Amazoness Paladin (mondo 1)',tp:'@Tania',tc:'Water Dragon',t:'Evoca Water Dragon (cheatcc); la lista fan dice 9 tornei vinti'},
+{p:'@Yubel',s:'Monumento di Armityle (mondo 6, vedi nota)',tp:'@Marcel Bonaparte',t:'Arriva ad avere 10.000 DP'},
+{p:'@Dark Zane',s:'Sky Guardian - Sefolile (mondo 5)',tp:'@Chancellor Sheppard',t:'Controlla un mostro con almeno 20.000 ATK'},
+{p:'@Bastion Misawa',s:'Amazoness Paladin (mondo 1)',tp:'@Tania',tc:'Water Dragon',t:'Evoca “Water Dragon” con un’Evocazione Speciale'},
 {p:'Demise, King of Armageddon',s:'Batti 55 avversari Single diversi, 5 volte ciascuno'},
-{p:'Gladiator Beast Heraklinos',s:'Sblocco da record: condizione non documentata nelle fonti trovate'}];
+{p:'Gladiator Beast Heraklinos',s:'Batti 60 avversari Single diversi, 5 volte ciascuno'}];
 const TT=[
 {w:'Lava Golem|Gorz the Emissary of Darkness',x:'×5',d:'Batti 20 squadre Tag diverse 5 volte ciascuna',n:'squadra “Battle Lover”',t:'Squadra Tag (2 mazzi)'},
 {w:'Machine King|Perfect Machine King',x:'×5',d:'Batti 5 volte la squadra “Law of Light”',n:'squadra “Ruler of Machines”',t:'Squadra Tag (2 mazzi)'},
-{w:'Submarineroid|Fenrir',x:'×5',d:'Batti 10 squadre Tag CPU 5 volte',f:1,t:'Squadra Tag (2 mazzi)'}];
-const DD=[['Standard Disk','Batti Yugi 10 volte'],['Black Disk','Batti Joey 10 volte'],['Kaibaman Disk','Batti Seto Kaiba 10 volte'],['Vampire Disk','Sblocca tutti gli avversari del Single Duel'],['Alien Disk','Sblocca tutti gli avversari del Tag Duel'],['Yubel Disk','Supera il monumento di Armityle'],['Amazoness Disk','Vinci tutte le sfide Structure Deck al Colosseo'],["Axel's Disk",'Completa Civilization (porta di Ferrario)'],['Adrian Gecko Disk','Supera il monumento di Exodius']];
+{w:'Submarineroid|Fenrir',x:'×5',d:'Batti 10 squadre Tag diverse 5 volte ciascuna',n:'squadra “Oasis Sanctuary”',t:'Squadra Tag (2 mazzi)'}];
 const MS=[[80,'View mode e lista carte delle buste','u'],[85,'Acconciatura 13','d'],[90,'Recipe mode','u'],[95,'All at Random','d end']];
 const ALIAS={'Dark Zane':'Zane Truesdale','Professor Thelonious Viper':'Thelonious Viper'};
+// ---- Duello libero (Free Duel, modalità World Championship). Fonte: Yugipedia, pagine "World Championship Duelists (WC08-VG)",
+// "Duelists (WC08-VG)" e le pagine di ogni Duel Disk e vestito. Come si sblocca un avversario Single lo prendo dai mondi (W) o da AN.
+// FDS = avversari del Single Duel: [nome, mazzo, forza (Rating)]
+const FDS=[
+["Stray Lambs","Like Two Heads?",600],["Jerry Beans Man","D.D. Homerun",600],["Winged Kuriboh","Hello, Hero!",600],["Reaper on the Nightmare","Perishing Darkfest",600],["The Unhappy Maiden","Stop Fighting!",1200],
+["Elemental Mistress Doriado","Beautiful Tactics",1500],["St. Joan","Heavenly Blessing",1350],["Spirit of the Pharaoh","A Pharaoh's Spirit",1050],["Hino-Kagu-Tsuchi","Burning Warning",1050],["Otohime","Otohime World",900],
+["Destiny HERO - Disk Commander","Earthbound Justice",1800],["Dark Scorpion - Meanae the Thorn","You Ready?",1050],["King of the Skull Servants","Rotten Spirits",600],["Watapon","Cute but Powerful",1350],
+["Petit Dragon","Everyday Deck",1650],["Curse of Vampire","The Curse",750],["Kaiser Sea Horse","Natural Power",750],["Gravekeeper's Chief","Gravekeeper's Deck",1050],["Aquarian Alessa","Dripping Water",900],
+["Il Blud","Zombie Crazy",1200],["Dark Magician Girl","Magic School",600],["Elemental HERO Lady Heat","Enchanting Rhythm",750],["Marie the Fallen One","Magical Temptation",1500],["Chrysalis Dolphin","Contact Impact",900],
+["Manju of the Ten Thousand Hands","Choose an Action",1650],["Airknight Parshath","Flying Knight",1500],["Gear Golem the Moving Fortress","Second Gear",1200],["Silpheed","One-Step Wind",750],["Woodborg Inpachi","Express Your Love",1350],
+["Ojama Yellow","Yellow Mischief",1350],["Luster Dragon #2","Dragonic Attack",1200],["Gemini Elf","Get-a-long Sister",1650],["Molten Zombie","Fan the Flames",1050],["Sand Moth","My Kingdom",900],["White Magician Pikeru","Duelist Idol",750],
+["Water Dragon","Undersea Shadows",750],["Neo Space Pathfinder","Elemental Power",1800],["Volcanic Doomfire","Volcanic Eruption",1200],["Cloudian - Poison Cloud","Freedom for All",1500],["Voltanis the Adjudicator","Arial Judgment",1650],
+["Light Effigy","Flickering Flash",1500],["Blowback Dragon","Gambling Addiction",1350],["Kozaky","Goodbye Kozaky",1350],["Great Shogun Shien","A Samurai's Life",1200],["Sabersaurus","Cretaceous Deck",900],
+["D.D. Warrior Lady","Fear of D.D.",900],["Sacred Phoenix of Nephthys","Eternal Phoenix",1650],["Injection Fairy Lily","Maiden Honor",1500],["Vortex Kong","Power of Instinct",1050],["Evil HERO Infernal Gainer","A Dark Goodbye",1800],
+["Ancient Gear Gadjiltron Dragon","Ancient Mythology",1800],["Cyberdark Dragon","Armed Dragons",1650],["Demise, King of Armageddon","Demise Ritual",1800],["Gladiator Beast Heraklinos","Fighting Beast",1800],
+["@Jaden Yuki","Dark Heroes",1250],["@Chazz Princeton","Deep Down Grit",1250],["@Alexis Rhodes","Fancy Tomorrow",1250],["@Bastion Misawa","Air Pressure",1250],["@Atticus Rhodes","Heaven Above",1250],["@Syrus Truesdale","Roid Counterattack",1250],
+["@Tyranno Hassleberry","Dino Evolution",1250],["@Aster Phoenix","Destiny Beatdown",1250],["@Dark Zane","Underworld Deck",1250],["@Jesse Anderson","Eternal Crystal",1250],["@Axel Brodie","Lava Explosion",1250],
+["@Adrian Gecko","Cover the Sun",1250],["@Marcel Bonaparte","Lost Parts",1250],["@Professor Thelonious Viper","Parasite of Light",1250],["@Yubel","Light and Dark",1250],["@Yami Yugi","1,000 Yr. Memories",1250],
+["@Seto Kaiba","Ruinous Beast",1250],["@Joey Wheeler","Display of Courage",1250],["@Maximillion Pegasus","Future Vision",1250],["@Yami Marik","Something Hidden",1250],["@Yami Bakura","Forbidden Word",1250],
+["@Mai Valentine","Bold Heroine",1250],["@Bandit Keith","Everlasting Battery",1250],["@Ishizu Ishtar","The Keepers",1250]];
+// FDT = squadre del Tag Duel: [squadra, membro 1, mazzo 1, membro 2, mazzo 2, forza, dove si sblocca, come]
+const FDT=[
+['Dangerous Pair','Marshmallon','Countdown Deck','Spirit Reaper','Unstoppable Clock',800,'s',"Disponibile dall'inizio"],
+['Invasion of Flames','Mataza the Zapper','Inheritor of Justice','Armed Samurai - Ben Kei','Start to Collapse',1600,'s',"Disponibile dall'inizio"],
+['Barbaric Pride','Amazoness Tiger','Rough and Ready','Amazoness Chain Master','Call of Nature',800,'s',"Disponibile dall'inizio"],
+['Water Splash','Mobius the Frost Monarch','Duel Under Water','Gogiga Gagagigo','Is That a Fish?',1000,'darkness','Battili una volta al castello di Darkness'],
+['Ladies and Gents','Vampire Lord','Vampire Feast','Vampire Lady','Vampire Night',1000,'darkness','Battili una volta al castello di Darkness'],
+['Air Shredder Fang','Harpie Lady 2','Alluring Hunter','Harpie Lady 1','Winged Arrival',1000,'darkness','Batti 5 volte Harpie Queen + Harpie Girl (squadra “Tornado Clan”) nel cielo'],
+['Startled Mad','Blast Sphere','Scared by Magic','Adhesive Explosive','Afraid of the Dark',1200,'darkness','Batti 5 volte Satellite Cannon + Metal Shooter (squadra “Technology Master”) nel cielo'],
+['A-Type Gene','Alien Shocktrooper','Unknown Intellect','Alien Infiltrator','Unidentified Space',1200,'darkness','Battili una volta dopo le squadre del cielo'],
+['Counter Culture','Alien Mars','Breakdown Attack','Alien Psychic','Abduction A',1200,'darkness','Batti 5 volte Alien Hypno + Lich Lord (squadra “First Contact”) nel cielo'],
+['Dragon Drive','Different Dimension Dragon','Solid Power','Decoy Dragon','Lock Down',1400,'darkness','Batti 5 volte Mythical Beast Cerberus + Darkblaze Dragon (squadra “Breaking Through!”)'],
+['Ruler of Machines','Perfect Machine King','New-Technology','Machine King','Duel Machines',1400,'darkness','Batti 5 volte Vanity’s Ruler + Vanity’s Fiend (squadra “Law of Light”)'],
+['Swordfight Decider','Sasuke Samurai #2','Intense Battler','Sasuke Samurai','Swooping Sword',1400,'darkness','Batti 5 volte Goe Goe + Lady Ninja Yae (squadra “Duel and Travel”)'],
+['Graveyard Revival','Brron, Mad King of Dark World','Sleepless Mind','Reign-Beaux, Overlord of Dark World','Unneeded Grave',1600,'darkness','Battili una volta alla porta di Renge'],
+['Oasis Sanctuary','Submarineroid','Dueling Source','Fenrir','Out of the Swamp!',1600,'rec','Batti 10 squadre Tag diverse 5 volte ciascuna'],
+['Battle Lover','Gorz the Emissary of Darkness','G-G-G-Gorz!','Lava Golem','Black Smoke',800,'rec','Batti 20 squadre Tag diverse 5 volte ciascuna'],
+['I Can See Spirits!','@Jesse Anderson','Whispering Gems','@Jaden Yuki','Spiritual Guidance',1250,'rec','Gioca 150 Tag Duel'],
+['D.D. Invitation','@Yubel','D.D. Attendant','@Marcel Bonaparte','D.D. Series',1250,'rec','Arriva ad avere 10.000 DP'],
+['Black and White','@Chazz Princeton','Black Artifice','@Alexis Rhodes','White Counselor',1250,'rec','Gioca 100 Tag Duel'],
+['Cyber Style','@Dark Zane','Zane Truesdale','@Chancellor Sheppard','Master Sheppard',1250,'rec','Controlla un mostro con almeno 20.000 ATK'],
+['Far Out Duo','@Jasmine','Feeling Good!','@Mindy','Looking Good!',1250,'rec','Gioca 50 Tag Duel'],
+['Amazoness Method','@Tania','Amazoness Code','@Bastion Misawa','Equation of Love',1250,'rec','Evoca “Water Dragon” con un’Evocazione Speciale'],
+['Yu-Jyo','@Joey Wheeler','Ideal Partner','@Yugi Muto','Give You Courage',1250,'rec','Risolvi “Yu-Jo Friendship” con la stretta di mano accettata'],
+['Dueling Legends','@Seto Kaiba','Noble Soul','@Yami Yugi','Ties That Bind',1250,'rec','Gioca 200 Tag Duel'],
+['Mad Moment','@Yami Bakura','Unlit Banquet','@Yami Marik','Black Hole Force',1250,'rec','Vinci un duello con l’effetto di “Destiny Board”']];
+// LOOK = Duel Disk e vestiti: [id (immagine in img/look/), nome, 'd' Duel Disk | 'o' vestito, 'x' tutti | 'm' ragazzo | 'f' ragazza, fonte, come si ottiene, 0 = senza immagine]
+const LOOK=[
+['academy','Academy Disk','d','x','start','Il Duel Disk di partenza'],
+['standard','Standard Duel Disk','d','x','fd','Batti Yami Yugi 10 volte nel Single Duel'],
+['black','Black Disk','d','x','fd','Batti Joey Wheeler 10 volte nel Single Duel'],
+['kaibaman','Kaibaman Disk','d','x','fd','Batti Seto Kaiba 10 volte nel Single Duel'],
+['pharaoh','Pharaoh Disk','d','x','fd','Batti Yami Marik 10 volte nel Single Duel'],
+['alchemy','Alchemy Disk','d','x','fd','Batti Jaden Yuki 10 volte nel Single Duel'],
+['gorgeous','Gorgeous Disk','d','x','fd','Batti Jesse Anderson 10 volte nel Single Duel'],
+['girls',"Girl's Disk",'d','x','fd','Batti Alexis Rhodes 10 volte nel Single Duel'],
+['yellowacademy','Yellow Academy Disk','d','x','fd','Vinci 10 Single Duel di fila'],
+['redacademy','Red Academy Disk','d','x','fd','Vinci un torneo, Single o Tag'],
+['vampire','Vampire Disk','d','x','fd','Sblocca tutti i 78 avversari del Single Duel'],
+['alien','Alien Disk','d','x','fd','Sblocca tutte le 24 squadre del Tag Duel'],
+['amazoness','Amazoness Disk','d','x','dw','Batti Amazoness Paladin con tutti i 13 Structure Deck (Colosseo di Grace)'],
+['axel','Axel Brodie Disk','d','x','dw','Supera la sfida di Speed Guardian - Ferrario (Civilization)'],
+['adrian','Adrian Gecko Disk','d','x','dw','Supera il monumento di Exodius (Order)'],
+['yubeldisk','Yubel Disk','d','x','dw','Supera il monumento di Armityle (Chaos)'],
+['blueacademy','Blue Academy Disk','d','x','no','Lo davano solo a chi partecipava al torneo mondiale del 2008: oggi non si può più avere'],
+['reduniform','Red Uniform','o','x','start',"Il vestito di partenza"],
+['brownjumper','Brown jumper','o','m','start',"Disponibile dall'inizio",0],
+['browndress','Brown Dress','o','f','start',"Disponibile dall'inizio"],
+['tshirt','T-shirt','o','x','fd','Gioca 200 duelli'],
+['yellowuniform','Yellow Uniform','o','x','fd','Gioca 400 duelli'],
+['blueuniform','Blue Uniform','o','x','fd','Sblocca nel Single Duel tutti i personaggi di Yu-Gi-Oh! GX'],
+['jersey','Jersey','o','x','fd','Sblocca nel Tag Duel tutti i personaggi di Yu-Gi-Oh! GX'],
+['stuffy','Stuffy Collared Shirt','o','m','fd','Sblocca nel Single Duel tutti i personaggi della prima serie Yu-Gi-Oh!'],
+['blazer','Blazer uniform','o','f','fd','Sblocca nel Single Duel tutti i personaggi della prima serie Yu-Gi-Oh!'],
+['accessories','Accessories','o','m','fd','Sblocca nel Tag Duel tutti i personaggi della prima serie Yu-Gi-Oh!'],
+['leather','Dress of leather','o','f','fd','Sblocca nel Tag Duel tutti i personaggi della prima serie Yu-Gi-Oh!'],
+['moonlight','Moonlight','o','m','fd','Vinci una volta ogni torneo, anche quello Tag'],
+['shopuniform','Shop uniform','o','f','fd','Vinci una volta ogni torneo, anche quello Tag'],
+['nightlight','Night Light','o','m','fd','Batti 20 squadre Tag diverse 5 volte ciascuna'],
+['whiterobe','White robe','o','f','fd','Batti 20 squadre Tag diverse 5 volte ciascuna'],
+['kaibamancoat','Kaibaman Coat','o','m','fd','Batti 70 avversari Single diversi 5 volte ciascuno'],
+['harpie','Harpie Lady','o','f','fd','Batti 70 avversari Single diversi 5 volte ciascuno'],
+['whitejacket','White jacket','o','m','dw','Supera la sfida di Speed Guardian - Ferrario (Civilization)',0],
+['gothic','Gothic','o','f','dw','Supera la sfida di Speed Guardian - Ferrario (Civilization)'],
+['celtic','Celtic Guardian','o','m','dw','Supera la sfida di Sky Guardian - Sefolile (Order)'],
+['dmg','Dark Magician Girl','o','f','dw','Supera la sfida di Sky Guardian - Sefolile (Order)'],
+['kimono','Kimono','o','x','dw','Supera tutti i 9 monumenti di pietra'],
+['kingcoat','King Coat','o','m','rec',"Arriva all'85% della collezione di carte"],
+['queendress','Queen Dress','o','f','rec',"Arriva all'85% della collezione di carte"],
+['neossuit','Neos Suit','o','m','rec','Collezione al 100% (Thunder King e le divinità egizie non servono)'],
+['tutudress','Tutu Dress','o','f','rec','Collezione al 100% (Thunder King e le divinità egizie non servono)'],
+['wctshirt','World Championship T-shirt','o','x','no','Lo davano solo a chi partecipava al torneo mondiale del 2008: oggi non si può più avere']];
+const LSRC={start:["Dall'inizio",'#5c636e'],fd:['Duello libero','#c2410c'],dw:['Duel World','#2b8a3e'],rec:['Collezione','#1c7ed6'],no:['Non più ottenibile','#495057']};
+// personaggi dell'anime che danno il loro Duel Disk dopo 10 vittorie nel Single Duel
+const DISK10={'Yami Yugi':'standard','Joey Wheeler':'black','Seto Kaiba':'kaibaman','Yami Marik':'pharaoh','Jaden Yuki':'alchemy','Jesse Anderson':'gorgeous','Alexis Rhodes':'girls'};
+// traguardi: [numero o etichetta, premi ('p:' busta, 'a:' personaggio di AN, 't:' squadra di FDT, 'l:' Duel Disk o vestito), frase, nota]
+const FMS=[
+{h:'Avversari del Single Duel battuti 5 volte',k:'s',u:'avversari diversi, 5 vittorie ciascuno',m:[[3,'p:My Hero'],[6,'p:Inhuman Creation'],[10,'p:Inherited Magic'],[15,'p:Pitch-Dark Virtue'],[20,'p:King of the Ark'],[30,'p:Rumbling Thunder'],[40,'p:Dark Meets Light',0,'Secondo la guida di Paradisio ne servono 50'],[50,'p:Mysterious Galaxy'],[55,'a:Demise, King of Armageddon'],[60,'a:Gladiator Beast Heraklinos'],[70,'l:kaibamancoat|l:harpie']]},
+{h:'Squadre del Tag Duel battute 5 volte',k:'t',u:'squadre diverse, 5 vittorie ciascuna',m:[[10,'t:Oasis Sanctuary'],[20,'t:Battle Lover|l:nightlight|l:whiterobe']]},
+{h:'Duelli giocati',u:'duelli in tutto',m:[[50,'p:Shocking Energy'],[100,'p:Extreme Wisdom'],[200,'p:Bringer of Light|l:tshirt'],[400,'l:yellowuniform']]},
+{h:'Tag Duel giocati',u:'Tag Duel giocati',m:[[50,'t:Far Out Duo'],[100,'t:Black and White'],[150,'t:I Can See Spirits!'],[200,'t:Dueling Legends']]},
+{h:'Tornei e vittorie di fila',m:[[1,'l:redacademy','Vinci un torneo, Single o Tag'],[5,'p:Menacing Ruler','Vinci 5 volte il torneo di livello 1'],[5,'p:World in Between','Vinci 5 volte il torneo di livello 2'],[5,'p:Light from Clouds','Vinci 5 volte il torneo di livello 3'],['Tutti','l:moonlight|l:shopuniform','Vinci una volta ogni torneo, anche quello Tag'],[10,'l:yellowacademy','Vinci 10 Single Duel di fila']]},
+{h:'Sblocca tutti gli avversari',m:[['GX','l:blueuniform','Sblocca nel Single Duel tutti i personaggi di Yu-Gi-Oh! GX'],['GX','l:jersey','Sblocca nel Tag Duel tutti i personaggi di Yu-Gi-Oh! GX'],['DM','l:stuffy|l:blazer','Sblocca nel Single Duel tutti i personaggi della prima serie (Duel Monsters)'],['DM','l:accessories|l:leather','Sblocca nel Tag Duel tutti i personaggi della prima serie (Duel Monsters)'],[78,'l:vampire','Sblocca tutti i 78 avversari del Single Duel'],[24,'l:alien','Sblocca tutte le 24 squadre del Tag Duel']]}];
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -487,7 +665,7 @@ const keyOf=(n,pk)=>(pk?'p':kindOf(n))+':'+norm(bare(n));
 const hue=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
 const ini=n=>n.replace(/[^A-Za-z0-9#. ]/g,' ').split(/\s+/).filter(w=>w&&!/^(of|the|and|from|a|in|on)$/i.test(w)).slice(0,2).map(w=>/^(#\d|LV\d|\d)/i.test(w)?w.replace('#',''):w[0]).join('').toUpperCase();
 const WID=W.map(w=>w.id),WBY=Object.fromEntries(W.map(w=>[w.id,w]));
-const VIEWS=[...WID,'buste','carte','anime'];
+const VIEWS=[...WID,'buste','carte','anime','free'];
 const KN={c:'Carta',h:"Personaggio dell'anime",n:'Personaggio del gioco',p:'Busta'};
 
 function PKC0(){return window.WC08_PACKS||{}}
@@ -499,13 +677,14 @@ REW.forEach(x=>{x.ev.forEach(e=>{e.key=e.id||norm(bare(e.p));e.rk='e:'+e.key;reg
 AN.forEach((a,i)=>{a.rk='a:'+i;reg(a.p,0,'anime');if(a.tp)reg(a.tp,0,'anime');if(a.tc)reg(a.tc,0,'anime')});
 TT.forEach((r,i)=>{r.rk='t:'+i;r.w.split('|').forEach(n=>reg(n,0,'anime'))});
 reg('"A" Cell Breeding Device',0,'carte');
+FDS.forEach(s=>reg(s[0],0,'free'));FDT.forEach(t=>{reg(t[1],0,'free');reg(t[3],0,'free')});
 for(const list of Object.values(PKC0()))for(const c of list)reg(c[0]);
 const MONS=[];W.forEach(w=>w.rows.forEach(r=>{if(r.m)MONS.push({w,r})}));
-const WHERE={buste:'Buste',carte:'Carte',anime:'Anime'};W.forEach(w=>WHERE[w.id]=w.n);
+const WHERE={buste:'Buste',carte:'Carte',anime:'Anime',free:'Duello libero'};W.forEach(w=>WHERE[w.id]=w.n);
 
-let IMG={},IMGL={},DONE={},NAMES=true,LASTW='grace',db=null,assets=null,mode='local',canWrite=true,cur=null,prevC=null;
-try{const o=JSON.parse(localStorage.getItem('wc08')||'{}');IMGL=o.L||{};DONE=o.D||{};NAMES=o.N!==false;LASTW=WID.includes(o.W)?o.W:'grace'}catch(e){}
-const saveLocal=()=>{try{localStorage.setItem('wc08',JSON.stringify({L:IMGL,D:DONE,N:NAMES,W:LASTW}))}catch(e){toast('Memoria del browser piena: alcune immagini non sono salvate')}};
+let IMG={},IMGL={},DONE={},V={},SEX='m',FK='s',FF='all',NAMES=true,LASTW='grace',db=null,assets=null,mode='local',canWrite=true,cur=null,prevC=null;
+try{const o=JSON.parse(localStorage.getItem('wc08')||'{}');IMGL=o.L||{};DONE=o.D||{};V=o.V||{};SEX=o.G==='f'?'f':'m';NAMES=o.N!==false;LASTW=WID.includes(o.W)?o.W:'grace'}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem('wc08',JSON.stringify({L:IMGL,D:DONE,V,G:SEX,N:NAMES,W:LASTW}))}catch(e){toast('Memoria del browser piena: alcune immagini non sono salvate')}};
 const BIN=window.WC08_IMG||{};
 // carte di ogni busta: [nome, rarità, (estensione se non webp | 0 se senza immagine)]
 const PKC=window.WC08_PACKS||{},PIMG={},PIN={};
@@ -593,7 +772,62 @@ return `<section class="band" style="--wc:#364fc7;--on:#fff"><div class="wrap"><
 <div class="monu">${MONS.map((m,i)=>`<div class="mc" style="--i:${i}"><span class="wn">${esc(m.w.n)}</span><div class="pair">${tile(m.r.w,0,'stone')}${tile(m.r.g)}</div><span class="pn">${esc(bare(m.r.g))}</span>${chk(m.r.rk)}</div>`).join('')}</div></div></section>
 <div class="wrap"><h2>Chi e come</h2><div class="list">${AN.map((a,i)=>`<div class="ar" style="--i:${i}">${tile(a.p)}<div><h3>${esc(bare(a.p))}</h3><dl>${a.s?`<div><dt>Single Duel</dt><dd>${esc(a.s)}</dd></div>`:''}${a.t?`<div><dt>Tag Duel</dt><dd>${a.tp?tile(a.tp):''}${a.tc?tile(a.tc):''}<span>${esc(a.t)}</span></dd></div>`:''}</dl>${chk(a.rk,'Sbloccato')}</div></div>`).join('')}</div>
 <h2>Altre squadre Tag da record</h2><div class="list">${TT.map((r,i)=>step(r,i,{c:'#364fc7',on:'#fff'})).join('')}</div>
-<h2>Duel Disk</h2><div class="scroll"><table class="stack"><thead><tr><th>Duel Disk</th><th>Come si ottiene</th></tr></thead><tbody>${DD.map(d=>`<tr><td>${esc(d[0])}</td><td>${esc(d[1])}</td></tr>`).join('')}</tbody></table></div></div>`}
+<h2>Duel Disk e vestiti</h2><p class="sub" style="margin:0">Sono tutti nella sezione Free Duel, con le immagini del gioco e come si ottengono.</p><p><a class="btn" href="#free">${ICO.arrow} Vai al Duello libero</a></p></div>`}
+
+// ---- vista Duello libero ----
+const FCOL='#c2410c',SEXL={m:'Ragazzo',f:'Ragazza'},LBY=Object.fromEntries(LOOK.map(l=>[l[0],l]));
+const FWC={s:["Dall'inizio",'#5c636e'],rec:['Record di gioco','#c2410c']};W.forEach(w=>FWC[w.id]=[w.n,w.c]);
+const nbare=s=>norm(bare(s));
+const FDO={s:FDS.map(([n,deck,r])=>{let w='s',how="Disponibile dall'inizio";
+for(const x of W){const row=x.rows.find(rr=>(rr.g||'').split('|').some(g=>nbare(g)===nbare(n)));if(row){w=x.id;how=row.w.split('|').map(bare).join(' + ')+': '+row.d;break}}
+if(w==='s'){const a=AN.find(a=>nbare(a.p)===nbare(n));if(a&&a.s){w='rec';how=a.s}}
+return {k:'s:'+nbare(n),n,t:[n],deck,r,w,how,dd:DISK10[bare(n)],max:10}}),
+t:FDT.map(([n,m1,d1,m2,d2,r,w,how])=>({k:'t:'+norm(n),n,t:[m1,m2],deck:d1+'” e “'+d2,r,w,how,team:1,max:5}))};
+const FALL=[...FDO.s,...FDO.t];
+const cnt=(g,n)=>FDO[g].filter(o=>(V[o.k]||0)>=n).length;
+const lookOk=l=>l[3]==='x'||l[3]===SEX;
+const lookSrc=l=>l[6]===0?'':`img/look/${l[0]}${l[3]==='x'?'-'+SEX:''}.webp`;
+function lookPic(l){const s=lookSrc(l);return s?`<img src="${s}" alt="${esc((SEX==='m'?'Il duellante':'La duellante')+' con '+l[1])}" loading="lazy" width="256" height="192">`:`<div class="noimg">${ICO.image}<span>Nessuna immagine del gioco</span></div>`}
+const msNames=s=>s.split('|').map(x=>x.slice(2)).map(v=>LBY[v]?(lookOk(LBY[v])?LBY[v][1]:''):v).filter(Boolean).join(' + ');
+function rwItem(s){const t=s[0],v=s.slice(2);
+if(t==='p')return `<div class="fr">${tile(v,1)}${chk('p:'+norm(v),'Sbloccata')}</div>`;
+if(t==='a'){const a=AN.find(x=>bare(x.p)===v);return `<div class="fr">${tile(v)}${a?chk(a.rk,'Sbloccato'):''}</div>`}
+if(t==='t'){const x=FDT.find(z=>z[0]===v),tt=TT.find(z=>z.w.split('|').includes(x[1]));return `<div class="fr"><div class="duo">${tile(x[1])}${tile(x[3])}</div><span class="fc">Squadra “${esc(v)}”</span>${tt?chk(tt.rk,'Sbloccata'):''}</div>`}
+const l=LBY[v];if(!lookOk(l))return '';return `<div class="fr lk"><div class="lp">${lookPic(l)}</div><span class="fc">${esc(l[1])}</span>${chk('lk:'+v,'Preso')}</div>`}
+function msGroup(g){const c=g.k?cnt(g.k,5):null;
+return `<h3 class="mh">${esc(g.h)}</h3><div class="trk2">${g.m.map((m,i)=>{const hit=c!=null&&c>=m[0],lb=String(m[0]);
+return `<div class="mrow${hit?' hit':''}" style="--i:${i}"><div class="mn${lb.length>2?' sm':''}"><b>${esc(lb)}</b></div><div class="mb"><p class="ml">${m[2]?esc(m[2]):`<b>${m[0]}</b> ${esc(g.u)}`}${hit?' <span class="chip ok">Raggiunto</span>':c!=null?` <span class="chip">te ne mancano ${m[0]-c}</span>`:''}</p>${m[3]?`<p class="hint">${esc(m[3])}</p>`:''}<div class="frs">${m[1].split('|').map(rwItem).join('')}</div></div></div>`}).join('')}</div>`}
+function lookCard(l,i){const rk='lk:'+l[0],done=!!DONE[rk],src=LSRC[l[4]],dd=Object.keys(DISK10).find(n=>DISK10[n]===l[0]);
+let extra='';if(dd){const o=FDO.s.find(o=>bare(o.n)===dd),v=o?Math.min(V[o.k]||0,10):0;extra=`<p class="vt">Le tue vittorie su ${esc(dd)}: <b>${v} su 10</b></p>`}
+return `<article class="lk2${done?' done':''}" style="--i:${i}"><div class="pic">${lookPic(l)}</div><div class="lb"><span class="src" style="--sc:${src[1]}">${esc(src[0])}</span><h3>${esc(l[1])}</h3><p>${esc(l[5])}</p>${extra}${l[4]==='no'?'':chk(rk,l[4]==='start'?'Ce l\'ho':'Preso')}</div></article>`}
+function oppRow(o,i){const v=Math.min(V[o.k]||0,o.max),nm=bare(o.n),badges=[];
+if(v>=5)badges.push(`<span class="chip ok">Conta per i traguardi ${o.team?'Tag':'Single'}</span>`);
+if(!o.team&&v>=10)badges.push('<span class="chip ok">Compagno di Tag</span>');
+if(o.dd)badges.push(`<span class="chip dd">${v>=10?'Hai vinto':'A 10 vittorie:'} ${esc(LBY[o.dd][1])}</span>`);
+return `<article class="op${v>=5?' g5':''}" style="--i:${i};--wc:${FWC[o.w][1]}" id="op-${o.k.replace(':','-')}"><div class="${o.team?'duo':'one'}">${o.t.map(n=>tile(n)).join('')}</div><div class="ob2"><h3>${esc(o.team?'Squadra “'+nm+'”':nm)}</h3><p class="dk">${o.team?'Mazzi':'Mazzo'} “${esc(o.deck)}” · forza ${o.r}</p><p class="how">${esc(o.how)}</p>
+<div class="vc"><button type="button" class="vb" data-vk="${o.k}" data-d="-1" aria-label="Togli una vittoria contro ${esc(nm)}"${v?'':' disabled'}>−</button><span class="pips" aria-hidden="true">${Array.from({length:o.max},(_,j)=>`<i${j<v?' class="on"':''}></i>`).join('')}</span><output>${v} su ${o.max}</output><button type="button" class="vb" data-vk="${o.k}" data-d="1" aria-label="Aggiungi una vittoria contro ${esc(nm)}"${v>=o.max?' disabled':''}>+</button></div>
+${badges.length?`<div class="obs">${badges.join('')}</div>`:''}</div></article>`}
+function oppList(){const pass=o=>{const v=V[o.k]||0;return FF==='all'||(FF==='lt5'&&v<5)||(FF==='ge5'&&v>=5)||(FF==='10'&&v>=10)};
+const groups=['s',...WID,'rec'].map(w=>[w,FDO[FK].filter(o=>o.w===w&&pass(o))]).filter(g=>g[1].length);let i=0;
+return `<div class="seg" role="group" aria-label="Tipo di duello">${[['s',`Single Duel · ${FDO.s.length}`],['t',`Tag Duel · ${FDO.t.length}`]].map(([k,l])=>`<button type="button" data-fk="${k}" aria-pressed="${FK===k}">${l}</button>`).join('')}</div>
+<div class="ff" role="group" aria-label="Mostra">${[['all','Tutti'],['lt5','Meno di 5 vittorie'],['ge5','5 o più'],...(FK==='s'?[['10','10 vittorie']]:[])].map(([k,l])=>`<button type="button" data-ff="${k}" aria-pressed="${FF===k}">${l}</button>`).join('')}</div>
+${groups.length?groups.map(([w,os])=>{const [wn,wc]=FWC[w],lab=WID.includes(w)?'Si sbloccano in '+wn:wn;return (WID.includes(w)?`<a class="wh" href="#${w}" style="--c:${wc}"><i></i>${esc(lab)}</a>`:`<p class="wh" style="--c:${wc}"><i></i>${esc(lab)}</p>`)+`<div class="list">${os.map(o=>oppRow(o,i++)).join('')}</div>`}).join(''):'<p class="empty">Nessun avversario con questo filtro.</p>'}`}
+function freeView(){prevC=null;const c5=cnt('s',5),nx=FMS[0].m.find(m=>m[0]>c5);
+return `<section class="band" style="--wc:${FCOL};--on:#fff"><div class="wrap"><div class="wt"><div><h1>Duello libero</h1><p class="sub">Free Duel, nel menu World Championship: Single Duel, Tag Duel e tornei contro gli avversari che hai sbloccato. Qui trovi tutto quello che si vince, con un contatore delle vittorie.</p></div><div class="prog"><b>${c5} / 78</b><span>avversari a 5 vittorie</span></div></div>
+<div class="mbar"><div class="t"><i style="width:${Math.min(100,c5/70*100).toFixed(1)}%"></i></div></div>
+<p class="nx">${nx?`Prossimo traguardo: <b>${nx[0]}</b> avversari → ${esc(msNames(nx[1]))}`:'Hai raggiunto tutti i traguardi del Single Duel'}</p>
+<div class="sx" role="group" aria-label="Il tuo duellante"><span>Il tuo duellante</span>${['m','f'].map(s=>`<button type="button" data-sex="${s}" aria-pressed="${SEX===s}">${SEXL[s]}</button>`).join('')}</div></div></section>
+<div class="wrap" style="--wc:${FCOL};--on:#fff">
+<div class="rules"><div class="rule"><span class="ring">DP</span><span><b>Ogni duello</b> ti dà DP per comprare le buste</span></div><div class="rule"><span class="ring">×5</span><span><b>5 vittorie</b> sullo stesso avversario contano per buste, vestiti e avversari segreti</span></div><div class="rule"><span class="ring">×10</span><span><b>10 vittorie:</b> l'avversario diventa tuo compagno di Tag</span></div><div class="rule"><span class="ring">${ICO.spark}</span><span><b>7 personaggi dell'anime</b> battuti 10 volte ti danno il loro Duel Disk</span></div></div>
+<nav class="fnav" aria-label="Parti della sezione">${[['fd-ms','Traguardi'],['fd-disk','Duel Disk'],['fd-look','Vestiti'],['fd-opp','Avversari e vittorie']].map(([id,l])=>`<a href="#free" data-jump="${id}">${l}</a>`).join('')}</nav>
+<h2 id="fd-ms">Traguardi</h2><p class="sub" style="margin:0">I primi due si aggiornano da soli quando segni le vittorie nell'elenco degli avversari, in fondo alla pagina.</p>
+${FMS.map(msGroup).join('')}
+<h2 id="fd-disk">Duel Disk</h2><p class="sub" style="margin:0">Le immagini sono quelle del gioco, con il ${SEX==='m'?'ragazzo':'la ragazza'}: cambia in alto con “Il tuo duellante”.</p>
+<div class="lkg">${LOOK.filter(l=>l[2]==='d').map(lookCard).join('')}</div>
+<h2 id="fd-look">Vestiti</h2><p class="sub" style="margin:0">Alcuni esistono solo per il ragazzo o solo per la ragazza: qui vedi quelli del tuo duellante.</p>
+<div class="lkg">${LOOK.filter(l=>l[2]==='o'&&lookOk(l)).map(lookCard).join('')}</div>
+<h2 id="fd-opp">Avversari e vittorie</h2><p class="sub" style="margin:0">Tocca + ogni volta che batti un avversario: i traguardi qui sopra si aggiornano da soli. La forza è il punteggio del mazzo (Rating): più è alta, più è difficile. Le vittorie restano salvate in questo browser.</p>
+${oppList()}</div>`}
 
 function searchView(q){const hit=s=>(s||'').toLowerCase().includes(q);let out='',i=0;
 W.forEach(w=>{const rs=w.rows.filter(r=>hit(r.w)||hit(r.g)||hit(r.d)||hit(r.n)||hit(r.a)||(r.sub||[]).some(s=>hit(s[0])||hit(s[1])));if(rs.length)out+=`<a class="wh" href="#${w.id}" style="--c:${w.c}"><i></i>${esc(w.n)}</a><div class="list">${rs.map(r=>step(r,i++,w)).join('')}</div>`});
@@ -604,13 +838,17 @@ const rcards=id=>(RWD[id]||[]).some(c=>hit(c[0]));let rv='';
 REW.forEach(x=>{const w=WBY[x.w];x.ev.forEach(e=>{if(hit(bare(e.p))||hit(e.a)||hit(e.d)||(e.g?e.g.some(g=>rcards(g[1])):rcards(e.id)))rv+=evCard(e,i++,w)});x.sp.forEach(s=>{if(hit(s[0])||rcards(norm(s[0])))rv+=spCard(s,i++,w)})});
 if(rv)out+=`<h2>Carte vinte in Duel World</h2><div class="evs">${rv}</div>`;
 const as=AN.filter(a=>hit(a.p)||hit(a.s)||hit(a.t)||hit(a.tp));if(as.length)out+=`<h2>Anime</h2><div class="list">${as.map(a=>`<div class="ar" style="--i:${i++}">${tile(a.p)}<div><h3>${esc(bare(a.p))}</h3><dl>${a.s?`<div><dt>Single Duel</dt><dd>${esc(a.s)}</dd></div>`:''}${a.t?`<div><dt>Tag Duel</dt><dd>${a.tp?tile(a.tp):''}<span>${esc(a.t)}</span></dd></div>`:''}</dl></div></div>`).join('')}</div>`;
+const fo=FALL.filter(o=>hit(bare(o.n))||hit(o.deck)||o.t.some(n=>hit(bare(n))));if(fo.length)out+=`<h2>Duello libero</h2><div class="list">${fo.map(o=>oppRow(o,i++)).join('')}</div>`;
+const lo=LOOK.filter(l=>lookOk(l)&&(hit(l[1])||hit(l[5])));if(lo.length)out+=`<h2>Duel Disk e vestiti</h2><div class="lkg">${lo.map(lookCard).join('')}</div>`;
 return `<div class="wrap"><h2>Risultati per “${esc(q)}”</h2>${out||'<p class="empty">Nessun risultato. Prova con una parte del nome, per esempio “Kaiba” o “Dragon”.</p>'}</div>`}
 
 function render(anim){const q=$('#q').value.trim().toLowerCase();let v=location.hash.slice(1);if(!VIEWS.includes(v))v=LASTW;
 const isW=WID.includes(v);document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===(isW?'mondi':v)));
-const m=$('#app');m.classList.toggle('still',!anim);
-m.innerHTML=q.length>1?searchView(q):isW?worldView(v):v==='buste'?packsView():v==='carte'?cardsView():animeView();
+tabFit();const m=$('#app');m.classList.toggle('still',!anim);
+m.innerHTML=q.length>1?searchView(q):isW?worldView(v):v==='buste'?packsView():v==='carte'?cardsView():v==='free'?freeView():animeView();
 $('#tabm').setAttribute('href','#'+LASTW);document.body.classList.toggle('nonames',!NAMES);reveal(anim)}
+function tabFit(){const t=$('.tabs'),on=t.querySelector('a.on');if(on){const a=on.getBoundingClientRect(),b=t.getBoundingClientRect();if(a.right>b.right-8||a.left<b.left)t.scrollLeft+=a.left-b.left-(b.width-a.width)/2}t.classList.toggle('end',t.scrollLeft+t.clientWidth>=t.scrollWidth-2)}
+$('.tabs').addEventListener('scroll',()=>$('.tabs').classList.toggle('end',$('.tabs').scrollLeft+$('.tabs').clientWidth>=$('.tabs').scrollWidth-2),{passive:true});
 let io=null;
 function reveal(anim){const els=document.querySelectorAll('#app .ev,#app .rwh');
 if(!anim||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){els.forEach(e=>e.classList.add('in'));return}
@@ -684,6 +922,17 @@ document.addEventListener('click',ev=>{const t=ev.target;
 if(t.closest('[data-close]')||t===$('#sheet')){closeSheet();return}
 const c=t.closest('.chk');if(c){const rk=c.dataset.r;if(DONE[rk])delete DONE[rk];else DONE[rk]=1;saveDone();const y=scrollY;render(false);scrollTo(0,y);document.querySelectorAll('.chk[data-r="'+CSS.escape(rk)+'"]').forEach(b=>b.classList.add('popa'));return}
 if(t.closest('#rm')&&cur){const k=cur,id=IMG[k];if(id){delete IMG[k];saveImgs();if(assets)assets.delete(id).catch(()=>{})}delete IMGL[k];saveLocal();refreshTiles();closeSheet();toast(BIN[k]||PIMG[k]?'Torna l\'immagine della guida':'Immagine rimossa');return}
+const vb=t.closest('.vb');if(vb&&!vb.disabled){const k=vb.dataset.vk,d=+vb.dataset.d,o=FALL.find(x=>x.k===k);if(!o)return;const b=V[k]||0,c0=cnt('s',5),t0=cnt('t',5),v=Math.max(0,Math.min(o.max,b+d));if(v)V[k]=v;else delete V[k];saveLocal();
+const y=scrollY;render(false);scrollTo(0,y);const row=document.getElementById('op-'+k.replace(':','-'));if(row){const out=row.querySelector('output');out.classList.add('bump');const bt=row.querySelector(`.vb[data-d="${d}"]`);(bt&&!bt.disabled?bt:row.querySelector('.vb:not(:disabled)')||out).focus({preventScroll:true})}
+const c1=cnt('s',5),t1=cnt('t',5),cross=(g,a,z)=>FMS[g].m.find(m=>m[0]>a&&m[0]<=z);let msg='';
+if(c1>c0){const m=cross(0,c0,c1);msg=m?`Traguardo raggiunto: ${m[0]} avversari a 5 vittorie → ${msNames(m[1])}`:`${c1} avversari a 5 vittorie`}
+if(t1>t0){const m=cross(1,t0,t1);msg=m?`Traguardo raggiunto: ${m[0]} squadre a 5 vittorie → ${msNames(m[1])}`:`${t1} squadre Tag a 5 vittorie`}
+if(!o.team&&v===10&&b<10)msg=`${bare(o.n)} ora è tuo compagno di Tag`+(o.dd?` e ti dà il ${LBY[o.dd][1]}`:'');
+if(msg)toast(msg);return}
+const sx=t.closest('[data-sex]');if(sx){SEX=sx.dataset.sex;saveLocal();const y=scrollY;render(false);scrollTo(0,y);return}
+const fk=t.closest('[data-fk]');if(fk){FK=fk.dataset.fk;if(FK==='t'&&FF==='10')FF='all';const y=scrollY;render(false);scrollTo(0,y);return}
+const ff=t.closest('[data-ff]');if(ff){FF=ff.dataset.ff;const y=scrollY;render(false);scrollTo(0,y);return}
+const jp=t.closest('[data-jump]');if(jp){ev.preventDefault();const el=document.getElementById(jp.dataset.jump);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});return}
 const go=t.closest('[data-go]');if(go){goTo(go.dataset.go);return}
 const pl=t.closest('[data-p]');if(pl&&t.closest('.sh')){openTile(pl.dataset.p);return}
 const inner=t.closest('.pcg .tile');if(inner){const from=cur;openTile(inner.dataset.k,ENT[from]&&ENT[from].k==='p'?from:null);return}

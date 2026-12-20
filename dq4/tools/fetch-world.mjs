@@ -95,9 +95,9 @@ for (const n of placeNames) {
   for (const line of w.split('\n')) {
     const h = line.match(/^(=+)\s*(.*?)\s*\1\s*$/);
     if (h) {
-      if (/monsters|mfamilies/i.test(h[2]) && !/^\(|chapter/i.test(h[2])) { sec = /nearby/i.test(h[2]) ? 'near' : 'in'; ch = null }
+      if (/monsters|mfamilies|\{\{monster\}\}s/i.test(h[2]) && !/^\(|chapter/i.test(h[2])) { sec = /nearby/i.test(h[2]) ? 'near' : 'in'; ch = null }
       else if (sec && /chapter/i.test(h[2])) ch = chOf(h[2].replace(/\{\{DQ4 (Chapters?[^}]*)\}\}/, '$1'));
-      else if (!/entrance|floor|outside|inside|area|level|above|beneath|tower|basement/i.test(h[2])) sec = null; // finita la sezione dei mostri
+      else if (!/entrance|floor|outside|inside|area|level|above|beneath|tower|basement|before|after|stage/i.test(h[2])) sec = null; // finita la sezione dei mostri
       continue;
     }
     if (sec && /^\*/.test(line)) {

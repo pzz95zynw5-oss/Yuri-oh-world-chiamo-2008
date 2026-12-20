@@ -53,7 +53,7 @@ const infoImg = w => ((w || '').match(/\|\s*image\s*=\s*\[\[(?:Image|File):([^|\
 // capitoli dei luoghi, presi dai passi della guida: servono quando il wiki non indica il capitolo
 const ctx = { window: {} }; vm.createContext(ctx); vm.runInContext(readFileSync(path.join(ROOT, 'data.js'), 'utf8'), ctx);
 const PLACE_CH = {};
-for (const c of ctx.window.DQ4.chapters) for (const st of c.steps) if (st.w && c.id !== 'p') (PLACE_CH[st.w] ||= new Set()).add(c.id.slice(1));
+for (const c of ctx.window.DQ4.chapters) for (const st of c.steps) if (st.w && /^c\d$/.test(c.id)) (PLACE_CH[st.w] ||= new Set()).add(c.id.slice(1));
 const RES = ['frizz', 'sizz', 'bang', 'crack', 'woosh', 'zap', 'snooze', 'fizzle', 'fuddle', 'sap', 'dazzle', 'whack', 'kamikazee', 'poof', 'drain-magic'];
 
 const titles = [...new Set([...(await category('Dragon Quest IV enemies')), ...(await category('Dragon Quest IV bosses'))])];

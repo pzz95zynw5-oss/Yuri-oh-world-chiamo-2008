@@ -255,7 +255,7 @@ button{font:inherit;color:inherit}
 <body>
 <header class="top"><div class="wrap"><nav class="tabs" id="cmd" aria-label="Sezioni della guida"></nav></div></header>
 <main id="app" class="wrap"></main>
-<div class="wrap foot">Guida amatoriale non ufficiale. Percorsi dei capitoli 1–3 da StrategyWiki; trama, negozi, mostri, tesori, statistiche e immagini da Dragon Quest Wiki (dragon-quest.org). I nomi in grassetto sono quelli italiani quando li conosciamo, sotto c'è il nome inglese. Dragon Quest appartiene a Square Enix. <a href="../">← Le mie guide</a></div>
+<div class="wrap foot">Guida amatoriale non ufficiale. Percorsi dei capitoli 1–3 da StrategyWiki, dei capitoli 4–5 dalla guida di Woodus (versione NES, nomi aggiornati al DS); trama, negozi, mostri, tesori, statistiche e immagini da Dragon Quest Wiki (dragon-quest.org). I nomi in grassetto sono quelli italiani quando li conosciamo, sotto c'è il nome inglese. Dragon Quest appartiene a Square Enix. <a href="../">← Le mie guide</a></div>
 <div id="toast" class="dlg" role="status" aria-live="polite"></div>
 <script src="data.js"></script>
 <script src="gear.js"></script>
@@ -295,7 +295,7 @@ const WHO={};for(const [id,c] of Object.entries(GG.chars))for(const list of Obje
 const whoFaces=n=>(WHO[n]||[]).length?`<span class="who2">${WHO[n].map(id=>art(id)?`<img src="${art(id)}" alt="${esc(PB[id]?PB[id].n:id)}" title="${esc(PB[id]?PB[id].n:id)}" style="--cc:${pc(id)}">`:`<i style="--cc:${pc(id)}">${id.slice(0,2)}</i>`).join('')}</span>`:'';
 
 // linguette
-const VIEWS=[['title','Indice'],...CH.map(c=>[c.id,c.id==='p'?'Prologo':'Cap. '+c.id.slice(1)]),['party','Personaggi'],['build','Build'],['gear','Oggetti'],['mon','Mostri'],['tips','Consigli']];
+const VIEWS=[['title','Indice'],...CH.map(c=>[c.id,c.id==='p'?'Prologo':c.id==='x'?'Extra':'Cap. '+c.id.slice(1)]),['party','Personaggi'],['build','Build'],['gear','Oggetti'],['mon','Mostri'],['tips','Consigli']];
 function tabs(v,col){$('#cmd').innerHTML=`<a class="home" href="../">◀ Guide</a>`+VIEWS.map(([id,n])=>`<a href="#${id}"${id===v?` class="on" aria-current="page" style="--tc:${col||'#7a4b00'}"`:''}>${esc(n)}</a>`).join('');const on=$('#cmd .on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
 
 // ---- indice
@@ -441,7 +441,7 @@ const ICAT=[...CAT,['strumento','Strumenti'],['chiave','Oggetti chiave']];
 const descOf=n=>spec(n)||(G.itemInfo[n]&&G.itemInfo[n][1])||'';
 function firstSource(k){const t=TES[k],sh=SHOPS[k],d=DROPS[k],pz=PRZ[k];
 if(sh&&sh.length){const x=sh.slice().sort((a,b)=>+a.pr-+b.pr)[0];return `Negozio di ${x.p.it||x.w} · ${Number(x.pr).toLocaleString('it-IT')} G`}
-if(t&&t.length)return `${t[0].c.num}: ${t[0].w||t[0].s.a}`;if(pz)return pz[0][0]==='medal'?`Re delle medaglie: ${pz[0][1]} Mini medal`:`Casinò di Endor: ${pz[0][1].toLocaleString('it-IT')} gettoni`;
+if(t&&t.length)return `${t[0].c.num}: ${t[0].w||t[0].s.a}`;if(pz)return pz[0][0]==='medal'?`Re delle medaglie: ${pz[0][1]} Mini medal`:`${pz[0][0]==='casino2'?'Casinò della Pioneer Town':'Casinò di Endor'}: ${pz[0][1].toLocaleString('it-IT')} gettoni`;
 if(d)return `Lo lasciano ${d.length} mostri`;const iw=(G.itemWhere||{})[ISLUG[k]];return iw||''}
 function gearView(cat){const t=ICAT.find(c=>c[0]===cat)?cat:'arma';
 const keys=Object.keys(ISLUG).filter(k=>kindOf(k)===t);
@@ -459,10 +459,10 @@ const lab=(ICAT.find(c=>c[0]===kd)||[])[1]||'';
 const sec=(title,body)=>`<section class="pn"><h3>${title}</h3>${body}</section>`;
 const parts=[];
 if(t.length)parts.push(sec('📦 Nei forzieri e nei tesori',`<table class="tb"><tbody>${t.map(x=>`<tr><td class="v" style="width:5.5em">${esc(x.c.num.replace('Capitolo','Cap.'))}</td><td class="n"><a class="il" href="#${x.c.id}">${esc(x.s.a)}</a><small>${esc(x.w)}</small></td></tr>`).join('')}</tbody></table>`));
-if(sh.length)parts.push(sec('🛒 Nei negozi',`<table class="tb"><tbody>${sh.map(x=>`<tr><td class="n">${esc(x.p.it||x.w)}${x.p.it&&x.p.it!==x.w?`<small>${esc(x.w)}</small>`:''}${x.lab?`<small>${esc(x.lab)}</small>`:''}</td><td class="s">${x.chs.length?esc(x.chs.map(id=>id==='p'?'Prologo':'Cap. '+id.slice(1)).join(', ')):''}</td><td class="v">${Number(x.pr).toLocaleString('it-IT')} G</td></tr>`).join('')}</tbody></table>`));
+if(sh.length)parts.push(sec('🛒 Nei negozi',`<table class="tb"><tbody>${sh.map(x=>`<tr><td class="n">${esc(x.p.it||x.w)}${x.p.it&&x.p.it!==x.w?`<small>${esc(x.w)}</small>`:''}${x.lab?`<small>${esc(x.lab)}</small>`:''}</td><td class="s">${x.chs.length?esc(x.chs.map(id=>id==='p'?'Prologo':id==='x'?'Extra':'Cap. '+id.slice(1)).join(', ')):''}</td><td class="v">${Number(x.pr).toLocaleString('it-IT')} G</td></tr>`).join('')}</tbody></table>`));
 if(d.length)parts.push(sec('👾 Lo lasciano i mostri',`<table class="tb"><tbody>${d.map(m=>`<tr><td class="ic"><span>${m.src?`<img src="${esc(m.src)}" alt="" loading="lazy">`:''}</span></td><td class="n"><a class="il" href="#mon-${m.id}">${esc(mName(m))}</a>${m.it&&m.it!==m.n?`<small>${esc(m.n)}</small>`:''}<small>${esc(chLab(m))}</small></td><td class="v" style="white-space:normal;text-align:right">${esc(pctTxt(m.drop[1]))||'—'}</td></tr>`).join('')}</tbody></table>`));
 const iw=(G.itemWhere||{})[n];if(iw)parts.push(sec('📍 Dove trovarlo',`<p style="margin:0;padding:10px 12px">${esc(iw)}</p>`));
-if(pz.length)parts.push(sec('🏆 Premi',`<table class="tb"><tbody>${pz.map(([s,c])=>`<tr><td class="n">${s==='medal'?"Re delle medaglie (Minikin's Dominion)":'Casinò di Endor'}</td><td class="v">${s==='medal'?c+' Mini medal':c.toLocaleString('it-IT')+' gettoni'}</td></tr>`).join('')}</tbody></table>`));
+if(pz.length)parts.push(sec('🏆 Premi',`<table class="tb"><tbody>${pz.map(([s,c])=>`<tr><td class="n">${s==='medal'?"Re delle medaglie (Minikin's Dominion)":s==='casino2'?'Casinò della Pioneer Town (Extra)':'Casinò di Endor'}</td><td class="v">${s==='medal'?c+' Mini medal':c.toLocaleString('it-IT')+' gettoni'}</td></tr>`).join('')}</tbody></table>`));
 if(!parts.length)parts.push(`<div class="box warn"><b>Dove trovarlo</b>Le fonti di questa guida non dicono dove si trova: di solito sono oggetti del dungeon extra o premi rari.</div>`);
 return `<section class="bk" style="--c:#2f5f9e"><span class="tabv">OGGETTI</span><div class="rib"><h1>${esc(it||n)}</h1><div class="ocb"><span>${esc(lab)}</span><span>${eq?esc(bonus(eq[1])):''}</span></div></div>
 <div class="pgr"><div class="stack"><div class="bigart" style="min-height:200px">${IMG(n)?`<img src="${esc(IMG(n))}" alt="${esc(n)}" style="max-width:60%">`:''}</div>${it&&it!==n?`<p style="margin:0;font-size:14px;color:var(--mut)">Nome inglese: <b>${esc(n)}</b></p>`:''}
@@ -472,7 +472,7 @@ ${GG.items[n]&&GG.items[n].buy?`<p style="margin:0;font-size:14px;color:var(--mu
 <nav class="nav2"><a class="btn" href="#gear-${kd}">◀ ${esc(lab)}</a><a class="btn" href="#gear">Tutti gli oggetti</a></nav></section>`}
 
 function tipsView(){return `<section class="bk" style="--c:#2f7d4a"><span class="tabv">CONSIGLI</span><div class="rib"><h1>Consigli generali</h1><div class="ocb"><span>Da sapere prima di giocare</span><span>${G.tips.length} consigli</span></div></div>
-<div class="tips">${G.tips.map(t=>`<section class="pn"><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></section>`).join('')}</div></section>`}
+<div class="tips">${G.tips.map(t=>`<section class="pn"><h3>${esc(t.t)}</h3><p>${esc(t.d)}${t.link?` <a href="${t.link}" style="font-weight:700">Apri ▶</a>`:''}</p></section>`).join('')}</div></section>`}
 
 // testo che si scrive da solo, come nel gioco
 let typing=[];
