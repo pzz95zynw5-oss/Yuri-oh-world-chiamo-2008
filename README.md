@@ -82,6 +82,7 @@ Ogni nuovo push su `main` aggiorna l'app.
 | `wc2008/tools/fetch-rewards.mjs` | Scarica da Yugipedia le carte vinte in Duel World e rigenera `img/rewards.js` |
 | `wc2008/tools/fetch-decks.mjs` | Scarica da Yugipedia i mazzi dei duellanti, gli Structure Deck e le carte chiave, le immagini mancanti e rigenera `img/decks.js` |
 | `wc2008/tools/fetch-look.mjs` | Scarica da Yugipedia le immagini dei Duel Disk e dei vestiti in `img/look/` (serve ImageMagick) |
+| `wc2008/tools/check.mjs` | Controllo automatico della guida: ogni vista su iPhone (chiaro e scuro) e desktop, errori, layout, interazioni e accessibilità |
 | `wc2008/tools/image-overrides.json` | Correzioni a mano: quale immagine usare per una voce |
 
 ## Aggiornare le immagini
@@ -106,6 +107,19 @@ Per cambiare un'immagine sbagliata aggiungi una riga in `tools/image-overrides.j
 `"h:yubel": { "file": "File:Yubel-WC09.png" }` (la chiave è tipo + nome senza spazi né simboli:
 `c:` carta, `p:` busta, `h:` personaggio dell'anime, `n:` personaggio del gioco),
 oppure sostituisci direttamente il file in `img/` e rilancia lo script per aggiornare il manifest.
+
+## Controllare la guida
+
+Dopo una modifica a `wc2008/index.html` lancia il controllo automatico (serve Playwright con Chromium;
+con `axe-core` installato controlla anche contrasto dei colori e accessibilità):
+
+```sh
+node wc2008/tools/check.mjs
+```
+
+Apre ogni vista su iPhone, in tema chiaro e scuro, e su desktop. Cerca errori JavaScript, pagine che scorrono
+di lato, carte schiacciate, e prova le azioni principali: aprire una busta e un mazzo, cercare, segnare le vittorie.
+Alla fine scrive «Tutto ok» oppure l'elenco dei problemi.
 
 ## Fonti e diritti
 

@@ -63,11 +63,11 @@ h1{font-size:clamp(36px,8vw,54px);animation:rise .5s .05s both}
 h2{font-size:clamp(24px,4.5vw,32px);margin:34px 0 14px}
 h3{font-size:20px}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
-.num{margin:0 0 4px;font-weight:600;opacity:.9}
-.sub{margin:6px 0 0;max-width:60ch;opacity:.92}
+.num{margin:0 0 4px;font-weight:600}
+.sub{margin:6px 0 0;max-width:60ch}
 .prog{text-align:right}
 .prog b{display:block;font:800 clamp(30px,6vw,42px)/1 Cinzel,serif;white-space:nowrap}
-.prog span{font-size:15px;opacity:.9}
+.prog span{font-size:15px}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;margin-top:16px}
 .rule{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:14px;padding:10px;font-size:14px;line-height:1.3}
 .rule .ring{width:36px;height:36px;font-size:14px}
@@ -88,7 +88,7 @@ h3{font-size:20px}
 .ring svg{width:22px;height:22px}
 .sub2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;flex-basis:100%}
 .si{display:flex;gap:8px;align-items:center}
-.si .tile{--tw:54px}
+.si .tile{--tw:54px;flex:none}
 .si p{margin:0;font-size:14px;line-height:1.3}
 .nt{width:var(--tw,70px);min-height:calc(var(--tw,70px)*1.46);border:2px dashed color-mix(in srgb,var(--wc) 55%,var(--line));border-radius:8px;display:grid;place-content:center;justify-items:center;gap:6px;padding:6px;text-align:center;font-size:13px;line-height:1.2;color:var(--ink)}
 .nt svg{width:22px;height:22px;color:var(--wc)}
@@ -100,7 +100,7 @@ h3{font-size:20px}
 .chip.fan{background:#fff3bf;color:#5c4400}
 .chk{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--pan);font-weight:600;font-size:15px;cursor:pointer}
 .chk svg{width:18px;height:18px;opacity:.35}
-.chk.on{background:#2b8a3e;border-color:#2b8a3e;color:#fff}
+.chk.on{background:#2a7f3d;border-color:#2a7f3d;color:#fff}
 .chk.on svg{opacity:1}
 .chk.popa{animation:chk .4s ease}
 @keyframes chk{50%{transform:scale(1.12)}}
@@ -134,7 +134,7 @@ h3{font-size:20px}
 .pk .chk{margin:0;min-height:40px;padding:0 12px;font-size:14px}
 .pk.done .tile{filter:none}
 .pk:not(.done) .tile .art{filter:grayscale(.45)}
-.wh{display:flex;align-items:center;gap:10px;margin:26px 0 4px;font-weight:700;font-size:18px;text-decoration:none}
+.wh{display:flex;align-items:center;gap:10px;min-height:44px;margin:26px 0 4px;font-weight:700;font-size:18px;text-decoration:none}
 .wh i{width:14px;height:14px;border-radius:50%;background:var(--c)}
 .fan{display:flex;justify-content:center;padding:26px 0 6px}
 .fan .tile{--tw:clamp(64px,15vw,104px);margin:0 calc(var(--tw)*-.2);transform-origin:50% 130%;transform:rotate(calc(var(--j) * 9deg)) translateY(calc(var(--d) * 7px));animation:spread .7s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--d) * 60ms)}
@@ -151,14 +151,14 @@ h3{font-size:20px}
 .mc .cap{display:none}
 .mc .pn{font-size:13px;line-height:1.2;text-align:center}
 .mc .chk{margin:0;min-height:40px;padding:0 10px;font-size:13px;background:transparent;border-color:color-mix(in srgb,var(--on) 50%,transparent)}
-.mc .chk.on{background:#2b8a3e;border-color:#fff}
+.mc .chk.on{background:#2a7f3d;border-color:#fff}
 .mc .wn{font-size:13px;font-weight:600}
 .ar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:14px;animation:deal .5s both;animation-delay:calc(min(var(--i),14) * 40ms)}
 .ar h3{font-size:19px;margin-bottom:6px}
 .ar dl{margin:0;display:grid;gap:8px}
 .ar dt{font-weight:700;font-size:14px;color:var(--mut)}
 .ar dd{margin:0;display:flex;gap:8px;align-items:center}
-.ar dd .tile{--tw:46px}
+.ar dd .tile{--tw:46px;flex:none}
 .ar .chk{margin:10px 0 0}
 .ms{position:relative;height:160px;margin:14px 6px 6px}
 .ms .tk{position:absolute;left:0;right:0;top:72px;height:14px;border-radius:999px;background:color-mix(in srgb,var(--on) 25%,transparent)}
@@ -205,8 +205,8 @@ th{font-size:14px;color:var(--mut)}
 .pc{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
 .pc h4{margin:0 0 4px;font:800 18px/1.1 Cinzel,serif}
 .rh{display:flex;align-items:center;gap:8px;margin:14px 0 8px;font-weight:600;color:var(--mut);font-size:14px}
-.rb{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;color:#fff;background:#868e96}
-.r-UR{background:linear-gradient(120deg,#b8860b,#e8b923 45%,#9c6f00)}.r-SR{background:#7048e8}.r-R{background:#1c7ed6}.r-C{background:#868e96}.r-x{background:#495057}
+.rb{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;color:#fff;background:#6c737d}
+.r-UR{background:linear-gradient(120deg,#b8860b,#e8b923 45%,#9c6f00)}.r-SR{background:#7048e8}.r-R{background:#1971c2}.r-C{background:#6c737d}.r-x{background:#495057}
 .pcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:12px 8px;justify-items:center}
 .pcg .tile{--tw:64px}
 .pcg.wide{margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
@@ -218,7 +218,7 @@ th{font-size:14px;color:var(--mut)}
 .pl .chip{font-weight:500}
 .wd{width:12px;height:12px;border-radius:50%;flex:none}
 .wnav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
-.wb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;border:0;background:var(--c);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.wb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;border:0;background:var(--c);color:var(--o,#fff);font-weight:700;font-size:15px;cursor:pointer}
 .wb svg{width:26px;height:26px;padding:4px;border-radius:50%;background:#fff;color:var(--c)}
 .rws{margin-top:28px;scroll-margin-top:80px}
 .rwh{display:flex;align-items:center;gap:14px;background:var(--wc);color:var(--on);border-radius:20px;padding:14px 16px}
@@ -297,7 +297,7 @@ th{font-size:14px;color:var(--mut)}
 .lkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;margin-top:14px}
 .lk2{background:var(--pan);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;animation:deal .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(min(var(--i),12) * 35ms)}
 .lk2 .pic{position:relative;aspect-ratio:4/3;background:#7d1212}
-.lk2.done .pic::after{content:"";position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:#2b8a3e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 10 17l9-10'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.lk2.done .pic::after{content:"";position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:#2a7f3d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 10 17l9-10'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .lk2 .lb{padding:12px 14px 14px;display:grid;gap:6px;align-content:start}
 .lk2 h3{font-size:19px}
 .lk2 p{margin:0;font-size:15px;line-height:1.35}
@@ -390,7 +390,7 @@ ol.hw{margin:6px 0 12px;padding-left:22px;font-size:15px;line-height:1.5}
   </div>
 </header>
 <main id="app"></main>
-<div class="wrap foot">Dati dalla guida del progetto (Yugipedia, guida di Paradisio, cheatcc, RetroAchievements). Nomi in inglese come nelle guide: nella versione italiana alcuni possono essere tradotti. Immagini delle carte da YGOPRODeck; di buste, personaggi, Duel Disk e vestiti da Yugipedia, come le liste dei mazzi e le carte chiave. Guida amatoriale non ufficiale: Yu-Gi-Oh! e le sue immagini appartengono a Konami e Kazuki Takahashi.</div>
+<footer class="wrap foot">Dati dalla guida del progetto (Yugipedia, guida di Paradisio, cheatcc, RetroAchievements). Nomi in inglese come nelle guide: nella versione italiana alcuni possono essere tradotti. Immagini delle carte da YGOPRODeck; di buste, personaggi, Duel Disk e vestiti da Yugipedia, come le liste dei mazzi e le carte chiave. Guida amatoriale non ufficiale: Yu-Gi-Oh! e le sue immagini appartengono a Konami e Kazuki Takahashi.</footer>
 <div class="sheet" id="sheet" hidden><div class="sh" id="sh" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="f1" class="vh" accept="image/*" tabindex="-1" aria-hidden="true">
@@ -425,35 +425,35 @@ order:'<rect x="21" y="5" width="6" height="22"/><path d="M19 7h10l-5-5Z"/><path
 chaos:'<path d="M24 24a3 3 0 0 1 6 0 6 6 0 0 1-12 0 9 9 0 0 1 18 0 12 12 0 0 1-24 0 15 15 0 0 1 30 0" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>'};
 
 const W=[
-{id:'grace',n:'Grace',c:'#2f9e44',on:'#fff',z:'Lago, sorgente, tenda e Colosseo. Da qui parte tutto.',rows:[
+{id:'grace',n:'Grace',c:'#2a7f3d',on:'#fff',z:'Lago, sorgente, tenda e Colosseo. Da qui parte tutto.',rows:[
 {w:'Skull Servant',d:'5 vittorie',g:'King of the Skull Servants'},
 {w:'Nightmare Penguin',d:'5 vittorie',g:'Reaper on the Nightmare'},
 {w:'Elemental HERO Knospe',d:'5 vittorie',g:'Elemental HERO Lady Heat'},
 {w:'Sonic Shooter',d:'5 vittorie',g:'Silpheed'},
 {w:'Kairyu-Shin',a:'Lago',d:"Tocca le increspature dell'acqua; 5 vittorie",g:'Water Dragon'},
-{w:'Curse of Vampire',x:'duel',d:'Dopo almeno 10 duelli compare mentre bullizza Gigobyte; duella scommettendo una carta rara',g:'Curse of Vampire',n:'Gigobyte ti mostra la porta',t:'Avversario + accesso'},
-{w:'Ebon Magician Curran',d:'Dai una carta “carina” a White Magician Pikeru: Curran può sfidarti; 5 vittorie',g:'Dark Magician Girl'},
+{w:'Curse of Vampire',x:'duel',d:'Dopo almeno 10 duelli lo trovi mentre tormenta Gigobyte: sfidalo scommettendo una carta rara',g:'Curse of Vampire',n:'Gigobyte ti mostra la porta',t:'Avversario + accesso'},
+{w:'Ebon Magician Curran',d:'Dopo che hai regalato una carta “carina” a White Magician Pikeru, Curran ti sfida: battilo 5 volte',g:'Dark Magician Girl'},
 {w:'White Magician Pikeru',x:'gift',d:'Regalale 5 carte carine diverse (una per visita)',g:'White Magician Pikeru'},
-{w:'Amazoness Paladin',a:'Colosseo',x:'13',d:'Battila con ciascuno dei 13 Structure Deck',g:'@Bastion Misawa',n:'Amazoness Disk e una copia di ogni carta “Amazoness”',t:'Avversario + carte + Duel Disk'},
-{w:'!Green Guardian - Embust',gt:1,x:'3/5',d:'3 mazzi su 5 aprono Sunlight; batti tutti e 5 per Syrus',g:'@Syrus Truesdale',t:'Avversario + accesso'},
-{w:'Master of Oz',m:1,d:'Compare dopo 5 vittorie su ogni spirito: vinci dopo aver evocato per fusione Master of Oz',g:'@Tyranno Hassleberry'}]},
+{w:'Amazoness Paladin',a:'Colosseo',x:'13',d:'Battila 13 volte, ogni volta con uno Structure Deck diverso',g:'@Bastion Misawa',n:'Amazoness Disk e una copia di ogni carta “Amazoness”',t:'Avversario + carte + Duel Disk'},
+{w:'!Green Guardian - Embust',gt:1,x:'3/5',d:'Ha 5 mazzi: battine 3 per aprire Sunlight, tutti e 5 per sbloccare Syrus',g:'@Syrus Truesdale',t:'Avversario + accesso'},
+{w:'Master of Oz',m:1,d:'Compare dopo 5 vittorie su ogni spirito: evoca Master of Oz per fusione e vinci',g:'@Tyranno Hassleberry'}]},
 {id:'sunlight',n:'Sunlight',c:'#e8a317',on:'#1f1600',z:'Deserto, piramide, spiaggia e fondale.',intro:'Per gli spiriti di piramide e fondale Yugipedia non indica il numero di vittorie: il conteggio di 5 viene dalla guida di Paradisio e da RetroAchievements.',rows:[
 {w:'Warrior Lady of the Wasteland',d:'5 vittorie',g:'D.D. Warrior Lady'},
 {w:'Kabazauls',d:'5 vittorie',g:'Sabersaurus'},
-{w:'Guardian Sphinx',x:'3/5',d:'5 Duel Puzzle: 3 per entrare nella piramide, tutti e 5 per lo sblocco',g:'@Maximillion Pegasus',t:'Avversario + accesso'},
+{w:'Guardian Sphinx',x:'3/5',d:'5 Duel Puzzle: risolvine 3 per entrare nella piramide, tutti e 5 per sbloccare Pegasus',g:'@Maximillion Pegasus',t:'Avversario + accesso'},
 {w:"Gravekeeper's Commandant",a:'Piramide',d:'5 vittorie',g:"Gravekeeper's Chief"},
 {w:'Dark Dust Spirit',a:'Piramide',d:'5 vittorie',g:'Hino-Kagu-Tsuchi'},
 {w:'Don Zaloog',a:'Piramide',d:'5 vittorie',g:'Dark Scorpion - Meanae the Thorn'},
 {w:'Spirit of the Pharaoh',d:'Compare dopo aver battuto una volta i 3 della piramide (Dark Mimic LV1 non conta); 1 vittoria',x:'×1',g:'Spirit of the Pharaoh'},
-{w:'Sand Moth',d:'Aiuta Pyramid Turtle e battilo una volta',g:'Sand Moth',n:"la tartaruga apre l'area sottomarina",t:'Avversario + accesso'},
+{w:'Sand Moth',d:'Aiuta Pyramid Turtle, poi batti Sand Moth una volta',g:'Sand Moth',n:"la tartaruga apre l'area sottomarina",t:'Avversario + accesso'},
 {w:'Maiden of the Aqua',a:'Fondale',d:'5 vittorie',g:'Aquarian Alessa'},
 {w:'Abyss Soldier',a:'Fondale',d:'5 vittorie',g:'Chrysalis Dolphin'},
 {w:'Sea Serpent Warrior of Darkness',a:'Fondale',d:'5 vittorie',g:'Kaiser Sea Horse'},
 {w:'Otohime',x:'×1',d:'Compare dopo aver battuto una volta i 3 del fondale; 1 vittoria',g:'Otohime',n:'si apre la porta',t:'Avversario + accesso'},
-{w:'!Shell Guardian - Savan',gt:1,x:'3/5',d:'5 duelli con mazzo da 40, 2000 LP, solo mostri, max 3 copie; 3 aprono Civilization, tutti e 5 per Alexis',g:'@Alexis Rhodes',t:'Avversario + accesso'},
+{w:'!Shell Guardian - Savan',gt:1,x:'3/5',d:'5 duelli con regole speciali (mazzo da 40, 2000 LP, solo mostri, max 3 copie): vincine 3 per aprire Civilization, tutti e 5 per sbloccare Alexis',g:'@Alexis Rhodes',t:'Avversario + accesso'},
 {w:'Exxod, Master of The Guard',m:1,d:'Dopo 5 vittorie su Warrior Lady e Kabazauls: evoca Exxod, Master of The Guard e vinci',g:'@Marcel Bonaparte'},
 {w:'Ocean Dragon Lord - Neo-Daedalus',m:1,d:'Dopo 5 vittorie su ogni spirito del fondale: evoca Ocean Dragon Lord - Neo-Daedalus e vinci',g:'@Atticus Rhodes'}]},
-{id:'civilization',n:'Civilization',c:'#d9480f',on:'#fff',z:'Vulcano, grotta e laboratorio di Kozaky.',rows:[
+{id:'civilization',n:'Civilization',c:'#c4440d',on:'#fff',z:'Vulcano, grotta e laboratorio di Kozaky.',rows:[
 {w:'Great Angus',d:'5 vittorie',g:'Vortex Kong'},
 {w:'Fox Fire',d:'5 vittorie',g:'Molten Zombie'},
 {w:'Luster Dragon',d:'5 vittorie',g:'Luster Dragon #2'},
@@ -462,27 +462,27 @@ const W=[
 {w:'Blazewing Butterfly',a:'Vulcano',d:'5 vittorie',g:'Il Blud'},
 {w:'Spirit of the Six Samurai',d:'5 vittorie',g:'Great Shogun Shien'},
 {w:'The Unhappy Maiden',x:'gift',d:'Niente duello: regalale carte che ridanno LP per 4000 LP in totale',g:'The Unhappy Maiden|The Unhappy Girl',n:'più le carte The Unhappy Girl e The Unhappy Maiden',t:'Avversario + 2 carte'},
-{w:'Blowback Dragon',x:'duel',d:'Batti tutti una volta (tranne Molten Behemoth), parla con Ojama Black a Grace, duella Ojama Green alla piramide di Sunlight (anche perdendo), torna e batti Blowback Dragon',g:'Blowback Dragon|Ojama Yellow',t:'2 avversari (mazzi)'},
+{w:'Blowback Dragon',x:'duel',d:'Batti una volta tutti (tranne Molten Behemoth), parla con Ojama Black a Grace, sfida Ojama Green alla piramide di Sunlight (va bene anche perdere), poi torna e batti Blowback Dragon',g:'Blowback Dragon|Ojama Yellow',t:'2 avversari'},
 {w:'Inpachi|Blazing Inpachi|Woodborg Inpachi',a:'Laboratorio di Kozaky',x:'×1',d:'Batti ognuno una volta',g:'Woodborg Inpachi'},
-{w:'Giga Gagagigo',a:'Grotta',x:'duel',d:'Batti una volta gli spiriti della grotta (tranne Kotetsu), trovi Limiter Removal, portalo a Kozaky e batti la sua creazione',g:'Kozaky',n:'si apre la porta',t:'Avversario + accesso'},
+{w:'Giga Gagagigo',a:'Grotta',x:'duel',d:'Batti una volta gli spiriti della grotta (tranne Kotetsu): trovi Limiter Removal. Portalo a Kozaky e batti la sua creazione',g:'Kozaky',n:'si apre la porta',t:'Avversario + accesso'},
 {w:'!Speed Guardian - Ferrario',gt:1,x:'3',d:"3 vittorie di fila senza riposo; tra un duello e l'altro porti al massimo 10000 LP",g:'@Axel Brodie',n:"Axel's Duel Disk e accesso a Darkness",t:'Avversario + Duel Disk + accesso'},
 {w:'VWXYZ-Dragon Catapult Cannon',m:1,d:'Dopo 5 vittorie sugli spiriti fuori dal vulcano: evoca VWXYZ-Dragon Catapult Cannon e vinci',g:'@Chazz Princeton'},
-{w:'Molten Behemoth',x:'card',d:'Duella: scommette una sua carta',n:'La carta in palio',t:'Carta'},
-{w:'Iron Blacksmith Kotetsu',x:'card',d:'Crea Equip per DP; se rifiuti di pagare ti sfida',n:'Magia Equipaggiamento gratis se vinci',t:'Carta'}]},
+{w:'Molten Behemoth',x:'card',d:'Ti sfida mettendo in palio una sua carta',n:'La carta in palio',t:'Carta'},
+{w:'Iron Blacksmith Kotetsu',x:'card',d:'Ti forgia Magie Equipaggiamento in cambio di DP; se non paghi ti sfida',n:'Magia Equipaggiamento gratis se vinci',t:'Carta'}]},
 {id:'darkness',n:'Darkness',c:'#6741d9',on:'#fff',tag:'solo Tag Duel',z:'Castello, cielo e la porta di Renge.',intro:'Qui è tutto Tag Duel. Qualsiasi avversario CPU battuto 10 volte in totale diventa disponibile come partner Tag.',rows:[
 {w:'Neo-Spacian Dark Panther',x:'×1',d:'Duello Tag di prova (vale anche se perdi)',n:'Modalità Tag Duel; diventa il tuo primo partner',t:'Modalità + partner'},
-{w:'Mythical Beast Cerberus|Darkblaze Dragon',d:'5 vittorie',g:'Different Dimension Dragon|Decoy Dragon',n:'squadra “Dragon Drive”',t:'Squadra Tag (2 mazzi)'},
-{w:'Goe Goe the Gallant Ninja|Lady Ninja Yae',d:'5 vittorie',g:'Sasuke Samurai|Sasuke Samurai #2',n:'squadra “Swordfight Decider”',t:'Squadra Tag (2 mazzi)'},
-{w:"Vanity's Ruler|Vanity's Fiend",d:'5 vittorie',g:'Machine King|Perfect Machine King',n:'squadra “Ruler of Machines”',t:'Squadra Tag (2 mazzi)'},
+{w:'Mythical Beast Cerberus|Darkblaze Dragon',d:'5 vittorie',g:'Different Dimension Dragon|Decoy Dragon',n:'squadra “Dragon Drive”',t:'Squadra Tag'},
+{w:'Goe Goe the Gallant Ninja|Lady Ninja Yae',d:'5 vittorie',g:'Sasuke Samurai|Sasuke Samurai #2',n:'squadra “Swordfight Decider”',t:'Squadra Tag'},
+{w:"Vanity's Ruler|Vanity's Fiend",d:'5 vittorie',g:'Machine King|Perfect Machine King',n:'squadra “Ruler of Machines”',t:'Squadra Tag'},
 {w:'Renge, Gatekeeper of Dark World',x:'card',d:'Squadre di Dark World: scommetti una carta “Dark World”; ogni vittoria te ne dà una',g:'Brron, Mad King of Dark World|Reign-Beaux, Overlord of Dark World',t:'Squadra Tag + carte Dark World'},
-{w:'Gogiga Gagagigo|Mobius the Frost Monarch|Vampire Lord|Vampire Lady',a:'Castello',x:'duel',d:'Compare dopo aver ribattuto le squadre “lavate nel cervello”: batti Gogiga + Mobius, poi Vampire Lord + Vampire Lady',g:'Vampire Lord|Vampire Lady',t:'Squadra Tag (2 mazzi)'},
-{w:'Alien Hypno|Lich Lord, King of the Underworld',a:'Cielo',d:'5 vittorie',g:'Alien Psychic|Alien Mars',n:'squadra “Counter Culture”',t:'Squadra Tag (2 mazzi)'},
-{w:'Harpie Queen|Harpie Girl',a:'Cielo',d:'5 vittorie',g:'Harpie Lady 1|Harpie Lady 2',n:'squadra “Air Shredder Fang”',t:'Squadra Tag (2 mazzi)'},
-{w:'Satellite Cannon|Metal Shooter',a:'Cielo',d:'5 vittorie',g:'Adhesive Explosive|Blast Sphere',n:'squadra “Startled Mad”',t:'Squadra Tag (2 mazzi)'},
-{w:'Alien Infiltrator|Alien Shocktrooper',x:'duel',d:'Dopo una vittoria su ogni squadra del cielo: duello gestito interamente dalla CPU, può servire più di un tentativo',g:'Alien Infiltrator|Alien Shocktrooper',n:'si apre la porta',t:'Squadra Tag (2 mazzi) + accesso'},
-{w:'!Dark World Guardian - Gigori|!Underworld Guardian - Moley',gt:1,x:'3/5',d:'5 combinazioni di mazzi: 3 per passare, tutte e 5 per Aster',g:'@Aster Phoenix',t:'Avversario + accesso'},
+{w:'Gogiga Gagagigo|Mobius the Frost Monarch|Vampire Lord|Vampire Lady',a:'Castello',x:'duel',d:'Compare dopo aver ribattuto le squadre “lavate nel cervello”: batti Gogiga + Mobius, poi Vampire Lord + Vampire Lady',g:'Vampire Lord|Vampire Lady',t:'Squadra Tag'},
+{w:'Alien Hypno|Lich Lord, King of the Underworld',a:'Cielo',d:'5 vittorie',g:'Alien Psychic|Alien Mars',n:'squadra “Counter Culture”',t:'Squadra Tag'},
+{w:'Harpie Queen|Harpie Girl',a:'Cielo',d:'5 vittorie',g:'Harpie Lady 1|Harpie Lady 2',n:'squadra “Air Shredder Fang”',t:'Squadra Tag'},
+{w:'Satellite Cannon|Metal Shooter',a:'Cielo',d:'5 vittorie',g:'Adhesive Explosive|Blast Sphere',n:'squadra “Startled Mad”',t:'Squadra Tag'},
+{w:'Alien Infiltrator|Alien Shocktrooper',x:'duel',d:'Dopo una vittoria su ogni squadra del cielo: duello gestito interamente dalla CPU, può servire più di un tentativo',g:'Alien Infiltrator|Alien Shocktrooper',n:'si apre la porta',t:'Squadra Tag + accesso'},
+{w:'!Dark World Guardian - Gigori|!Underworld Guardian - Moley',gt:1,x:'3/5',d:'5 coppie di mazzi: battine 3 per andare avanti, tutte e 5 per sbloccare Aster',g:'@Aster Phoenix',t:'Avversario + accesso'},
 {w:'Vennominaga the Deity of Poisonous Snakes',m:1,d:"Dopo 5 vittorie su ogni squadra: vinci con l'effetto di Vennominaga",g:'@Professor Thelonious Viper'}]},
-{id:'order',n:'Order',c:'#1c7ed6',on:'#fff',tag:'duelli con condizioni',z:'Nuvole, zona alta e la torre finale.',rows:[
+{id:'order',n:'Order',c:'#1971c2',on:'#fff',tag:'duelli con condizioni',z:'Nuvole, zona alta e la torre finale.',rows:[
 {w:'Absorbing Kid from the Sky',d:'5 vittorie',g:'Marie the Fallen One'},
 {w:'Thunder Nyan Nyan',d:'5 vittorie',g:'Injection Fairy Lily'},
 {w:'Freya, Spirit of Victory',d:'5 vittorie',g:'Elemental Mistress Doriado'},
@@ -499,12 +499,12 @@ const W=[
 {w:'Senju of the Thousand Hands',a:'Evento',x:'card',d:'Dopo aver battuto tutti una volta: vinci entro 5 turni',g:'Nova Summoner',t:'Carta'},
 {w:'Exodius the Ultimate Forbidden Lord',m:1,d:"Dopo 5 vittorie su ogni spirito sotto le nuvole: vinci con l'effetto di Exodius",g:'@Adrian Gecko',n:'e il suo Duel Disk',t:'Avversario + Duel Disk'},
 {w:'Radiant Jeral',gt:1,d:"Vinci facendo finire il mazzo all'avversario",n:'Si prosegue',t:'Accesso'},
-{w:'Voltanis the Adjudicator',x:'gift',d:'Dai ad Airknight Parshath la Nova Summoner; al processo contro Voltanis vinci',g:'Voltanis the Adjudicator|Airknight Parshath',t:'2 avversari (mazzi)'},
+{w:'Voltanis the Adjudicator',x:'gift',d:'Porta la Nova Summoner ad Airknight Parshath, poi vinci il processo contro Voltanis',g:'Voltanis the Adjudicator|Airknight Parshath',t:'2 avversari'},
 {w:'Harvest Angel of Wisdom',gt:1,d:'Vinci con 8000 danni in un solo turno: la guida di Paradisio dice “infliggi”, Yugipedia dice “subisci”',n:'Ultima zona, ai piedi della torre',t:'Accesso'},
 {w:'Rainbow Dragon',m:1,d:'Dopo 5 vittorie su ogni duellante normale: evoca Rainbow Dragon e vinci',g:'@Jesse Anderson'},
 {a:'Torre',x:'×1',sub:[['Arcana Knight Joker','Attiva 10 Magie'],['The End of Anubis','Attiva 10 Trappole'],['Arcana Force EX - The Light Ruler','Vinci con 5 o meno carte nel mazzo'],['White Night Dragon','Fagli scartare 10 carte (non contano gli scarti per mano piena)'],['Beast King Barbaros','Risolvi una Catena di 5 anelli']],d:'I 5 guardiani della torre: una sola volta ciascuno, con la loro condizione',n:'Accesso alla porta finale',t:'Accesso'},
 {w:'!Sky Guardian - Sefolile',gt:1,x:'5',d:'Porta finale: duello survival in 5 round',g:'@Dark Zane',n:'titoli di coda e World of Chaos',t:'Avversario + accesso'},
-{w:'!Card Trader',a:'Zona finale',x:'card',d:'Dagli una carta',n:'Una carta casuale',t:'Carta'}]},
+{w:'!Card Trader',a:'Zona finale',x:'card',d:'Dagli una carta qualsiasi',n:'Una carta casuale',t:'Carta'}]},
 {id:'chaos',n:'Chaos',c:'#c2255c',on:'#fff',z:'Neo Space (sopra) e la zona sotto.',intro:'Su Yubel le fonti non concordano: la pagina del mondo la lega al monumento di Armityle, la pagina di Yubel dice che si sblocca evocando Yubel - The Ultimate Nightmare in un duello.',rows:[
 {w:'Evil HERO Malicious Edge',a:'Sopra',d:'5 vittorie',g:'Evil HERO Infernal Gainer'},
 {w:'Destiny HERO - Plasma',a:'Sopra',d:'5 vittorie',g:'Destiny HERO - Disk Commander'},
@@ -582,10 +582,10 @@ const AN=[
 {p:'Demise, King of Armageddon',s:'Batti 55 avversari Single diversi, 5 volte ciascuno'},
 {p:'Gladiator Beast Heraklinos',s:'Batti 60 avversari Single diversi, 5 volte ciascuno'}];
 const TT=[
-{w:'Lava Golem|Gorz the Emissary of Darkness',x:'×5',d:'Batti 20 squadre Tag diverse 5 volte ciascuna',n:'squadra “Battle Lover”',t:'Squadra Tag (2 mazzi)'},
-{w:'Machine King|Perfect Machine King',x:'×5',d:'Batti 5 volte la squadra “Law of Light”',n:'squadra “Ruler of Machines”',t:'Squadra Tag (2 mazzi)'},
-{w:'Submarineroid|Fenrir',x:'×5',d:'Batti 10 squadre Tag diverse 5 volte ciascuna',n:'squadra “Oasis Sanctuary”',t:'Squadra Tag (2 mazzi)'}];
-const MS=[[80,'View mode e lista carte delle buste','u'],[85,'Acconciatura 13','d'],[90,'Recipe mode','u'],[95,'All at Random','d end']];
+{w:'Lava Golem|Gorz the Emissary of Darkness',x:'×5',d:'Batti 20 squadre Tag diverse 5 volte ciascuna',n:'squadra “Battle Lover”',t:'Squadra Tag'},
+{w:'Machine King|Perfect Machine King',x:'×5',d:'Batti 5 volte la squadra “Law of Light”',n:'squadra “Ruler of Machines”',t:'Squadra Tag'},
+{w:'Submarineroid|Fenrir',x:'×5',d:'Batti 10 squadre Tag diverse 5 volte ciascuna',n:'squadra “Oasis Sanctuary”',t:'Squadra Tag'}];
+const MS=[[80,'Lista carte delle buste','u'],[85,'Acconciatura 13','d'],[90,'Recipe Duel','u'],[95,'Busta All at Random','d end']];
 const ALIAS={'Dark Zane':'Zane Truesdale','Professor Thelonious Viper':'Thelonious Viper'};
 // ---- Duello libero (Free Duel, modalità World Championship). Fonte: Yugipedia, pagine "World Championship Duelists (WC08-VG)",
 // "Duelists (WC08-VG)" e le pagine di ogni Duel Disk e vestito. Come si sblocca un avversario Single lo prendo dai mondi (W) o da AN.
@@ -679,7 +679,7 @@ const LOOK=[
 ['neossuit','Neos Suit','o','m','rec','Collezione al 100% (Thunder King e le divinità egizie non servono)'],
 ['tutudress','Tutu Dress','o','f','rec','Collezione al 100% (Thunder King e le divinità egizie non servono)'],
 ['wctshirt','World Championship T-shirt','o','x','no','Lo davano solo a chi partecipava al torneo mondiale del 2008: oggi non si può più avere']];
-const LSRC={start:["Dall'inizio",'#5c636e'],fd:['Duello libero','#c2410c'],dw:['Duel World','#2b8a3e'],rec:['Collezione','#1c7ed6'],no:['Non più ottenibile','#495057']};
+const LSRC={start:["Dall'inizio",'#5c636e'],fd:['Duello libero','#c2410c'],dw:['Duel World','#2a7f3d'],rec:['Collezione','#1971c2'],no:['Non più ottenibile','#495057']};
 // personaggi dell'anime che danno il loro Duel Disk dopo 10 vittorie nel Single Duel
 const DISK10={'Yami Yugi':'standard','Joey Wheeler':'black','Seto Kaiba':'kaibaman','Yami Marik':'pharaoh','Jaden Yuki':'alchemy','Jesse Anderson':'gorgeous','Alexis Rhodes':'girls'};
 // traguardi: [numero o etichetta, premi ('p:' busta, 'a:' personaggio di AN, 't:' squadra di FDT, 'l:' Duel Disk o vestito), frase, nota]
@@ -750,7 +750,7 @@ function step(r,i,col){const gets=r.g?r.g.split('|'):[],done=!!DONE[r.rk];
 const st=col?`--i:${i};--wc:${col.c};--on:${col.on}`:`--i:${i}`;
 const left=r.sub?`<div class="sub2">${r.sub.map(s=>`<div class="si">${tile(s[0])}<p>${esc(s[1])}</p></div>`).join('')}</div>`:`<div class="grp">${r.w.split('|').map(n=>tile(n,0,r.m?'stone':'')).join('')}</div>`;
 const right=gets.length?`<div class="grp">${gets.map(n=>tile(n)).join('')}</div>`:`<div class="nt${(r.n||'').length>26?' wide':''}">${ICO[ntIco(r)]}<span>${esc(r.n||'')}</span></div>`;
-const chips=[];if(r.m)chips.push('<span class="chip ar2">Monumento di pietra</span>');if(r.gt)chips.push('<span class="chip ar2">Porta</span>');if(r.a)chips.push(`<span class="chip ar2">${esc(r.a)}</span>`);chips.push(`<span class="chip">${esc(r.t||'Avversario (mazzo)')}</span>`);chips.push(dkChip(r));if(r.n&&gets.length)chips.push(`<span class="chip">${esc(r.n)}</span>`);if(r.f)chips.push('<span class="chip fan">Fonte fan</span>');
+const chips=[];if(r.m)chips.push('<span class="chip ar2">Monumento di pietra</span>');if(r.gt)chips.push('<span class="chip ar2">Porta</span>');if(r.a)chips.push(`<span class="chip ar2">${esc(r.a)}</span>`);chips.push(`<span class="chip">Ottieni: ${esc((r.t||'nuovo avversario').replace(/^[A-Z](?=[a-z ])/,c=>c.toLowerCase()))}</span>`);chips.push(dkChip(r));if(r.n&&gets.length)chips.push(`<span class="chip">${esc(r.n)}</span>`);if(r.f)chips.push('<span class="chip fan">Fonte fan</span>');
 return `<article class="step${r.m?' mon':''}${done?' done':''}" style="${st}"><div class="flow">${left}<div class="bdg"><span class="ring">${badge(r)}</span>${ICO.arrow}</div>${right}</div>${r.d?`<p class="do">${esc(r.d)}</p>`:''}<div class="meta">${chips.join('')}${chk(r.rk)}</div></article>`}
 
 const wStats=w=>{const t=w.rows.length,d=w.rows.filter(r=>DONE[r.rk]).length;return [d,t]};
@@ -758,10 +758,10 @@ function medal(x,sel){const [d,t]=wStats(x),p=t?d/t:0;return `<a class="md${sel?
 function packCard(p,i){const rk='p:'+norm(p[0]);return `<div class="pk${DONE[rk]?' done':''}" style="--i:${i}">${tile(p[0],1)}${p[1]?`<p>${esc(p[1])}</p>`:''}${p[4]?`<p class="alt">${esc(p[4])}</p>`:''}${chk(rk,'Sbloccata')}</div>`}
 
 const RULES=`<div class="rules">
-<div class="rule"><span class="ring">×5</span><span><b>5 vittorie</b> su uno spirito = avversario sbloccato in WC</span></div>
-<div class="rule"><span class="ring">${ICO.door}</span><span><b>Porta:</b> 3 sfide su 5 aprono il mondo dopo, 5 su 5 un personaggio</span></div>
-<div class="rule"><span class="ring">${ICO.stone}</span><span><b>Monumento:</b> vinci dopo aver evocato il mostro raffigurato</span></div>
-<div class="rule"><span class="ring">${ICO.card}</span><span><b>Busta:</b> 150 DP, 5 carte; i DP si vincono duellando</span></div></div>`;
+<div class="rule"><span class="ring">×5</span><span><b>5 vittorie</b> sullo stesso spirito: lo sblocchi come avversario nel Duello libero</span></div>
+<div class="rule"><span class="ring">${ICO.door}</span><span><b>Porta:</b> vinci 3 sfide su 5 per il mondo dopo, tutte e 5 per un personaggio dell'anime</span></div>
+<div class="rule"><span class="ring">${ICO.stone}</span><span><b>Monumento:</b> evoca il mostro raffigurato e vinci il duello</span></div>
+<div class="rule"><span class="ring">${ICO.card}</span><span><b>Busta:</b> 150 DP per 5 carte; i DP li vinci duellando</span></div></div>`;
 
 function worldView(id){const w=WBY[id],idx=WID.indexOf(id),[d,t]=wStats(w),pv=prevC&&prevC!==w.c?prevC:w.c;prevC=w.c;LASTW=id;saveLocal();
 const packs=PK.filter(p=>p[3]===id);
@@ -783,9 +783,9 @@ return `<h2>${esc(g[1])}</h2>${g[2]?`<p class="sub" style="margin:0">${esc(g[2])
 function cardsView(){prevC=null;
 return `<section class="band" style="--wc:#0b7285;--on:#fff"><div class="wrap"><h1>Carte</h1><p class="sub">La fonte principale sono le buste. Password ed eventi di Duel World servono per carte mirate. Più completi la collezione, più cose si aprono:</p>
 <div class="ms"><div class="tk"><i></i></div>${MS.map(m=>`<div class="mk ${m[2]}" style="left:${((m[0]-70)/30*100).toFixed(1)}%"><div><b>${m[0]}%</b>${esc(m[1])}</div></div>`).join('')}</div><div class="ends"><span>70%</span><span>100%</span></div></div></section>
-<div class="wrap"><ul class="mlist"><li>Recipe mode permette di usare fino a una carta proibita (secondo cheatcc).</li><li>All at Random richiede anche tutte le altre buste sbloccate.</li></ul>
+<div class="wrap"><ul class="mlist"><li><b>80%</b>: si apre la View mode, con la lista delle carte di ogni busta.</li><li><b>85%</b>: una nuova acconciatura (la numero 13) per il tuo duellante, e il vestito King Coat.</li><li><b>90%</b>: il Recipe Duel. Sfidi i mazzi che hai salvato come ricette: li gioca Copycat al posto tuo. Secondo cheatcc qui il mazzo può avere anche una carta proibita.</li><li><b>95%</b>: la busta All at Random, se hai già sbloccato tutte le altre buste.</li><li><b>100%</b>: il vestito Neos Suit. Thunder King e le divinità egizie non servono. <a href="#free" data-jump="fd-look">Vestiti nel Duello libero</a></li></ul>
 <h2>Carte vinte in Duel World</h2><p class="sub" style="margin:0">Mondo per mondo: gli eventi speciali che regalano carte e gli spiriti che, quando li batti, a volte ti danno una carta della loro lista. Tocca una carta per vederla.</p>
-<nav class="wnav" aria-label="Mondi">${REW.map(x=>{const w=WBY[x.w];return `<button type="button" class="wb" data-go="w-${w.id}" style="--c:${w.c}"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${EM[w.id]}</svg>${esc(w.n)}</button>`}).join('')}</nav>
+<nav class="wnav" aria-label="Mondi">${REW.map(x=>{const w=WBY[x.w];return `<button type="button" class="wb" data-go="w-${w.id}" style="--c:${w.c};--o:${w.on}"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${EM[w.id]}</svg>${esc(w.n)}</button>`}).join('')}</nav>
 ${REW.map(rewWorld).join('')}
 <h2>Password delle carte</h2><div class="pw">${tile('"A" Cell Breeding Device')}<code>34541863</code><p>Nel negozio c'è la macchina delle password: inserisci il codice a 8 cifre stampato su una carta vera e la compri con i DP. Funziona solo per carte che possiedi già o che stanno in una busta sbloccata.</p></div>
 <p><a class="btn" href="#buste">${ICO.card} Vai alle buste</a></p></div>`}
@@ -915,7 +915,7 @@ return `<section class="band" style="--wc:${DCOL};--on:#fff"><div class="wrap"><
 <nav class="fnav" aria-label="Parti della sezione">${[['dk-rec','Ricette'],['dk-init','Mazzo iniziale'],['dk-all','Mazzi dei duellanti']].map(([id,l])=>`<a href="#mazzi" data-jump="${id}">${l}</a>`).join('')}</nav>
 <h2 id="dk-rec">Ricette: gli Structure Deck</h2><p class="sub" style="margin:0">Le ricette pronte del gioco sono i 13 Structure Deck. Si sbloccano tutti allo stesso modo:</p>
 ${SDHOW}
-<p class="note">Anche i tuoi mazzi si possono salvare come ricette, e il gioco ricorda pure la carta chiave che scegli. I mazzi degli avversari invece non diventano ricette: qui sotto trovi le loro liste per ricostruirli a mano.</p>
+<p class="note">Anche i tuoi mazzi si possono salvare come ricette, e il gioco ricorda pure la carta chiave che scegli. I mazzi degli avversari invece non diventano ricette: qui sotto trovi le loro liste per ricostruirli a mano.</p><p class="note">Al <b>90% della collezione</b> si sblocca il <b>Recipe Duel</b>: sfidi le tue ricette, giocate da Copycat. <a href="#carte">Traguardi della collezione</a></p>
 <div class="sdg">${DK.S.map(sdCard).join('')}</div>
 <h2 id="dk-init">Il mazzo iniziale</h2><p class="sub" style="margin:0">Il mazzo con cui cominci il gioco.</p>
 <div class="sdg"><article class="sdc"><button type="button" class="sdb" data-deck="i">${pic(ic?DC[dq(ic)[0]][0]:'')}<span class="dkx"><b>Mazzo iniziale</b><small>${dsum(DK.I)} carte</small></span></button></article></div>
@@ -1052,7 +1052,7 @@ if(msg)toast(msg);return}
 const sx=t.closest('[data-sex]');if(sx){SEX=sx.dataset.sex;saveLocal();const y=scrollY;render(false);scrollTo(0,y);return}
 const fk=t.closest('[data-fk]');if(fk){FK=fk.dataset.fk;if(FK==='t'&&FF==='10')FF='all';const y=scrollY;render(false);scrollTo(0,y);return}
 const ff=t.closest('[data-ff]');if(ff){FF=ff.dataset.ff;const y=scrollY;render(false);scrollTo(0,y);return}
-const jp=t.closest('[data-jump]');if(jp){ev.preventDefault();const el=document.getElementById(jp.dataset.jump);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});return}
+const jp=t.closest('[data-jump]');if(jp){ev.preventDefault();const id=jp.dataset.jump,h=jp.getAttribute('href')||'',sc=sm=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:sm&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto',block:'start'})};if(!document.getElementById(id)&&h.length>1&&h!==location.hash){pend=()=>sc(false);location.hash=h.slice(1)}else sc(true);return}
 const dkt=t.closest('[data-dkt]');if(dkt){DKT=dkt.dataset.dkt;const b=$('#dk-box');if(b)b.innerHTML=deckBox();return}
 const dkk=t.closest('[data-deck]');if(dkk){openDeck(dkk.dataset.deck);return}
 const dkc=t.closest('.dkg .tile');if(dkc){openTile(dkc.dataset.k,CURD?'deck:'+CURD:null);return}
